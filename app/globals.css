@@ -41,7 +41,7 @@
   --ease: cubic-bezier(.32, .72, 0, 1);          /* iOS-like spring feel */
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --page: 1376px;
-  --gutter: clamp(20px, 5vw, 84px);
+  --gutter: clamp(24px, 7vw, 128px);
   --nav-h: 64px;
 }
 :root[data-theme="dark"] {
@@ -312,11 +312,20 @@ a:hover > .frame img, .frame:hover img { transform: translateY(-6px); }
 /* ---------- About ---------- */
 .row { display: grid; grid-template-columns: minmax(160px, 260px) 1fr; gap: 32px; padding: 40px 0; border-top: 1px solid var(--separator); }
 .row:first-child { border-top: 0; padding-top: 0; }
-.story { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: start; }
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: clamp(32px, 5vw, 72px); align-items: start; }
 .story p + p { margin-top: 16px; }
 .story mark { background: none; color: inherit; box-shadow: inset 0 -.45em 0 color-mix(in srgb, var(--accent) 28%, transparent); }
-.portrait { border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 4.4; background: var(--surface-2); }
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+/* Portrait: hover (or focus) cross-fades to the second photo; leaving fades back. Tap toggles on touch. */
+.portrait {
+  position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border-radius: 22px; overflow: hidden;
+  background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--separator); cursor: default; isolation: isolate;
+}
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.portrait-a { transition: scale .9s var(--ease); }
+.portrait-b { opacity: 0; scale: 1.04; transition: opacity .6s var(--ease), scale .9s var(--ease); }
+.portrait:hover .portrait-b, .portrait:focus-visible .portrait-b, .portrait.is-swapped .portrait-b { opacity: 1; scale: 1; }
+.portrait:hover .portrait-a, .portrait:focus-visible .portrait-a, .portrait.is-swapped .portrait-a { scale: 1.04; }
+@media (hover: none) { .portrait { cursor: pointer; } }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px 32px; }
 .cols b { display: block; font-weight: 600; }
 .cols .muted { font-size: 15px; }
@@ -427,7 +436,7 @@ dialog { color: inherit; }
    Phone: top bar becomes a bottom tab bar (tab-bars.md)
    --------------------------------------------------------------------- */
 @media (max-width: 699.98px) {
-  :root { --nav-h: 56px; --gutter: 16px; }
+  :root { --nav-h: 56px; --gutter: 20px; }
   .section { min-height: 0; padding-top: 88px; padding-bottom: 56px; }
   .hero { padding-top: 96px; }
   .nav { inset: 10px 16px auto; }
@@ -462,6 +471,7 @@ dialog { color: inherit; }
   .car-ctrl { display: none; }
   .row { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
   .story { grid-template-columns: 1fr; gap: 24px; }
+  .portrait { max-width: 320px; }
   .footer { padding-bottom: 110px; }
   .case { padding-top: 88px; }
   .case-cover .frame, .case-cover .frame.phones { aspect-ratio: 4 / 3; border-radius: 18px; }

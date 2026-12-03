@@ -115,7 +115,8 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
   - APP Group Sinarmas, UI/UX Designer Intern, Sep–Dec 2024
   - SOKO Financial, UI/UX Designer Intern, Apr–Jul 2024
   - Calorify.id, Creative Media Designer, Jul 2023–Jan 2024
-- **Education:** Universitas Indonesia, B.Sc. Computer Science, 2021–2025. Thesis: competency-map visualisation of Indonesian CS lecturers, designed with UCD.
+- **Education:** Universitas Indonesia, B.Sc. Information Systems (Faculty of Computer Science), 2021–2025. Rafi confirmed Information Systems via his LinkedIn and GitHub. Thesis: competency-map visualisation of Indonesian CS lecturers, designed with UCD.
+- **Story (About):** two paragraphs condensed from Rafi's LinkedIn About. Photos: `portrait-academy.jpg` (default) and `portrait-graduation.jpg` (on hover/tap).
 - **Contact:** rafirf109@gmail.com · +62 812-8537-4194 · linkedin.com/in/rafirasendryafavian · instagram.com/rafi.favian · github.com/Papiann
 - **Resume:** https://drive.google.com/file/d/1gQC3-LBNMuois1kjlP7RdlC7r6vFrAax/view
 - **Testimonials:** the three quotes (Haikal Izzanour, Brian Chang, Syukra Wahyu) come from Rafi's Framer site. Don't add new ones.
