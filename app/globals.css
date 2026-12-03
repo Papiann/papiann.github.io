@@ -240,20 +240,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   opacity: 0; transform: translateY(6px); transition: opacity .3s var(--ease), transform .3s var(--ease);
 }
 .tile-link:hover .tile-name, .tile-link:focus-visible .tile-name, .lifted .tile-name { opacity: 1; transform: none; }
-/* The glass lens stands in for the cursor over tiles (fine pointer, motion allowed) */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .tile-link { cursor: none; } }
-
-/* Drag lens: glass appears only while the pointer is over a draggable tile (materials.md exception for transient controls) */
-.lens {
-  position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none;
-  width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
-}
-.lens-tip {
-  position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); white-space: nowrap;
-  padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
-  background: var(--label); color: var(--bg); transition: opacity .3s;
-}
-.lens.grab .lens-tip { opacity: 0; }
 
 /* ---------- Work (one project per screen) ---------- */
 .work .wrap { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: clamp(32px, 6vw, 112px); align-items: start; flex: 1; }
@@ -315,16 +301,21 @@ a:hover > .frame img, .frame:hover img { transform: translateY(-6px); }
 .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: clamp(32px, 5vw, 72px); align-items: start; }
 .story p + p { margin-top: 16px; }
 .story mark { background: none; color: inherit; box-shadow: inset 0 -.45em 0 color-mix(in srgb, var(--accent) 28%, transparent); }
-/* Portrait: hover (or focus) cross-fades to the second photo; leaving fades back. Tap toggles on touch. */
+/* Portrait: a two-card photo stack. Hover shuffles it — the front card is pushed the way the pointer moves,
+   tilts and tucks behind while the back card comes forward (components/Portrait.tsx drives the transforms).
+   The back card rests fully hidden behind the front one. */
 .portrait {
-  position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border-radius: 22px; overflow: hidden;
-  background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--separator); cursor: default; isolation: isolate;
+  position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0;
+  background: none; border-radius: 22px; isolation: isolate; cursor: default;
 }
-.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
-.portrait-a { transition: scale .9s var(--ease); }
-.portrait-b { opacity: 0; scale: 1.04; transition: opacity .6s var(--ease), scale .9s var(--ease); }
-.portrait:hover .portrait-b, .portrait:focus-visible .portrait-b, .portrait.is-swapped .portrait-b { opacity: 1; scale: 1; }
-.portrait:hover .portrait-a, .portrait:focus-visible .portrait-a, .portrait.is-swapped .portrait-a { scale: 1.04; }
+.portrait-card {
+  position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 22px;
+  background: var(--surface-2); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.14), inset 0 0 0 1px var(--separator);
+  transform-origin: 50% 50%; will-change: transform;
+  pointer-events: none; /* only the fixed stack box takes hover, so a swinging card can't re-trigger it */
+}
+.portrait-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; scale: 1.06; transition: scale .9s var(--ease); }
+.portrait:hover .portrait-card img { scale: 1; }
 @media (hover: none) { .portrait { cursor: pointer; } }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px 32px; }
 .cols b { display: block; font-weight: 600; }
@@ -489,7 +480,6 @@ dialog { color: inherit; }
    --------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
-  .lens { display: none; }
 }
 /* Reduce Transparency → opaque fallback for every glass surface */
 @media (prefers-reduced-transparency: reduce) {
@@ -505,3 +495,30 @@ dialog { color: inherit; }
 @media (prefers-contrast: more) {
   :root[data-theme="dark"] { --label-2: #c7c7cc; --separator: rgba(255,255,255,.5); --glass-hairline: rgba(255,255,255,.5); }
 }
+
+/* ---------------------------------------------------------------------
+   Pointer (components/Cursor.tsx) — iPadOS-style: a translucent circle that
+   snaps to controls, turns into an I-beam over text and a glass lens over
+   draggable tiles. Only on fine pointers with motion allowed; html.has-cursor
+   hides the system cursor while it is active.
+   --------------------------------------------------------------------- */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+.cursor {
+  position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none;
+  translate: -50% -50%; will-change: transform, width, height;
+  background: color-mix(in srgb, var(--label) 28%, transparent);
+  box-shadow: 0 0 0 .5px color-mix(in srgb, var(--bg) 60%, transparent);
+  -webkit-backdrop-filter: saturate(1.6); backdrop-filter: saturate(1.6);
+  transition: background-color .25s var(--ease);
+}
+.cursor-hover { background: color-mix(in srgb, var(--label) 14%, transparent); }
+.cursor-morph { background: color-mix(in srgb, var(--label) 9%, transparent); box-shadow: none; }
+.cursor-beam { background: color-mix(in srgb, var(--label) 70%, transparent); box-shadow: none; }
+.cursor.glass { position: fixed; background: var(--glass-fill); box-shadow: var(--glass-shadow), inset 0 0 0 1.5px rgba(255,255,255,.85), inset 0 0 0 2.5px rgba(0,0,0,.08); }
+.cursor-tip {
+  position: absolute; left: 50%; top: calc(100% + 10px); translate: -50% 0; white-space: nowrap;
+  padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+  background: var(--label); color: var(--bg);
+}
+html[data-dragging] .cursor-tip { opacity: 0; }
+@media (prefers-contrast: more) { .cursor { background: color-mix(in srgb, var(--label) 55%, transparent); } }

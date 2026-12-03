@@ -5,6 +5,7 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Nav } from "@/components/Nav";
 import { ContactPopover } from "@/components/ContactPopover";
+import { Cursor } from "@/components/Cursor";
 import { themeColors, themeScript } from "@/lib/theme-script";
 
 // Open Sauce Sans: display type only (headlines). Body uses the system stack.
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Nav />
           {children}
           <ContactPopover />
+          <Cursor />
         </Providers>
       </body>
     </html>

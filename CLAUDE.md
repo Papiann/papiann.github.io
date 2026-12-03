@@ -72,7 +72,7 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
    - the section pager
    - the carousel buttons
    - the back button on case-study pages and the Contact popover
-   - the drag lens, shown only while the pointer is over a draggable tile
+   - the pointer's drag lens, shown only while the pointer is over a draggable tile
 
    Content (tiles, frames, cards, captions, tags) uses opaque surfaces. Never put glass on content. Source: HIG `materials.md` › Liquid Glass.
 2. **One accent.** Modern blue `--accent: #2563eb`, with white `--on-accent` text (5.17:1). Use it only for the primary action (Resume), the status dot and the Story highlight. Don't spread it. (It replaced the earlier lime `#ccf500` in Dec 2026 at Rafi's request.)
@@ -99,11 +99,13 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
 - Reveal-on-enter (`<Reveal>`, Motion `whileInView`, runs once).
 - The current section moves the nav lens (Motion shared layout, `layoutId="tab-lens"`) and the active pager dot. On case-study pages the Work tab is current.
 - Keyboard shortcuts: **H W P A** jump to sections (from a case study they navigate home first), **C** opens Contact. Ignored in inputs and open dialogs.
-- Hero tiles reorder by drag and drop (dnd-kit): mouse drag after 6px, touch long-press (250ms), keyboard Space to pick up / arrows / Space to drop, Enter still opens the link. The order updates live and Motion `layout` animates the reflow; `DragOverlay` shows the lifted tile. Screen-reader announcements use tile names. The glass lens follows a fine pointer over the tiles (off under reduced motion). The click that can follow a drop is swallowed.
+- Hero tiles reorder by drag and drop (dnd-kit): mouse drag after 6px, touch long-press (250ms), keyboard Space to pick up / arrows / Space to drop, Enter still opens the link. The order updates live and Motion `layout` animates the reflow; `DragOverlay` shows the lifted tile. Screen-reader announcements use tile names. Over a tile the site pointer becomes a glass lens labelled "Drag to reorder" (`data-cursor="drag"`, `data-cursor-label`); `<html data-dragging>` grows it during a drag. The click that can follow a drop is swallowed.
 - Carousel prev/next buttons and arrow keys, with disabled states at the ends.
 - Case-study pages: sticky table of contents highlights the section in view; Back returns to that project's section on the home page.
 - Page transition: a short fade on every route change.
 - Contact popover: a `<dialog>` with a copy-email button and an `aria-live` status message.
+- Pointer (`components/Cursor.tsx`), iPadOS-style, fine pointers only and off under reduced motion: translucent circle; snaps to small controls (≤480×80) as a highlight with slight parallax; grows over large links; I-beam over text; glass lens over `[data-cursor="drag"]`. It hides while a modal `<dialog>` is open (the top layer would cover it) and `html.has-cursor` hides the system cursor only while it's active.
+- Story portrait (`components/Portrait.tsx`): a two-card photo stack (the back card rests fully hidden behind the front one). Hover shuffles it: the front card is pushed the way the mouse is moving (enter from top → down, from bottom → up), tilts, tucks behind, and the back card comes forward; leaving shuffles back the same way. Cards have `pointer-events: none` so a swinging card can't re-trigger hover. Pointer label "Shuffle photos" (`data-cursor-label`). Focus and tap shuffle too.
 - Light/dark switch in the nav: the knob position comes from CSS (`[data-theme]`), so it's correct before hydration; the page cross-fades with the View Transitions API (skipped under reduced motion).
 
 ## Content facts (don't invent)
