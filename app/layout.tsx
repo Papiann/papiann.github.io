@@ -20,7 +20,7 @@ const display = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://papiann.github.io"),
+  metadataBase: new URL("https://rafifavian.com"),
   title: { default: "Rafi Favian — Product Designer", template: "%s — Rafi Favian" },
   description: "Rafi Favian is a product designer in Jakarta who turns complex problems into clear, considered interfaces.",
   openGraph: {

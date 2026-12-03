@@ -4,7 +4,7 @@ Context for Claude Code. The owner is Rafi Rasendrya Favian (GitHub: Papiann), a
 
 ## What this repo is
 
-A personal portfolio website built with **Next.js (App Router) + TypeScript**, exported as static HTML (`output: "export"`) and hosted on GitHub Pages at https://papiann.github.io. Animation uses **Motion** (`motion/react`), smooth scrolling uses **Lenis** (`lenis/react`). No CSS framework: one hand-written stylesheet.
+A personal portfolio website built with **Next.js (App Router) + TypeScript**, exported as static HTML (`output: "export"`). Live at **https://rafifavian.com** (Vercel, deploys from `main`). The GitHub Pages workflow still publishes https://papiann.github.io as a mirror. Animation uses **Motion** (`motion/react`), smooth scrolling uses **Lenis** (`lenis/react`). No CSS framework: one hand-written stylesheet.
 
 - **Structure** is inspired by https://charleshonig.design: full-screen sections, one project per screen (sticky info on the left, media mosaic on the right), a draggable hero mosaic, a Play carousel, an About section, and **a separate page per case study** (like charleshonig.design/contracts).
 - **Visual language** follows the Apple Human Interface Guidelines and Liquid Glass. The HIG reference pages used are in https://github.com/dickwu/apple-design-skill (`references/hig/`).
