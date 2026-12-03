@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useLenis } from "lenis/react";
 
 /** Sticky "On this page" list; highlights the section being read. */
-export function Toc({ items }: { items: { id: string; title: string; num: string }[] }) {
+export function Toc({ items }: { items: { id: string; title: string }[] }) {
   const [current, setCurrent] = useState(items[0]?.id);
   const lenis = useLenis();
 
@@ -41,7 +41,6 @@ export function Toc({ items }: { items: { id: string; title: string; num: string
                   history.replaceState(null, "", `#${it.id}`);
                 }}
               >
-                <span className="toc-num" aria-hidden="true">{it.num}</span>
                 {it.title}
               </a>
             </li>

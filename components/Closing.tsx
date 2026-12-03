@@ -28,7 +28,8 @@ export function Closing() {
           <h2 id="closing-title" className="closing-title">
             <span className="sr-only">Let’s create something great together.</span>
             <span aria-hidden="true">
-              <b>Let’s <RotatingVerb /></b> something great together.
+              <span className="closing-line"><b>Let’s <RotatingVerb /></b> something</span>
+              <span className="closing-line">great together.</span>
             </span>
           </h2>
           <div className="closing-links">

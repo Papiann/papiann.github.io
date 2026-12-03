@@ -12,7 +12,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
   const i = projects.indexOf(p);
   // "More work" starts with the next project and wraps around.
   const others = [...projects.slice(i + 1), ...projects.slice(0, i)];
-  // Chapters in the fixed order; Overview always opens with the summary. Empty chapters are skipped.
+  // Chapters in the fixed order; Overview always opens with the summary. Empty chapters are skipped. No numbering.
   const sections = storyOrder
     .map((key) => {
       const b: Block = p.story[key] ?? {};
@@ -20,8 +20,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
       const filled = block.lead || block.question || block.body?.length || block.points?.length || block.images?.length;
       return filled ? { id: key, title: storyTitles[key], block } : null;
     })
-    .filter((s) => s !== null)
-    .map((s, n) => ({ ...s, num: String(n + 1).padStart(2, "0") }));
+    .filter((s) => s !== null);
   const contain = p.cover.kind === "contain";
 
   return (
@@ -51,12 +50,11 @@ export function CaseStudy({ project: p }: { project: Project }) {
           </Reveal>
 
           <div className="case-body">
-            <Toc items={sections.map(({ id, title, num }) => ({ id, title, num }))} />
+            <Toc items={sections.map(({ id, title }) => ({ id, title }))} />
             <article>
-              {sections.map(({ id, title, num, block: b }) => (
+              {sections.map(({ id, title, block: b }) => (
                 <section key={id} id={id} className="case-section" aria-labelledby={`h-${id}`}>
                   <Reveal>
-                    <p className="case-num" aria-hidden="true">{num}</p>
                     <h2 id={`h-${id}`}>{title}</h2>
                     {b.lead && <p className="case-lead">{b.lead}</p>}
                     {b.body && b.body.length > 0 && <div className="prose">{b.body.map((t, k) => <p key={k}>{t}</p>)}</div>}
@@ -80,7 +78,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
                 <Reveal as="li" key={o.slug} delay={k * 0.05}>
                   <Link className="more-card" href={`/${o.slug}/`}>
                     <Frame frame={o.media[0]} />
-                    <span className="num">{k === 0 ? "Next" : String(k + 1).padStart(2, "0")}</span>
+                    {k === 0 && <span className="num">Next</span>}
                     <div><b>{o.title}</b><span>{o.tagline}</span></div>
                   </Link>
                 </Reveal>
