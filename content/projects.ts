@@ -45,15 +45,15 @@ const gowes = [
   img("/img/work/gowes-1.webp", 960, 540, "GoWes title slide"),
   img("/img/work/gowes-2.webp", 960, 540, "GoWes presentation slide"),
   img("/img/work/gowes-3.webp", 960, 540, "GoWes presentation slide"),
-  img("/img/work/gowes-4.webp", 1844, 1274, "GoWes app screens"),
-  img("/img/work/gowes-5.webp", 2048, 1448, "GoWes app screens"),
+  img("/img/work/gowes-4.webp", 1844, 1274, "GoWes on iPhone: plan your ride, the route map with NO₂ levels, the launch screen, route recommendations and why a route is recommended"),
+  img("/img/work/gowes-5.webp", 2048, 1448, "GoWes final design in Figma: map, plan ride, route options, time filter, onboarding, error alerts and information sheets"),
 ];
 const feelo = [
   img("/img/work/feelo-1.webp", 1920, 1080, "Feelo title slide"),
   img("/img/work/feelo-2.webp", 1920, 1080, "Feelo presentation slide"),
   img("/img/work/feelo-3.webp", 1920, 1080, "Feelo presentation slide"),
-  img("/img/work/feelo-4.webp", 1920, 1080, "Feelo app screens"),
-  img("/img/work/feelo-5.webp", 2048, 822, "Feelo app screens"),
+  img("/img/work/feelo-4.webp", 1920, 1080, "Feelo’s AI motion detection on iPad: a child pops bubbles and pumps a ball with hand movements"),
+  img("/img/work/feelo-5.webp", 2048, 822, "Feelo user flow in Figma, from choosing a story through movement activities to sticker rewards"),
 ];
 const bixbox = {
   2: img("/img/bixbox-2.jpg", 756, 425, "Bixbox dashboard on desktop"),

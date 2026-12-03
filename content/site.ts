@@ -22,17 +22,23 @@ export type TabGroup = "home" | "work" | "play" | "about";
 export const groupOf = (sectionId: string): TabGroup =>
   sectionId.startsWith("work") ? "work" : (sectionId as TabGroup);
 
-export type Tile = { span: 2 | 3 | 4 | 5; src: string; label: string; href: string; look: "cover" | "screen" | "phone" | "tall" };
+/**
+ * Hero mosaic tile. 6-column grid of square cells: `wide` tiles take two cells.
+ * The default order fills two rows exactly (wide·sq·sq·wide / sq·sq·wide·sq·sq); visitors can drag to reorder.
+ * look: "cover" = full-bleed artwork, "screen" = landscape UI on a white card, "phone" = portrait screen.
+ */
+export type Tile = { id: string; wide?: boolean; src: string; label: string; href: string; look: "cover" | "screen" | "phone" };
 
 export const heroTiles: Tile[] = [
-  { span: 4, src: "/img/work/gowes-1.webp", label: "GoWes", href: "/gowes/", look: "cover" },
-  { span: 2, src: "/img/gawein-1.jpg", label: "GAWE-IN", href: "/gawe-in/", look: "phone" },
-  { span: 3, src: "/img/alumni-2.jpg", label: "Alumni UI", href: "/alumni-ui/", look: "screen" },
-  { span: 3, src: "/img/work/feelo-1.webp", label: "Feelo", href: "/feelo/", look: "cover" },
-  { span: 3, src: "/img/wiradha-2.jpg", label: "Wiradha", href: "/wiradha/", look: "screen" },
-  { span: 2, src: "/img/calorify-1.jpg", label: "Calorify", href: "/#play", look: "tall" },
-  { span: 5, src: "/img/bixbox-2.jpg", label: "Bixbox", href: "/bixbox/", look: "screen" },
-  { span: 2, src: "/img/fuki-1.jpg", label: "FUKI", href: "/#play", look: "tall" },
+  { id: "gowes", wide: true, src: "/img/work/gowes-4.webp", label: "GoWes", href: "/gowes/", look: "cover" },
+  { id: "gawein", src: "/img/gawein-1.jpg", label: "GAWE-IN", href: "/gawe-in/", look: "phone" },
+  { id: "bixbox", src: "/img/bixbox-5.jpg", label: "Bixbox", href: "/bixbox/", look: "phone" },
+  { id: "feelo", wide: true, src: "/img/work/feelo-4.webp", label: "Feelo", href: "/feelo/", look: "cover" },
+  { id: "calorify", src: "/img/calorify-5.jpg", label: "Calorify", href: "/#play", look: "phone" },
+  { id: "fuki", src: "/img/fuki-1.jpg", label: "FUKI", href: "/#play", look: "phone" },
+  { id: "alumni", wide: true, src: "/img/alumni-2.jpg", label: "Alumni UI", href: "/alumni-ui/", look: "screen" },
+  { id: "wiradha", src: "/img/wiradha-2.jpg", label: "Wiradha", href: "/wiradha/", look: "screen" },
+  { id: "photo", src: "/img/photo-night-1.jpg", label: "Photography", href: "/#play", look: "cover" },
 ];
 
 export type PlayItem = { src: string; w: number; h: number; title: string; caption: string };
