@@ -89,7 +89,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
           </section>
         </div>
       </main>
-      <Footer />
+      <Footer compact />
     </>
   );
 }

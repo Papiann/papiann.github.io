@@ -58,7 +58,7 @@ Home (`/`):
 | `#work-1` … `#work-6` | Projects | From `projects`, in order. Info column + `.media` (wide frame + 2 frames). "View case study" and the media both link to `/<slug>/` |
 | `#play` | Carousel | `playItems`: Calorify, FUKI Fasilkom UI, photography, with glass prev/next |
 | `#about` | About | Story (+ portrait), Experience, Also built, Education, Kind words |
-| `footer.closing` | Closing (every page, `components/Closing.tsx` via `Footer`) | "**Let’s create** something great together." with the verb swiping up through create → build → make → design; email + copy button; LinkedIn / GitHub / Instagram with brand marks; the runner mini game; copyright line. Kept compact so it doesn't dominate the page |
+| `footer.closing` | Closing (home only, `components/Closing.tsx` via `Footer`; case studies use `<Footer compact />` = copyright line only) | "**Let’s create** something great together." with the verb swiping up through create → build → make → design; email + copy button; LinkedIn / GitHub / Instagram with brand marks; the runner mini game; copyright line. Kept compact so it doesn't dominate the page |
 
 Case study (`/<slug>/`): eyebrow, h1, tagline, reading time (computed from the words, 200 wpm), facts (Year, Role, Stack, Scope), tags → cover frame → sticky numbered table of contents + chapters in a fixed order: **Overview → Problem → Research → Ideation → Design → Lessons** (`storyOrder` in `content/projects.ts`). Each chapter is a `Block` (`lead`, `body`, `points`, `question` for a "How might we" pull quote, `images`). Overview always opens with `summary`. Empty chapters are skipped and the numbers close up → "More work" (next project first).
 
