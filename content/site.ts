@@ -7,7 +7,7 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/rafirasendryafavian/",
   instagram: "https://www.instagram.com/rafi.favian/",
   github: "https://github.com/Papiann",
-  resume: "https://drive.google.com/file/d/1gQC3-LBNMuois1kjlP7RdlC7r6vFrAax/view?usp=sharing",
+  resume: "https://drive.google.com/file/d/1IVFD2FvqgqlDSTTVQGOuyEpYtfzoa3QN/view?usp=sharing",
 };
 
 /** Home-page sections, in order. `group` decides which nav tab lights up. */
