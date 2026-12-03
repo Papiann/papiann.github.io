@@ -1,0 +1,127 @@
+# CLAUDE.md — Rafi Favian Portfolio
+
+Context for Claude Code. The owner is Rafi Rasendrya Favian (GitHub: Papiann), a product designer in Jakarta. **Reply to Rafi in Bahasa Indonesia**; keep code, comments and site copy in English.
+
+## What this repo is
+
+A personal portfolio website built with **Next.js (App Router) + TypeScript**, exported as static HTML (`output: "export"`) and hosted on GitHub Pages at https://papiann.github.io. Animation uses **Motion** (`motion/react`), smooth scrolling uses **Lenis** (`lenis/react`). No CSS framework: one hand-written stylesheet.
+
+- **Structure** is inspired by https://charleshonig.design: full-screen sections, one project per screen (sticky info on the left, media mosaic on the right), a draggable hero mosaic, a Play carousel, an About section, and **a separate page per case study** (like charleshonig.design/contracts).
+- **Visual language** follows the Apple Human Interface Guidelines and Liquid Glass. The HIG reference pages used are in https://github.com/dickwu/apple-design-skill (`references/hig/`).
+- **History:** first a 1:1 rebuild of the Framer site https://papiann.framer.website, then a plain-HTML "glass edition" (case studies in modal sheets), now this Next.js version with real case-study pages.
+
+## Files
+
+```
+app/layout.tsx             Root layout: fonts, metadata, <Providers>, <Nav>, <ContactPopover>
+app/page.tsx               Home: hero + mosaic, one <WorkSection> per project, Play, About
+app/[slug]/page.tsx        Case-study pages, one per project (generateStaticParams, dynamicParams = false)
+app/template.tsx           Page transition (opacity only — a transform would break fixed/sticky children)
+app/not-found.tsx          404 (exported as out/404.html, which GitHub Pages serves)
+app/globals.css            All styles. Tokens in :root, dark tokens in prefers-color-scheme
+app/fonts/                 Open Sauce Sans 500/600 (display type only, loaded with next/font/local)
+content/projects.ts        Every project: home-page info, media frames, case-study sections. Typed.
+content/site.ts            Contact, nav tabs, hero tiles, Play items, experience, education, testimonials, "Also built"
+components/                Nav, Providers (Lenis, Motion, shortcuts, shared UI state), Mosaic, SectionPager,
+                           WorkSection, Frame, Play, About, ContactPopover, Reveal, Clock, Footer, Icons
+components/case/           CaseStudy, Toc (sticky "On this page"), Figures (auto layout by image shape)
+lib/useMedia.ts            Media-query hook (Reduce Motion, fine pointer)
+public/img/                Images. img/*.jpg come from the portfolio PDF; img/work/*.webp are the GoWes/Feelo slides
+scripts/optimize-images.mjs  Converts PNGs in public/img to WebP (npm run images)
+.github/workflows/deploy.yml Builds and deploys to GitHub Pages on every push to main
+README.md                  Human-facing notes (Indonesian)
+```
+
+## Commands
+
+```bash
+npm install
+npm run dev          # http://localhost:3000 with hot reload
+npm run build        # static export into out/
+npm run start        # serve out/ locally to check the production build
+npm run typecheck
+npm run images       # after dropping new PNG exports into public/img
+```
+
+Deploy by merging into `main`; the GitHub Action builds and publishes. In the repo settings, Pages › Source must be **GitHub Actions**. Rafi prefers working on a branch, then merging through a pull request.
+
+## Page anatomy
+
+Home (`/`):
+
+| id | Section | Notes |
+| --- | --- | --- |
+| `#home` | Hero | h1 statement, lede, meta (Jakarta · live WIB clock · "Open to new roles"), `<Mosaic>` of 8 draggable tiles (`heroTiles`) |
+| `#work-1` … `#work-6` | Projects | From `projects`, in order. Info column + `.media` (wide frame + 2 frames). "View case study" and the media both link to `/<slug>/` |
+| `#play` | Carousel | `playItems`: Calorify, FUKI Fasilkom UI, photography, with glass prev/next |
+| `#about` | About | Story (+ portrait), Experience, Also built, Education, Kind words, Say hello |
+
+Case study (`/<slug>/`): eyebrow, h1, tagline, reading time (computed from the words, 200 wpm), facts (Year, Role, Stack, Scope), tags → cover frame → sticky table of contents + sections (Overview from `summary`, then `sections`) → "More work" (next project first).
+
+**Adding a project** is one entry in `content/projects.ts` (put images in `public/img/`). The home section, pager dot, case-study page and "More work" card all follow. Optionally add a hero tile in `content/site.ts`.
+
+Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on white), `phones` (2–3 phone screens side by side). In case-study sections, `Figures` picks the layout from each image's shape, so set `w`/`h` correctly.
+
+## Design rules (keep these)
+
+1. **Two layers.** Liquid Glass (`.glass`, `.glass-strong`) is only for the floating functional layer:
+   - the nav bar and its sliding `.tab-lens`
+   - the section pager
+   - the carousel buttons
+   - the back button on case-study pages and the Contact popover
+   - the drag lens, shown only while the pointer is over a draggable tile
+
+   Content (tiles, frames, cards, captions, tags) uses opaque surfaces. Never put glass on content. Source: HIG `materials.md` › Liquid Glass.
+2. **One accent.** Lime `--accent: #ccf500` (from Rafi's Framer "Lime" token), with `--on-accent: #1d1d1f` text (13.3:1). Use it only for the primary action (Resume) and the status dot. Don't spread it.
+3. **System appearance only.** No theme toggle (HIG `dark-mode.md`). Every color comes from the tokens in `:root` and their dark overrides; don't hard-code colors in components.
+4. **Type.** The display face is Open Sauce Sans (headlines only). Body and controls use the system stack (`-apple-system`, SF Pro, Inter fallback). Body is 17px. Nothing below 12px.
+5. **Contrast.** Body text ≥ 4.5:1, large text ≥ 3:1. Current values:
+   - `--label-2` `#6e6e73` on `#f5f5f7` = 4.66:1
+   - dark `#a1a1a6` on `#000` = 8.1:1
+
+   Re-check whenever a color changes.
+6. **Targets.** Interactive elements are at least 44×44px on touch. Every icon-only button has an `aria-label`.
+7. **Motion.** Motion is brief, purposeful and plays once. Easing is `--ease: cubic-bezier(.32,.72,0,1)`. Every animation must stop under `prefers-reduced-motion`.
+8. **Accessibility settings.** Keep the `prefers-reduced-transparency` (glass becomes opaque) and `prefers-contrast: more` blocks working when adding new surfaces.
+9. **Breakpoints.**
+   - `max-width: 1100px`: single-column work sections and case-study hero, keycaps and the case-study table of contents hidden.
+   - `max-width: 699.98px`: the top nav becomes a bottom glass tab bar, the pager is hidden, and on case-study pages the glass Back button replaces the mobile brand pill.
+
+## Interactions
+
+- Smooth scrolling with Lenis (off under reduced motion). Section jumps go through `useScrollToSection`.
+- Live Jakarta clock (`<Clock>`, `Intl` with `Asia/Jakarta`).
+- Glass specular highlight that follows the pointer (`--mx` / `--my` on `.glass`).
+- Reveal-on-enter (`<Reveal>`, Motion `whileInView`, runs once).
+- The current section moves the nav lens (Motion shared layout, `layoutId="tab-lens"`) and the active pager dot. On case-study pages the Work tab is current.
+- Keyboard shortcuts: **H W P A** jump to sections (from a case study they navigate home first), **C** opens Contact. Ignored in inputs and open dialogs.
+- Hero tile drag with rubber-band spring-back (Motion `drag`), plus the glass lens. Fine pointers only, off under reduced motion. A drag doesn't trigger the tile link.
+- Carousel prev/next buttons and arrow keys, with disabled states at the ends.
+- Case-study pages: sticky table of contents highlights the section in view; Back returns to that project's section on the home page.
+- Page transition: a short fade on every route change.
+- Contact popover: a `<dialog>` with a copy-email button and an `aria-live` status message.
+
+## Content facts (don't invent)
+
+- **Experience:**
+  - Apple Developer Academy @ BINUS, Product Designer, Mar–Dec 2026
+  - kumparan, Product Designer Intern, Jun 2025–Feb 2026
+  - UI Directorate of Career Development & Alumni Relations, Data Tracer Study Intern, May 2024–Mar 2025
+  - APP Group Sinarmas, UI/UX Designer Intern, Sep–Dec 2024
+  - SOKO Financial, UI/UX Designer Intern, Apr–Jul 2024
+  - Calorify.id, Creative Media Designer, Jul 2023–Jan 2024
+- **Education:** Universitas Indonesia, B.Sc. Computer Science, 2021–2025. Thesis: competency-map visualisation of Indonesian CS lecturers, designed with UCD.
+- **Contact:** rafirf109@gmail.com · +62 812-8537-4194 · linkedin.com/in/rafirasendryafavian · instagram.com/rafi.favian · github.com/Papiann
+- **Resume:** https://drive.google.com/file/d/1gQC3-LBNMuois1kjlP7RdlC7r6vFrAax/view
+- **Testimonials:** the three quotes (Haikal Izzanour, Brian Chang, Syukra Wahyu) come from Rafi's Framer site. Don't add new ones.
+- Don't add fake metrics, visitor counters or an "Ask AI" feature without a real backend.
+
+## Known issues / TODO
+
+- [ ] Replace the `public/img/*` images, which come from a compressed PDF, with full-resolution Figma exports (keep the file names).
+- [ ] Rafi should proofread the project copy for Bixbox, Alumni UI, GAWE-IN and Wiradha (it was written from his CV and portfolio PDF).
+- [ ] Case studies are short (Challenge / Objective / Results or What I did). `content/projects.ts` has `TODO(Rafi)` notes where research, process and findings would go.
+- [ ] Possible case studies from the GitHub profile with no images yet: iBrag, KitaADEM, Bahari (listed under "Also built").
+- [ ] Old URLs (`/about/`, `/portfolio/gowes/`, …) now show the 404 page.
+- [ ] Optional: a favicon and an og:image.
+- [ ] After changes, check desktop (1440×900), tablet (1000px) and phone (390×844), in light and dark, plus reduced motion and reduced transparency.
