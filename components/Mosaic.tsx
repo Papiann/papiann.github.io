@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { motion } from "motion/react";
 import {
   DndContext,
   DragOverlay,
@@ -35,14 +35,13 @@ const announcements: Announcements = {
 /**
  * Hero mosaic. Visitors can drag tiles to reorder them (mouse: drag; touch: long-press then drag;
  * keyboard: Space to pick up, arrows to move, Space to drop). Other tiles glide into place.
- * A glass lens follows a fine pointer over the tiles. A drag never counts as a click on the tile link.
+ * Over a tile the site cursor (components/Cursor.tsx) becomes a glass lens; <html data-dragging> tells it a drag is on.
+ * A drag never counts as a click on the tile link.
  */
 export function Mosaic() {
-  const fine = useMedia("(hover: hover) and (pointer: fine)");
   const reduce = useMedia("(prefers-reduced-motion: reduce)");
   const [order, setOrder] = useState(() => heroTiles.map((t) => t.id));
   const [active, setActive] = useState<Tile | null>(null);
-  const [hover, setHover] = useState(false);
   const justDropped = useRef(0);
 
   const sensors = useSensors(
@@ -54,14 +53,14 @@ export function Mosaic() {
     }),
   );
 
-  // Lens position (springy follow).
-  const x = useMotionValue(-100);
-  const y = useMotionValue(-100);
-  const sx = useSpring(x, { stiffness: 900, damping: 60, mass: 0.4 });
-  const sy = useSpring(y, { stiffness: 900, damping: 60, mass: 0.4 });
-  const showLens = fine && !reduce;
-
-  const onStart = ({ active: a }: DragStartEvent) => setActive(byId.get(String(a.id)) ?? null);
+  const setDragging = (on: boolean) => {
+    if (on) document.documentElement.dataset.dragging = "true";
+    else delete document.documentElement.dataset.dragging;
+  };
+  const onStart = ({ active: a }: DragStartEvent) => {
+    setActive(byId.get(String(a.id)) ?? null);
+    setDragging(true);
+  };
   // Reorder live while dragging so the grid reflows under the pointer.
   const onOver = ({ active: a, over }: DragOverEvent) => {
     if (!over || a.id === over.id) return;
@@ -69,6 +68,7 @@ export function Mosaic() {
   };
   const onEnd = (_: DragEndEvent) => {
     setActive(null);
+    setDragging(false);
     justDropped.current = performance.now();
   };
 
@@ -76,12 +76,6 @@ export function Mosaic() {
     <>
       <div
         className="mosaic-wrap"
-        onPointerMove={(e) => {
-          x.set(e.clientX);
-          y.set(e.clientY);
-        }}
-        onPointerEnter={() => setHover(true)}
-        onPointerLeave={() => setHover(false)}
         // Swallow the click that can follow a drop.
         onClickCapture={(e) => {
           if (performance.now() - justDropped.current < 300) {
@@ -101,7 +95,10 @@ export function Mosaic() {
           onDragStart={onStart}
           onDragOver={onOver}
           onDragEnd={onEnd}
-          onDragCancel={() => setActive(null)}
+          onDragCancel={() => {
+            setActive(null);
+            setDragging(false);
+          }}
         >
           {/* No sorting transforms: the order state changes live and Motion animates the reflow. */}
           <SortableContext items={order} strategy={() => null}>
@@ -117,17 +114,6 @@ export function Mosaic() {
         </DndContext>
       </div>
 
-      {showLens && (
-        <motion.div
-          className={`lens glass${active ? " grab" : ""}`}
-          aria-hidden="true"
-          style={{ x: sx, y: sy }}
-          animate={{ opacity: hover || active ? 1 : 0, scale: active ? 1.5 : hover ? 1 : 0.6 }}
-          transition={{ type: "spring", bounce: 0.25, duration: 0.35 }}
-        >
-          <span className="lens-tip">Drag to reorder</span>
-        </motion.div>
-      )}
     </>
   );
 }
@@ -155,6 +141,8 @@ function SortableTile({ tile, index, reduce }: { tile: Tile; index: number; redu
         className="tile-link"
         aria-label={tile.label}
         draggable={false}
+        data-cursor="drag"
+        data-cursor-label="Drag to reorder"
         {...dragAttrs}
         {...listeners}
       >

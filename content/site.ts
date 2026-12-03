@@ -70,7 +70,7 @@ export const experience = [
 ];
 
 export const education = [
-  { org: "Universitas Indonesia", role: "B.Sc. Computer Science", when: "2021 – 2025" },
+  { org: "Universitas Indonesia", role: "B.Sc. Information Systems, Faculty of Computer Science", when: "2021 – 2025" },
   { org: "Thesis", role: "Competency map of Indonesian CS lecturers, designed with UCD", when: "2025" },
   { org: "NUS Enterprise", role: "Winter Programme in Entrepreneurship", when: "2025" },
 ];

@@ -5,6 +5,7 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Nav } from "@/components/Nav";
 import { ContactPopover } from "@/components/ContactPopover";
+import { Cursor } from "@/components/Cursor";
 import { themeColors, themeScript } from "@/lib/theme-script";
 
 // Open Sauce Sans: display type only (headlines). Body uses the system stack.
@@ -19,7 +20,7 @@ const display = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://papiann.github.io"),
+  metadataBase: new URL("https://rafifavian.com"),
   title: { default: "Rafi Favian — Product Designer", template: "%s — Rafi Favian" },
   description: "Rafi Favian is a product designer in Jakarta who turns complex problems into clear, considered interfaces.",
   openGraph: {
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Nav />
           {children}
           <ContactPopover />
+          <Cursor />
         </Providers>
       </body>
     </html>

@@ -41,7 +41,7 @@
   --ease: cubic-bezier(.32, .72, 0, 1);          /* iOS-like spring feel */
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --page: 1376px;
-  --gutter: clamp(20px, 5vw, 84px);
+  --gutter: clamp(24px, 7vw, 128px);
   --nav-h: 64px;
 }
 :root[data-theme="dark"] {
@@ -78,6 +78,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .skip { position: fixed; left: 16px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 12px; background: var(--label); color: var(--bg); transition: top .2s; }
 .skip:focus { top: 12px; }
 .muted { color: var(--label-2); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .icon { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------------------------------------------------------------------
@@ -240,20 +241,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   opacity: 0; transform: translateY(6px); transition: opacity .3s var(--ease), transform .3s var(--ease);
 }
 .tile-link:hover .tile-name, .tile-link:focus-visible .tile-name, .lifted .tile-name { opacity: 1; transform: none; }
-/* The glass lens stands in for the cursor over tiles (fine pointer, motion allowed) */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .tile-link { cursor: none; } }
-
-/* Drag lens: glass appears only while the pointer is over a draggable tile (materials.md exception for transient controls) */
-.lens {
-  position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none;
-  width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
-}
-.lens-tip {
-  position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); white-space: nowrap;
-  padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
-  background: var(--label); color: var(--bg); transition: opacity .3s;
-}
-.lens.grab .lens-tip { opacity: 0; }
 
 /* ---------- Work (one project per screen) ---------- */
 .work .wrap { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: clamp(32px, 6vw, 112px); align-items: start; flex: 1; }
@@ -312,19 +299,78 @@ a:hover > .frame img, .frame:hover img { transform: translateY(-6px); }
 /* ---------- About ---------- */
 .row { display: grid; grid-template-columns: minmax(160px, 260px) 1fr; gap: 32px; padding: 40px 0; border-top: 1px solid var(--separator); }
 .row:first-child { border-top: 0; padding-top: 0; }
-.story { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: start; }
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: clamp(32px, 5vw, 72px); align-items: start; }
 .story p + p { margin-top: 16px; }
 .story mark { background: none; color: inherit; box-shadow: inset 0 -.45em 0 color-mix(in srgb, var(--accent) 28%, transparent); }
-.portrait { border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 4.4; background: var(--surface-2); }
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+/* Portrait: a two-card photo stack. Hover shuffles it — the front card is pushed the way the pointer moves,
+   tilts and tucks behind while the back card comes forward (components/Portrait.tsx drives the transforms).
+   The back card rests fully hidden behind the front one. */
+.portrait {
+  position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0;
+  background: none; border-radius: 22px; isolation: isolate; cursor: default;
+}
+.portrait-card {
+  position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 22px;
+  background: var(--surface-2); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.14), inset 0 0 0 1px var(--separator);
+  transform-origin: 50% 50%; will-change: transform;
+  pointer-events: none; /* only the fixed stack box takes hover, so a swinging card can't re-trigger it */
+}
+.portrait-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; scale: 1.06; transition: scale .9s var(--ease); }
+.portrait:hover .portrait-card img { scale: 1; }
+@media (hover: none) { .portrait { cursor: pointer; } }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px 32px; }
 .cols b { display: block; font-weight: 600; }
 .cols .muted { font-size: 15px; }
 .cols .when { margin-top: 10px; font-size: 15px; font-variant-numeric: tabular-nums; }
 .cols .what { margin-top: 6px; font-size: 15px; }
-.links { display: flex; flex-wrap: wrap; gap: 10px; }
-.footer { padding: 32px var(--gutter) 40px; color: var(--label-2); font-size: 13px; }
-.footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--separator); padding-top: 24px; }
+/* ---------- Closing (footer on every page) ---------- */
+.closing { padding: clamp(40px, 5vw, 64px) var(--gutter) 24px; border-top: 1px solid var(--separator); }
+.closing-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px 48px; flex-wrap: wrap; }
+.closing-title {
+  position: relative; font: 700 clamp(22px, 2.1vw, 30px)/1.15 var(--display); letter-spacing: -.03em; color: var(--label-2);
+}
+.closing-title b { color: var(--label); font-weight: 700; }
+/* Two fixed lines: "Let’s <verb> something" / "great together." */
+.closing-line { display: block; white-space: nowrap; }
+/* Rotating verb: clipped box whose width eases to the current word; words swipe up through it. */
+/* Clip only top/bottom (for the swipe); sideways stays open so a longer word is never cut while the width catches up. */
+.verb { position: relative; display: inline-block; vertical-align: bottom; clip-path: inset(0 -2em); white-space: nowrap; height: 1.2em; margin-bottom: -.08em; }
+.verb-word { display: inline-block; }
+/* Hidden measuring copies: stacked inside the title box so they never widen the page. */
+.verb-measure { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: flex-start; visibility: hidden; pointer-events: none; white-space: nowrap; }
+.verb-measure > span { display: inline-block; }
+
+.closing-links { display: grid; gap: 8px; }
+.email-row { display: flex; align-items: center; gap: 4px; font-size: clamp(15px, 1.1vw, 16px); font-weight: 500; }
+.email:hover { text-decoration: underline; text-underline-offset: 4px; }
+.copy { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: var(--label); }
+.copy:hover { background: color-mix(in srgb, var(--label) 7%, transparent); }
+.copy .icon { width: 18px; height: 18px; }
+.copied { font-size: 13px; color: var(--label-2); min-width: 4em; }
+.profiles { list-style: none; display: flex; flex-wrap: wrap; gap: 0 24px; }
+.profiles a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; }
+.profiles a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.profiles .brand { width: 16px; height: 16px; flex: none; }
+.profiles .icon { width: 14px; height: 14px; color: var(--label-2); }
+
+/* Mini game */
+.game { margin-top: clamp(24px, 3vw, 36px); position: relative; }
+.game-hud { position: relative; height: 22px; }
+.game-score { font: 600 13px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.game-score .muted { margin-left: 14px; }
+.game-hint {
+  position: absolute; left: 50%; top: 22px; translate: -50% 0; display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--label-2); white-space: nowrap; pointer-events: none;
+}
+.game-hint kbd {
+  padding: 3px 6px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--label); color: var(--label);
+  font: 700 12px/1 var(--text); letter-spacing: .02em;
+}
+.game-canvas { display: block; width: 100%; height: 104px; color: var(--label); touch-action: none; /* swipes duck instead of scrolling */ }
+.closing-meta { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--separator); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--label-2); }
+/* Case studies: copyright line only, no CTA or game. */
+.closing-compact { padding-top: 0; border-top: 0; }
+.closing-compact .closing-meta { margin-top: 0; }
 
 /* ---------------------------------------------------------------------
    Case-study page
@@ -354,6 +400,17 @@ a:hover > .frame img, .frame:hover img { transform: translateY(-6px); }
 .case-section { scroll-margin-top: calc(var(--nav-h) + 40px); padding-bottom: clamp(56px, 7vw, 96px); }
 .case-section h2 { font: 600 clamp(26px, 2.4vw, 34px)/1.15 var(--display); letter-spacing: -.025em; margin-bottom: 18px; }
 .case-section .prose { max-width: 40em; font-size: 19px; line-height: 1.6; }
+.case-lead { max-width: 24em; margin-bottom: 18px; font: 400 clamp(22px, 2vw, 28px)/1.3 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+.case-question {
+  max-width: 34em; margin-top: 24px; padding: 18px 22px; border-radius: 18px;
+  background: var(--surface); box-shadow: inset 0 0 0 1px var(--separator);
+  font: 400 clamp(19px, 1.6vw, 22px)/1.4 var(--display); letter-spacing: -.015em;
+}
+.case-question::before { content: "How might we"; display: block; margin-bottom: 6px; font: 600 13px/1 var(--text); letter-spacing: 0; color: var(--label-2); }
+.case-points { max-width: 40em; margin-top: 20px; list-style: none; display: grid; gap: 12px; font-size: 17px; line-height: 1.55; }
+.case-points li { padding: 14px 18px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--separator); }
+.case-points b { font-weight: 600; }
+
 .case-section .prose p + p { margin-top: 18px; }
 .figs { margin-top: 32px; display: grid; gap: 14px; }
 .fig { border-radius: 22px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--separator); }
@@ -415,7 +472,7 @@ dialog { color: inherit; }
    Phone: top bar becomes a bottom tab bar (tab-bars.md)
    --------------------------------------------------------------------- */
 @media (max-width: 699.98px) {
-  :root { --nav-h: 56px; --gutter: 16px; }
+  :root { --nav-h: 56px; --gutter: 20px; }
   .section { min-height: 0; padding-top: 88px; padding-bottom: 56px; }
   .hero { padding-top: 96px; }
   .nav { inset: 10px 16px auto; }
@@ -450,7 +507,10 @@ dialog { color: inherit; }
   .car-ctrl { display: none; }
   .row { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
   .story { grid-template-columns: 1fr; gap: 24px; }
-  .footer { padding-bottom: 110px; }
+  .portrait { max-width: 320px; }
+  .closing { padding-bottom: 110px; }
+  .closing-top { flex-direction: column; }
+  .game-hint { top: 24px; }
   .case { padding-top: 88px; }
   .case-cover .frame, .case-cover .frame.phones { aspect-ratio: 4 / 3; border-radius: 18px; }
   .case-section .prose { font-size: 17px; }
@@ -467,7 +527,6 @@ dialog { color: inherit; }
    --------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
-  .lens { display: none; }
 }
 /* Reduce Transparency → opaque fallback for every glass surface */
 @media (prefers-reduced-transparency: reduce) {
@@ -483,3 +542,30 @@ dialog { color: inherit; }
 @media (prefers-contrast: more) {
   :root[data-theme="dark"] { --label-2: #c7c7cc; --separator: rgba(255,255,255,.5); --glass-hairline: rgba(255,255,255,.5); }
 }
+
+/* ---------------------------------------------------------------------
+   Pointer (components/Cursor.tsx) — iPadOS-style: a translucent circle that
+   snaps to controls, turns into an I-beam over text and a glass lens over
+   draggable tiles. Only on fine pointers with motion allowed; html.has-cursor
+   hides the system cursor while it is active.
+   --------------------------------------------------------------------- */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+.cursor {
+  position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none;
+  translate: -50% -50%; will-change: transform, width, height;
+  background: color-mix(in srgb, var(--label) 28%, transparent);
+  box-shadow: 0 0 0 .5px color-mix(in srgb, var(--bg) 60%, transparent);
+  -webkit-backdrop-filter: saturate(1.6); backdrop-filter: saturate(1.6);
+  transition: background-color .25s var(--ease);
+}
+.cursor-hover { background: color-mix(in srgb, var(--label) 14%, transparent); }
+.cursor-morph { background: color-mix(in srgb, var(--label) 9%, transparent); box-shadow: none; }
+.cursor-beam { background: color-mix(in srgb, var(--label) 70%, transparent); box-shadow: none; }
+.cursor.glass { position: fixed; background: var(--glass-fill); box-shadow: var(--glass-shadow), inset 0 0 0 1.5px rgba(255,255,255,.85), inset 0 0 0 2.5px rgba(0,0,0,.08); }
+.cursor-tip {
+  position: absolute; left: 50%; top: calc(100% + 10px); translate: -50% 0; white-space: nowrap;
+  padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+  background: var(--label); color: var(--bg);
+}
+html[data-dragging] .cursor-tip { opacity: 0; }
+@media (prefers-contrast: more) { .cursor { background: color-mix(in srgb, var(--label) 55%, transparent); } }

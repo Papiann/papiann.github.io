@@ -4,7 +4,7 @@ Context for Claude Code. The owner is Rafi Rasendrya Favian (GitHub: Papiann), a
 
 ## What this repo is
 
-A personal portfolio website built with **Next.js (App Router) + TypeScript**, exported as static HTML (`output: "export"`) and hosted on GitHub Pages at https://papiann.github.io. Animation uses **Motion** (`motion/react`), smooth scrolling uses **Lenis** (`lenis/react`). No CSS framework: one hand-written stylesheet.
+A personal portfolio website built with **Next.js (App Router) + TypeScript**, exported as static HTML (`output: "export"`). Live at **https://rafifavian.com** (Vercel, deploys from `main`). The GitHub Pages workflow still publishes https://papiann.github.io as a mirror. Animation uses **Motion** (`motion/react`), smooth scrolling uses **Lenis** (`lenis/react`). No CSS framework: one hand-written stylesheet.
 
 - **Structure** is inspired by https://charleshonig.design: full-screen sections, one project per screen (sticky info on the left, media mosaic on the right), a draggable hero mosaic, a Play carousel, an About section, and **a separate page per case study** (like charleshonig.design/contracts).
 - **Visual language** follows the Apple Human Interface Guidelines and Liquid Glass. The HIG reference pages used are in https://github.com/dickwu/apple-design-skill (`references/hig/`).
@@ -57,9 +57,10 @@ Home (`/`):
 | `#home` | Hero | h1 statement, lede, meta (Jakarta · live WIB clock · "Open to new roles"), `<Mosaic>`: 9 tiles (`heroTiles`) on a 6-column grid of square cells, `wide` tiles take two; default order fills two rows (wide·sq·sq·wide / sq·sq·wide·sq·sq). Visitors can drag to reorder (not saved) |
 | `#work-1` … `#work-6` | Projects | From `projects`, in order. Info column + `.media` (wide frame + 2 frames). "View case study" and the media both link to `/<slug>/` |
 | `#play` | Carousel | `playItems`: Calorify, FUKI Fasilkom UI, photography, with glass prev/next |
-| `#about` | About | Story (+ portrait), Experience, Also built, Education, Kind words, Say hello |
+| `#about` | About | Story (+ portrait), Experience, Also built, Education, Kind words |
+| `footer.closing` | Closing (home only, `components/Closing.tsx` via `Footer`; case studies use `<Footer compact />` = copyright line only) | "**Let’s create** something great together." with the verb swiping up through create → build → make → design; email + copy button; LinkedIn / GitHub / Instagram with brand marks; the runner mini game; copyright line. Kept compact so it doesn't dominate the page |
 
-Case study (`/<slug>/`): eyebrow, h1, tagline, reading time (computed from the words, 200 wpm), facts (Year, Role, Stack, Scope), tags → cover frame → sticky table of contents + sections (Overview from `summary`, then `sections`) → "More work" (next project first).
+Case study (`/<slug>/`): eyebrow, h1, tagline, reading time (computed from the words, 200 wpm), facts (Year, Role, Stack, Scope), tags → cover frame → sticky table of contents + chapters in a fixed order (no numbers): **Overview → Problem → Research → Ideation → Design → Lessons** (`storyOrder` in `content/projects.ts`). Each chapter is a `Block` (`lead`, `body`, `points`, `question` for a "How might we" pull quote, `images`). Overview always opens with `summary`. Empty chapters are skipped → "More work" (next project first).
 
 **Adding a project** is one entry in `content/projects.ts` (put images in `public/img/`). The home section, pager dot, case-study page and "More work" card all follow. Optionally add a hero tile in `content/site.ts`.
 
@@ -72,7 +73,7 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
    - the section pager
    - the carousel buttons
    - the back button on case-study pages and the Contact popover
-   - the drag lens, shown only while the pointer is over a draggable tile
+   - the pointer's drag lens, shown only while the pointer is over a draggable tile
 
    Content (tiles, frames, cards, captions, tags) uses opaque surfaces. Never put glass on content. Source: HIG `materials.md` › Liquid Glass.
 2. **One accent.** Modern blue `--accent: #2563eb`, with white `--on-accent` text (5.17:1). Use it only for the primary action (Resume), the status dot and the Story highlight. Don't spread it. (It replaced the earlier lime `#ccf500` in Dec 2026 at Rafi's request.)
@@ -99,11 +100,15 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
 - Reveal-on-enter (`<Reveal>`, Motion `whileInView`, runs once).
 - The current section moves the nav lens (Motion shared layout, `layoutId="tab-lens"`) and the active pager dot. On case-study pages the Work tab is current.
 - Keyboard shortcuts: **H W P A** jump to sections (from a case study they navigate home first), **C** opens Contact. Ignored in inputs and open dialogs.
-- Hero tiles reorder by drag and drop (dnd-kit): mouse drag after 6px, touch long-press (250ms), keyboard Space to pick up / arrows / Space to drop, Enter still opens the link. The order updates live and Motion `layout` animates the reflow; `DragOverlay` shows the lifted tile. Screen-reader announcements use tile names. The glass lens follows a fine pointer over the tiles (off under reduced motion). The click that can follow a drop is swallowed.
+- Hero tiles reorder by drag and drop (dnd-kit): mouse drag after 6px, touch long-press (250ms), keyboard Space to pick up / arrows / Space to drop, Enter still opens the link. The order updates live and Motion `layout` animates the reflow; `DragOverlay` shows the lifted tile. Screen-reader announcements use tile names. Over a tile the site pointer becomes a glass lens labelled "Drag to reorder" (`data-cursor="drag"`, `data-cursor-label`); `<html data-dragging>` grows it during a drag. The click that can follow a drop is swallowed.
 - Carousel prev/next buttons and arrow keys, with disabled states at the ends.
 - Case-study pages: sticky table of contents highlights the section in view; Back returns to that project's section on the home page.
 - Page transition: a short fade on every route change.
 - Contact popover: a `<dialog>` with a copy-email button and an `aria-live` status message.
+- Pointer (`components/Cursor.tsx`), iPadOS-style, fine pointers only and off under reduced motion: translucent circle; snaps to small controls (≤480×80) as a highlight with slight parallax; grows over large links; I-beam over text; glass lens over `[data-cursor="drag"]`. It hides while a modal `<dialog>` is open (the top layer would cover it) and `html.has-cursor` hides the system cursor only while it's active.
+- Story portrait (`components/Portrait.tsx`): a two-card photo stack (the back card rests fully hidden behind the front one). Hover shuffles it: the front card is pushed the way the mouse is moving (enter from top → down, from bottom → up), tilts, tucks behind, and the back card comes forward; leaving shuffles back the same way. Cards have `pointer-events: none` so a swinging card can't re-trigger hover. Pointer label "Shuffle photos" (`data-cursor-label`). Focus and tap shuffle too.
+- Closing verb: swipes up every 2.4s (old word out the top, new in from below); the clipped box eases its width to the word, measured from hidden copies. Static under reduced motion. Screen readers get one fixed sentence.
+- Mini game (`components/RunnerGame.tsx`): canvas endless runner with an original side-view pixel runner (leaning, arms bent, two-frame stride) crossing a Jakarta skyline (with Monas). Cones on the ground; birds from 120 points at three heights (low: jump, mid: duck, high: pass). Space / ↑ / tap to start and jump; hold ↓ or S (swipe down on touch) to duck, which also fast-falls in the air. Keys are only captured while the game is on screen and focus isn't on a control. High score in `localStorage["runner-hi"]`. Colours come from `--label`, so it follows the theme. Pauses off-screen.
 - Light/dark switch in the nav: the knob position comes from CSS (`[data-theme]`), so it's correct before hydration; the page cross-fades with the View Transitions API (skipped under reduced motion).
 
 ## Content facts (don't invent)
@@ -115,7 +120,8 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
   - APP Group Sinarmas, UI/UX Designer Intern, Sep–Dec 2024
   - SOKO Financial, UI/UX Designer Intern, Apr–Jul 2024
   - Calorify.id, Creative Media Designer, Jul 2023–Jan 2024
-- **Education:** Universitas Indonesia, B.Sc. Computer Science, 2021–2025. Thesis: competency-map visualisation of Indonesian CS lecturers, designed with UCD.
+- **Education:** Universitas Indonesia, B.Sc. Information Systems (Faculty of Computer Science), 2021–2025. Rafi confirmed Information Systems via his LinkedIn and GitHub. Thesis: competency-map visualisation of Indonesian CS lecturers, designed with UCD.
+- **Story (About):** two paragraphs condensed from Rafi's LinkedIn About. Photos: `portrait-academy.jpg` (default) and `portrait-graduation.jpg` (on hover/tap).
 - **Contact:** rafirf109@gmail.com · +62 812-8537-4194 · linkedin.com/in/rafirasendryafavian · instagram.com/rafi.favian · github.com/Papiann
 - **Resume:** https://drive.google.com/file/d/1gQC3-LBNMuois1kjlP7RdlC7r6vFrAax/view
 - **Testimonials:** the three quotes (Haikal Izzanour, Brian Chang, Syukra Wahyu) come from Rafi's Framer site. Don't add new ones.
@@ -125,7 +131,7 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
 
 - [ ] Replace the `public/img/*` images, which come from a compressed PDF, with full-resolution Figma exports (keep the file names).
 - [ ] Rafi should proofread the project copy for Bixbox, Alumni UI, GAWE-IN and Wiradha (it was written from his CV and portfolio PDF).
-- [ ] Case studies are short (Challenge / Objective / Results or What I did). `content/projects.ts` has `TODO(Rafi)` notes where research, process and findings would go.
+- [ ] Case studies are short. No project has Lessons yet; GoWes and Feelo lack Research and Ideation; Bixbox, Alumni UI, GAWE-IN and Wiradha lack Problem. `content/projects.ts` has `TODO(Rafi)` notes per project.
 - [ ] Possible case studies from the GitHub profile with no images yet: iBrag, KitaADEM, Bahari (listed under "Also built").
 - [ ] Old URLs (`/about/`, `/portfolio/gowes/`, …) now show the 404 page.
 - [ ] Optional: an og:image.
