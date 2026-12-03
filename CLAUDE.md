@@ -59,7 +59,7 @@ Home (`/`):
 | `#play` | Carousel | `playItems`: Calorify, FUKI Fasilkom UI, photography, with glass prev/next |
 | `#about` | About | Story (+ portrait), Experience, Also built, Education, Kind words, Say hello |
 
-Case study (`/<slug>/`): eyebrow, h1, tagline, reading time (computed from the words, 200 wpm), facts (Year, Role, Stack, Scope), tags → cover frame → sticky table of contents + sections (Overview from `summary`, then `sections`) → "More work" (next project first).
+Case study (`/<slug>/`): eyebrow, h1, tagline, reading time (computed from the words, 200 wpm), facts (Year, Role, Stack, Scope), tags → cover frame → sticky numbered table of contents + chapters in a fixed order: **Overview → Problem → Research → Ideation → Design → Lessons** (`storyOrder` in `content/projects.ts`). Each chapter is a `Block` (`lead`, `body`, `points`, `question` for a "How might we" pull quote, `images`). Overview always opens with `summary`. Empty chapters are skipped and the numbers close up → "More work" (next project first).
 
 **Adding a project** is one entry in `content/projects.ts` (put images in `public/img/`). The home section, pager dot, case-study page and "More work" card all follow. Optionally add a hero tile in `content/site.ts`.
 
@@ -125,7 +125,7 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
 
 - [ ] Replace the `public/img/*` images, which come from a compressed PDF, with full-resolution Figma exports (keep the file names).
 - [ ] Rafi should proofread the project copy for Bixbox, Alumni UI, GAWE-IN and Wiradha (it was written from his CV and portfolio PDF).
-- [ ] Case studies are short (Challenge / Objective / Results or What I did). `content/projects.ts` has `TODO(Rafi)` notes where research, process and findings would go.
+- [ ] Case studies are short. No project has Lessons yet; GoWes and Feelo lack Research and Ideation; Bixbox, Alumni UI, GAWE-IN and Wiradha lack Problem. `content/projects.ts` has `TODO(Rafi)` notes per project.
 - [ ] Possible case studies from the GitHub profile with no images yet: iBrag, KitaADEM, Bahari (listed under "Also built").
 - [ ] Old URLs (`/about/`, `/portfolio/gowes/`, …) now show the 404 page.
 - [ ] Optional: an og:image.

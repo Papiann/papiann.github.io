@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { projects, readingTime, type Project } from "@/content/projects";
+import { projects, readingTime, storyOrder, storyTitles, type Block, type Project } from "@/content/projects";
 import { Frame } from "../Frame";
 import { Icon } from "../Icons";
 import { Reveal } from "../Reveal";
@@ -12,7 +12,16 @@ export function CaseStudy({ project: p }: { project: Project }) {
   const i = projects.indexOf(p);
   // "More work" starts with the next project and wraps around.
   const others = [...projects.slice(i + 1), ...projects.slice(0, i)];
-  const sections = [{ id: "overview", title: "Overview", body: [p.summary], images: undefined }, ...p.sections];
+  // Chapters in the fixed order; Overview always opens with the summary. Empty chapters are skipped.
+  const sections = storyOrder
+    .map((key) => {
+      const b: Block = p.story[key] ?? {};
+      const block = key === "overview" ? { ...b, body: [p.summary, ...(b.body ?? [])] } : b;
+      const filled = block.lead || block.question || block.body?.length || block.points?.length || block.images?.length;
+      return filled ? { id: key, title: storyTitles[key], block } : null;
+    })
+    .filter((s) => s !== null)
+    .map((s, n) => ({ ...s, num: String(n + 1).padStart(2, "0") }));
   const contain = p.cover.kind === "contain";
 
   return (
@@ -42,15 +51,23 @@ export function CaseStudy({ project: p }: { project: Project }) {
           </Reveal>
 
           <div className="case-body">
-            <Toc items={sections.map(({ id, title }) => ({ id, title }))} />
+            <Toc items={sections.map(({ id, title, num }) => ({ id, title, num }))} />
             <article>
-              {sections.map((s) => (
-                <section key={s.id} id={s.id} className="case-section" aria-labelledby={`h-${s.id}`}>
+              {sections.map(({ id, title, num, block: b }) => (
+                <section key={id} id={id} className="case-section" aria-labelledby={`h-${id}`}>
                   <Reveal>
-                    <h2 id={`h-${s.id}`}>{s.title}</h2>
-                    {s.body.length > 0 && <div className="prose">{s.body.map((b, k) => <p key={k}>{b}</p>)}</div>}
+                    <p className="case-num" aria-hidden="true">{num}</p>
+                    <h2 id={`h-${id}`}>{title}</h2>
+                    {b.lead && <p className="case-lead">{b.lead}</p>}
+                    {b.body && b.body.length > 0 && <div className="prose">{b.body.map((t, k) => <p key={k}>{t}</p>)}</div>}
+                    {b.question && <blockquote className="case-question"><p>{b.question}</p></blockquote>}
+                    {b.points && b.points.length > 0 && (
+                      <ul className="case-points">
+                        {b.points.map((pt) => <li key={pt.title}><b>{pt.title}</b> {pt.text}</li>)}
+                      </ul>
+                    )}
                   </Reveal>
-                  {s.images && s.images.length > 0 && <Figures images={s.images} contain={contain} />}
+                  {b.images && b.images.length > 0 && <Figures images={b.images} contain={contain} />}
                 </section>
               ))}
             </article>
