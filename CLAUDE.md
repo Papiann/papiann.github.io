@@ -57,7 +57,8 @@ Home (`/`):
 | `#home` | Hero | h1 statement, lede, meta (Jakarta · live WIB clock · "Open to new roles"), `<Mosaic>`: 9 tiles (`heroTiles`) on a 6-column grid of square cells, `wide` tiles take two; default order fills two rows (wide·sq·sq·wide / sq·sq·wide·sq·sq). Visitors can drag to reorder (not saved) |
 | `#work-1` … `#work-6` | Projects | From `projects`, in order. Info column + `.media` (wide frame + 2 frames). "View case study" and the media both link to `/<slug>/` |
 | `#play` | Carousel | `playItems`: Calorify, FUKI Fasilkom UI, photography, with glass prev/next |
-| `#about` | About | Story (+ portrait), Experience, Also built, Education, Kind words, Say hello |
+| `#about` | About | Story (+ portrait), Experience, Also built, Education, Kind words |
+| `footer.closing` | Closing (every page, `components/Closing.tsx` via `Footer`) | "**Let’s create** something great together." with the verb swiping up through create → build → make → design; email + copy button; LinkedIn / GitHub / Instagram with brand marks; the dribble mini game; copyright line |
 
 Case study (`/<slug>/`): eyebrow, h1, tagline, reading time (computed from the words, 200 wpm), facts (Year, Role, Stack, Scope), tags → cover frame → sticky numbered table of contents + chapters in a fixed order: **Overview → Problem → Research → Ideation → Design → Lessons** (`storyOrder` in `content/projects.ts`). Each chapter is a `Block` (`lead`, `body`, `points`, `question` for a "How might we" pull quote, `images`). Overview always opens with `summary`. Empty chapters are skipped and the numbers close up → "More work" (next project first).
 
@@ -106,6 +107,8 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
 - Contact popover: a `<dialog>` with a copy-email button and an `aria-live` status message.
 - Pointer (`components/Cursor.tsx`), iPadOS-style, fine pointers only and off under reduced motion: translucent circle; snaps to small controls (≤480×80) as a highlight with slight parallax; grows over large links; I-beam over text; glass lens over `[data-cursor="drag"]`. It hides while a modal `<dialog>` is open (the top layer would cover it) and `html.has-cursor` hides the system cursor only while it's active.
 - Story portrait (`components/Portrait.tsx`): a two-card photo stack (the back card rests fully hidden behind the front one). Hover shuffles it: the front card is pushed the way the mouse is moving (enter from top → down, from bottom → up), tilts, tucks behind, and the back card comes forward; leaving shuffles back the same way. Cards have `pointer-events: none` so a swinging card can't re-trigger hover. Pointer label "Shuffle photos" (`data-cursor-label`). Focus and tap shuffle too.
+- Closing verb: swipes up every 2.4s (old word out the top, new in from below); the clipped box eases its width to the word, measured from hidden copies. Static under reduced motion. Screen readers get one fixed sentence.
+- Mini game (`components/DribbleGame.tsx`): canvas endless runner with an original pixel basketball player dribbling past a Jakarta skyline (with Monas); cones, then defenders after 180 points. Space / ↑ / tap or click to start and jump; Space is only captured while the game is on screen and focus isn't on a control. High score in `localStorage["dribble-hi"]`. Colours come from `--label`, so it follows the theme. Pauses off-screen.
 - Light/dark switch in the nav: the knob position comes from CSS (`[data-theme]`), so it's correct before hydration; the page cross-fades with the View Transitions API (skipped under reduced motion).
 
 ## Content facts (don't invent)

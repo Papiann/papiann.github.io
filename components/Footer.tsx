@@ -1,10 +1,6 @@
+import { Closing } from "./Closing";
+
+/** Every page ends with the closing call to action (headline, email, profiles, mini game, copyright). */
 export function Footer() {
-  return (
-    <footer className="footer">
-      <div className="wrap">
-        <span>© 2026 Rafi Rasendrya Favian</span>
-        <span>Designed and built by hand in Jakarta</span>
-      </div>
-    </footer>
-  );
+  return <Closing />;
 }

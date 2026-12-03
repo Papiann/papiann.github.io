@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { contact, education, experience, otherProjects, testimonials } from "@/content/site";
-import { Icon } from "./Icons";
+import { education, experience, otherProjects, testimonials } from "@/content/site";
 import { Portrait } from "./Portrait";
 import { Reveal } from "./Reveal";
 
@@ -59,16 +58,6 @@ export function About() {
           </div>
         </Reveal>
 
-        <Reveal className="row">
-          <h2>Say hello</h2>
-          <div className="links">
-            <a className="btn-plain btn" href={`mailto:${contact.email}`}><Icon name="mail" />{contact.email}</a>
-            <a className="btn-plain btn" href={contact.phoneHref}><Icon name="phone" />{contact.phone}</a>
-            <a className="btn-plain btn" href={contact.linkedin} target="_blank" rel="noopener">LinkedIn <Icon name="arrowUpRight" /></a>
-            <a className="btn-plain btn" href={contact.instagram} target="_blank" rel="noopener">Instagram <Icon name="arrowUpRight" /></a>
-            <a className="btn-plain btn" href={contact.github} target="_blank" rel="noopener">GitHub <Icon name="arrowUpRight" /></a>
-          </div>
-        </Reveal>
       </div>
     </section>
   );
