@@ -1,0 +1,83 @@
+// Site-wide facts. Keep these in sync with CLAUDE.md › Content facts.
+
+export const contact = {
+  email: "rafirf109@gmail.com",
+  phone: "+62 812-8537-4194",
+  phoneHref: "tel:+6281285374194",
+  linkedin: "https://www.linkedin.com/in/rafirasendryafavian/",
+  instagram: "https://www.instagram.com/rafi.favian/",
+  github: "https://github.com/Papiann",
+  resume: "https://drive.google.com/file/d/1gQC3-LBNMuois1kjlP7RdlC7r6vFrAax/view?usp=sharing",
+};
+
+/** Home-page sections, in order. `group` decides which nav tab lights up. */
+export const navTabs = [
+  { id: "home", label: "Home", key: "h" },
+  { id: "work-1", label: "Work", key: "w" },
+  { id: "play", label: "Play", key: "p" },
+  { id: "about", label: "About", key: "a" },
+] as const;
+
+export type TabGroup = "home" | "work" | "play" | "about";
+export const groupOf = (sectionId: string): TabGroup =>
+  sectionId.startsWith("work") ? "work" : (sectionId as TabGroup);
+
+export type Tile = { span: 2 | 3 | 4 | 5; src: string; label: string; href: string; look: "cover" | "screen" | "phone" | "tall" };
+
+export const heroTiles: Tile[] = [
+  { span: 4, src: "/img/work/gowes-1.webp", label: "GoWes", href: "/gowes/", look: "cover" },
+  { span: 2, src: "/img/gawein-1.jpg", label: "GAWE-IN", href: "/gawe-in/", look: "phone" },
+  { span: 3, src: "/img/alumni-2.jpg", label: "Alumni UI", href: "/alumni-ui/", look: "screen" },
+  { span: 3, src: "/img/work/feelo-1.webp", label: "Feelo", href: "/feelo/", look: "cover" },
+  { span: 3, src: "/img/wiradha-2.jpg", label: "Wiradha", href: "/wiradha/", look: "screen" },
+  { span: 2, src: "/img/calorify-1.jpg", label: "Calorify", href: "/#play", look: "tall" },
+  { span: 5, src: "/img/bixbox-2.jpg", label: "Bixbox", href: "/bixbox/", look: "screen" },
+  { span: 2, src: "/img/fuki-1.jpg", label: "FUKI", href: "/#play", look: "tall" },
+];
+
+export type PlayItem = { src: string; w: number; h: number; title: string; caption: string };
+const play = (src: string, w: number, h: number, title: string, caption: string): PlayItem => ({ src, w, h, title, caption });
+
+export const playItems: PlayItem[] = [
+  play("/img/calorify-1.jpg", 590, 834, "Calorify", "Campaign key visual"),
+  play("/img/calorify-5.jpg", 370, 986, "Calorify", "Instagram story"),
+  play("/img/calorify-2.jpg", 960, 540, "Calorify", "Social carousel"),
+  play("/img/fuki-1.jpg", 429, 931, "FUKI Fasilkom UI", "Instagram feed"),
+  play("/img/fuki-3.jpg", 432, 540, "FUKI Fasilkom UI", "Event poster"),
+  play("/img/fuki-6.jpg", 432, 540, "FUKI Fasilkom UI", "Recruitment post"),
+  play("/img/fuki-9.jpg", 432, 540, "FUKI Fasilkom UI", "Ramadan post"),
+  play("/img/photo-day-1.jpg", 681, 1210, "Photography", "Day"),
+  play("/img/photo-day-3.jpg", 546, 970, "Photography", "Day"),
+  play("/img/photo-day-4.jpg", 646, 1121, "Photography", "Day"),
+  play("/img/photo-night-1.jpg", 681, 1210, "Photography", "Night"),
+  play("/img/photo-night-2.jpg", 681, 1210, "Photography", "Night"),
+  play("/img/photo-night-4.jpg", 696, 1248, "Photography", "Night"),
+];
+
+export const experience = [
+  { org: "Apple Developer Academy @ BINUS", role: "Product Designer", when: "Mar – Dec 2026" },
+  { org: "kumparan", role: "Product Designer Intern", when: "Jun 2025 – Feb 2026" },
+  { org: "Universitas Indonesia, CDA", role: "Data Tracer Study Intern", when: "May 2024 – Mar 2025" },
+  { org: "APP Group Sinarmas", role: "UI/UX Designer Intern", when: "Sep – Dec 2024" },
+  { org: "SOKO Financial", role: "UI/UX Designer Intern", when: "Apr – Jul 2024" },
+  { org: "Calorify.id", role: "Creative Media Designer", when: "Jul 2023 – Jan 2024" },
+];
+
+export const education = [
+  { org: "Universitas Indonesia", role: "B.Sc. Computer Science", when: "2021 – 2025" },
+  { org: "Thesis", role: "Competency map of Indonesian CS lecturers, designed with UCD", when: "2025" },
+  { org: "NUS Enterprise", role: "Winter Programme in Entrepreneurship", when: "2025" },
+];
+
+export const testimonials = [
+  { quote: "Rafi has this rare ability to hold the big picture and the smallest detail at the same time.", name: "Haikal Izzanour", org: "Apple Developer Academy" },
+  { quote: "He doesn’t just design – he asks the right questions until the work means something.", name: "Brian Chang", org: "Apple Developer Academy" },
+  { quote: "His taste is impeccable, his feedback is generous, and his commitment to the work never wavers.", name: "Syukra Wahyu", org: "Apple Developer Academy" },
+];
+
+/** Projects without a case study yet (from Rafi's GitHub profile README). Text only. */
+export const otherProjects = [
+  { name: "iBrag", what: "A running app with AI-powered auto-edit and auto-post, turning run stats, photos and activity data into aesthetic Instagram Stories.", role: "Product Designer & Developer", stack: "SwiftUI" },
+  { name: "KitaADEM", what: "Web platform for a Ministry of Education (via Puslapdik) assistance programme, helping SMP/MTs graduates from OAP, Special Regions and Repatriation backgrounds continue to SMA/SMK.", role: "Product Designer / UI-UX", stack: "TypeScript" },
+  { name: "Bahari", what: "Web platform visualising the professional competencies of Informatics and Computer Science lecturers across Indonesia, helping students and institutions explore expertise and publications.", role: "Product Designer & Developer", stack: "Java Spring Boot, Tailwind" },
+];

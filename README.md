@@ -1,63 +1,32 @@
-# Papiann Portfolio — versi kode sendiri
+# Rafi Favian — Portfolio
 
-Hasil rekonstruksi dari https://papiann.framer.website. Isinya HTML, CSS, dan JavaScript murni, tanpa framework dan tanpa build step.
+Portfolio pribadi yang dibuat dengan Next.js + TypeScript lalu di-export menjadi file statis untuk GitHub Pages. Strukturnya terinspirasi charleshonig.design, dan desainnya mengikuti Apple Human Interface Guidelines (Liquid Glass). Animasi memakai Motion, smooth scroll memakai Lenis.
 
-## Isi folder
-
-```
-index.html                  Beranda (grid kartu + judul besar yang berganti saat hover)
-about/index.html            About (intro yang terang saat di-scroll, testimoni, pengalaman)
-portfolio/index.html        Daftar proyek
-portfolio/gowes/index.html  Detail proyek GoWes
-portfolio/feelo/index.html  Detail proyek Feelo
-contact/index.html          Kontak
-404.html                    Halaman tidak ditemukan
-assets/css/style.css        Semua gaya + breakpoint
-assets/js/main.js           Interaksi (tema, jam Jakarta, animasi, transisi halaman)
-assets/js/lenis.min.js      Smooth scroll (library yang sama dengan situs Framer)
-assets/fonts/               Open Sauce Sans & Open Sauce Two (self-hosted)
-scripts/download-images.sh  Pindahkan gambar dari CDN Framer ke folder sendiri
-```
-
-## Yang sudah dibuat sama dengan versi Framer
-
-- Breakpoint sama: Desktop ≥1440, Laptop 1025–1439, Tablet 700–1024, Phone <700
-- Token warna mode gelap/terang dan tombol tema di pojok kanan atas (pilihan disimpan di browser)
-- Jam Jakarta live, label yang "menggulung" saat hover, judul besar di beranda yang berganti (About / Portfolio / Contact / Stack / Resume / Hey 👋)
-- Ticker logo tools (60 px/detik), marquee, animasi muncul per huruf/kata, efek parallax gambar proyek
-- Transisi antarhalaman (wipe + geser 5%, 0,6 detik)
-
-## Langkah 1: simpan gambar secara lokal (sangat disarankan)
-
-Saat ini gambar masih dimuat dari `framerusercontent.com`. Kalau nanti proyek Framer dihapus, gambarnya ikut hilang. Jalankan sekali dari folder ini:
+## Menjalankan di komputer
 
 ```bash
-bash scripts/download-images.sh
+npm install        # sekali saja
+npm run dev        # buka http://localhost:3000
 ```
 
-Semua gambar akan masuk ke `assets/images/` dan link di HTML/CSS otomatis diganti.
+Untuk mengecek hasil akhir persis seperti yang akan online: `npm run build`, lalu `npm run start`.
 
-## Langkah 2: coba di komputer
+## Halaman
 
-```bash
-python3 -m http.server 8000
-# buka http://localhost:8000
-```
+| Halaman | Isi |
+| --- | --- |
+| `/` | Hero dengan mosaic yang bisa di-drag, satu layar per proyek, carousel Play, About |
+| `/gowes/`, `/feelo/`, `/bixbox/`, `/alumni-ui/`, `/gawe-in/`, `/wiradha/` | Case study: judul, fakta proyek, gambar sampul, daftar isi yang menempel di kiri, isi per bagian, lalu "More work" |
 
-(Sebaiknya jangan buka lewat double-click `file://`, karena sebagian browser memblokir font lokal.)
+Shortcut keyboard: **H / W / P / A** untuk pindah bagian, **C** untuk Contact.
 
-## Langkah 3: online-kan
+## Mengganti konten
 
-Pilih salah satu, semuanya gratis:
+- **Proyek dan case study:** `content/projects.ts`. Satu entri sudah cukup untuk menghasilkan section di beranda, halaman case study, titik pager, dan kartu "More work". Bagian yang masih kosong ditandai `TODO(Rafi)`.
+- **Profil, pengalaman, testimoni, Play, kontak:** `content/site.ts`.
+- **Gambar:** simpan di `public/img/`. Kalau formatnya PNG, jalankan `npm run images` untuk mengubahnya ke WebP. Isi `w` dan `h` sesuai ukuran asli gambar, karena tata letak gambar di case study ditentukan dari bentuknya.
+- **Warna dan ukuran:** bagian `:root` di `app/globals.css`.
 
-- **Vercel**: `npx vercel` di folder ini, atau drag-and-drop folder di vercel.com/new
-- **Netlify**: drag-and-drop folder ke app.netlify.com/drop
-- **GitHub Pages**: push ke repo, lalu Settings → Pages → Deploy from branch
+## Online
 
-Semua link memakai path relatif, jadi situs ini juga jalan di subfolder (misalnya `username.github.io/portfolio/`).
-
-## Mengubah konten
-
-- Teks proyek, testimoni, dan pengalaman langsung ada di file HTML masing-masing halaman.
-- Menambah proyek: salin folder `portfolio/gowes/`, ganti isinya, lalu tambahkan kartunya di `portfolio/index.html`.
-- Warna tema ada di bagian atas `assets/css/style.css` (`:root` untuk gelap, `html[data-theme="light"]` untuk terang).
+Setiap push ke `main` otomatis di-build dan dipublikasikan oleh GitHub Actions (`.github/workflows/deploy.yml`). Supaya jalan, di GitHub buka **Settings › Pages** lalu ubah **Source** menjadi **GitHub Actions** (cukup sekali).
