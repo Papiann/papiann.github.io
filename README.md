@@ -25,7 +25,7 @@ Shortcut keyboard: **H / W / P / A** untuk pindah bagian, **C** untuk Contact.
 - **Proyek dan case study:** `content/projects.ts`. Satu entri sudah cukup untuk menghasilkan section di beranda, halaman case study, titik pager, dan kartu "More work". Bagian yang masih kosong ditandai `TODO(Rafi)`.
 - **Profil, pengalaman, testimoni, Play, kontak:** `content/site.ts`.
 - **Gambar:** simpan di `public/img/`. Kalau formatnya PNG, jalankan `npm run images` untuk mengubahnya ke WebP. Isi `w` dan `h` sesuai ukuran asli gambar, karena tata letak gambar di case study ditentukan dari bentuknya.
-- **Warna dan ukuran:** bagian `:root` di `app/globals.css`.
+- **Warna dan ukuran:** bagian `:root` (mode terang) dan `:root[data-theme="dark"]` (mode gelap) di `app/globals.css`. Warna aksen ada di `--accent`.
 
 ## Online
 

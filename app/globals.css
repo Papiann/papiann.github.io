@@ -6,13 +6,14 @@
    • Content layer  — text, images, tiles. Opaque surfaces, no glass.
    • Functional layer — nav, section pager, carousel buttons, popover,
      and the drag lens (transient, only while interacting).
-   Appearance follows the system (dark-mode.md: no app-level switch).
+   Appearance: light by default; the nav switch sets <html data-theme="dark">
+   and the choice is remembered (localStorage "theme").
    ===================================================================== */
 
 @import "lenis/dist/lenis.css";
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   /* Content layer */
   --bg: #f5f5f7;
   --surface: #ffffff;
@@ -22,9 +23,10 @@
   --separator: rgba(60, 60, 67, .16);
   --shadow-media: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.08);
   /* Accent: one brand colour, used only for the primary action and status */
-  --accent: #ccf500;
-  --on-accent: #1d1d1f;         /* 13.3:1 on --accent */
-  --accent-edge: rgba(0,0,0,.12);
+  --accent: #2563eb;            /* 4.75:1 on --bg, 4.06:1 on black */
+  --on-accent: #ffffff;         /* 5.17:1 on --accent */
+  --accent-edge: rgba(0,0,0,.08);
+  --accent-glow: rgba(37, 99, 235, .28);
   /* Functional layer (glass) */
   --glass-fill: rgba(255, 255, 255, .62);
   --glass-fill-strong: rgba(250, 250, 252, .86);
@@ -42,8 +44,8 @@
   --gutter: clamp(20px, 5vw, 84px);
   --nav-h: 64px;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-theme="dark"] {
+    color-scheme: dark;
     --bg: #000000;
     --surface: #1c1c1e;
     --surface-2: #141416;
@@ -59,7 +61,7 @@
     --glass-shadow: 0 10px 30px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.4);
     --glass-shine: rgba(255, 255, 255, .22);
     --focus: #2997ff;
-  }
+    --accent-glow: rgba(37, 99, 235, .45);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
@@ -141,9 +143,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .btn:active { transform: scale(.96); }
 .btn-glass { color: var(--label); }
-.btn-prominent { background: var(--accent); color: var(--on-accent); box-shadow: inset 0 0 0 1px var(--accent-edge), 0 6px 18px rgba(120,160,0,.25); }
+.btn-prominent { background: var(--accent); color: var(--on-accent); box-shadow: inset 0 0 0 1px var(--accent-edge), 0 6px 18px var(--accent-glow); }
 .btn-plain { height: 40px; padding: 0 16px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--separator); font-weight: 500; }
 .btn-plain:hover { background: color-mix(in srgb, var(--label) 6%, transparent); }
+/* Light/dark switch (HIG toggles): glass track, opaque knob that slides */
+.theme-switch { width: 72px; height: 44px; padding: 4px; border-radius: 999px; display: flex; align-items: center; }
+.theme-switch .knob {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--surface); color: var(--label); box-shadow: 0 1px 3px rgba(0,0,0,.18), inset 0 0 0 1px var(--separator);
+  transition: transform .45s var(--ease);
+}
+.theme-switch .knob .icon { width: 18px; height: 18px; }
+.theme-switch .moon { display: none; }
+:root[data-theme="dark"] .theme-switch .knob { transform: translateX(28px); }
+:root[data-theme="dark"] .theme-switch .sun { display: none; }
+:root[data-theme="dark"] .theme-switch .moon { display: block; }
+/* Cross-fade the whole page when the theme changes (View Transitions; skipped under Reduce Motion) */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; animation-timing-function: var(--ease); }
 .back { width: 48px; height: 48px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
 .back .icon { width: 20px; height: 20px; }
 
@@ -276,7 +292,7 @@ a:hover > .frame img, .frame:hover img { transform: translateY(-6px); }
 .row:first-child { border-top: 0; padding-top: 0; }
 .story { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; align-items: start; }
 .story p + p { margin-top: 16px; }
-.story mark { background: none; color: inherit; box-shadow: inset 0 -.45em 0 color-mix(in srgb, var(--accent) 60%, transparent); }
+.story mark { background: none; color: inherit; box-shadow: inset 0 -.45em 0 color-mix(in srgb, var(--accent) 28%, transparent); }
 .portrait { border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 4.4; background: var(--surface-2); }
 .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 28px 32px; }
@@ -324,7 +340,7 @@ a:hover > .frame img, .frame:hover img { transform: translateY(-6px); }
 .fig-phones { display: flex; justify-content: center; align-items: flex-end; gap: clamp(12px, 3vw, 40px); padding: clamp(24px, 5vw, 64px) clamp(16px, 4vw, 48px) 0; }
 .fig-phones img { width: min(24%, 240px); height: auto; border-radius: 18px 18px 0 0; box-shadow: var(--shadow-media); }
 .fig.contain { padding: clamp(16px, 3vw, 40px); background: #fff; }
-@media (prefers-color-scheme: dark) { .fig.contain { background: var(--surface); } }
+:root[data-theme="dark"] .fig.contain { background: var(--surface); }
 
 .more { padding: clamp(56px, 8vw, 112px) 0 24px; border-top: 1px solid var(--separator); }
 .more h2 { font: 600 30px/1.15 var(--display); letter-spacing: -.025em; margin-bottom: 28px; }
@@ -443,6 +459,6 @@ dialog { color: inherit; }
   :root { --label-2: #4a4a4f; --separator: rgba(0,0,0,.45); --glass-hairline: rgba(0,0,0,.5); }
   .glass { background: var(--glass-fill-strong); }
 }
-@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
-  :root { --label-2: #c7c7cc; --separator: rgba(255,255,255,.5); --glass-hairline: rgba(255,255,255,.5); }
+@media (prefers-contrast: more) {
+  :root[data-theme="dark"] { --label-2: #c7c7cc; --separator: rgba(255,255,255,.5); --glass-hairline: rgba(255,255,255,.5); }
 }

@@ -18,7 +18,7 @@ app/page.tsx               Home: hero + mosaic, one <WorkSection> per project, P
 app/[slug]/page.tsx        Case-study pages, one per project (generateStaticParams, dynamicParams = false)
 app/template.tsx           Page transition (opacity only — a transform would break fixed/sticky children)
 app/not-found.tsx          404 (exported as out/404.html, which GitHub Pages serves)
-app/globals.css            All styles. Tokens in :root, dark tokens in prefers-color-scheme
+app/globals.css            All styles. Tokens in :root, dark tokens in :root[data-theme="dark"]
 app/fonts/                 Open Sauce Sans 500/600 (display type only, loaded with next/font/local)
 content/projects.ts        Every project: home-page info, media frames, case-study sections. Typed.
 content/site.ts            Contact, nav tabs, hero tiles, Play items, experience, education, testimonials, "Also built"
@@ -72,12 +72,13 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
    - the drag lens, shown only while the pointer is over a draggable tile
 
    Content (tiles, frames, cards, captions, tags) uses opaque surfaces. Never put glass on content. Source: HIG `materials.md` › Liquid Glass.
-2. **One accent.** Lime `--accent: #ccf500` (from Rafi's Framer "Lime" token), with `--on-accent: #1d1d1f` text (13.3:1). Use it only for the primary action (Resume) and the status dot. Don't spread it.
-3. **System appearance only.** No theme toggle (HIG `dark-mode.md`). Every color comes from the tokens in `:root` and their dark overrides; don't hard-code colors in components.
+2. **One accent.** Modern blue `--accent: #2563eb`, with white `--on-accent` text (5.17:1). Use it only for the primary action (Resume), the status dot and the Story highlight. Don't spread it. (It replaced the earlier lime `#ccf500` in Dec 2026 at Rafi's request.)
+3. **Light by default, with a switch.** Rafi asked for light as the default and a light/dark switch in the nav (`components/ThemeSwitch.tsx`, `role="switch"`). The choice is saved in `localStorage["theme"]` and applied by the inline script in `lib/theme-script.ts` before first paint, so there's no flash. Theme lives on `<html data-theme>`; never use `prefers-color-scheme` for colours. Every color comes from the tokens in `:root` and their `[data-theme="dark"]` overrides; don't hard-code colors in components.
 4. **Type.** The display face is Open Sauce Sans (headlines only). Body and controls use the system stack (`-apple-system`, SF Pro, Inter fallback). Body is 17px. Nothing below 12px.
 5. **Contrast.** Body text ≥ 4.5:1, large text ≥ 3:1. Current values:
    - `--label-2` `#6e6e73` on `#f5f5f7` = 4.66:1
    - dark `#a1a1a6` on `#000` = 8.1:1
+   - white on `--accent` `#2563eb` = 5.17:1; accent on `#f5f5f7` = 4.75:1, on `#000` = 4.06:1
 
    Re-check whenever a color changes.
 6. **Targets.** Interactive elements are at least 44×44px on touch. Every icon-only button has an `aria-label`.
@@ -100,6 +101,7 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
 - Case-study pages: sticky table of contents highlights the section in view; Back returns to that project's section on the home page.
 - Page transition: a short fade on every route change.
 - Contact popover: a `<dialog>` with a copy-email button and an `aria-live` status message.
+- Light/dark switch in the nav: the knob position comes from CSS (`[data-theme]`), so it's correct before hydration; the page cross-fades with the View Transitions API (skipped under reduced motion).
 
 ## Content facts (don't invent)
 

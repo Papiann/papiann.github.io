@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { navTabs, groupOf, contact, type TabGroup } from "@/content/site";
 import { Icon, type IconName } from "./Icons";
+import { ThemeSwitch } from "./ThemeSwitch";
 import { useUI, useScrollToSection } from "./Providers";
 import { projects } from "@/content/projects";
 
@@ -58,6 +59,7 @@ export function Nav() {
         <Link className="brand-mobile glass" href="/#home">Rafi Favian</Link>
       </div>
       <div className="nav-actions">
+        <ThemeSwitch />
         <button className="btn btn-glass glass" type="button" aria-haspopup="dialog" aria-keyshortcuts="C" onClick={() => setContactOpen((o) => !o)}>
           <Icon name="mail" />
           Contact

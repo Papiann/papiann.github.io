@@ -5,6 +5,7 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Nav } from "@/components/Nav";
 import { ContactPopover } from "@/components/ContactPopover";
+import { themeColors, themeScript } from "@/lib/theme-script";
 
 // Open Sauce Sans: display type only (headlines). Body uses the system stack.
 const display = localFont({
@@ -29,15 +30,16 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f5f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-  ],
+  themeColor: themeColors.light, // the inline theme script swaps it for dark
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={display.variable}>
+    // Light by default; themeScript applies a saved choice before first paint, so React must accept the changed attribute.
+    <html lang="en" className={display.variable} data-theme="light" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <Providers>
           <a className="skip" href="#main">Skip to content</a>
