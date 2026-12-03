@@ -10,8 +10,9 @@ import { themeColors, themeScript } from "@/lib/theme-script";
 // Open Sauce Sans: display type only (headlines). Body uses the system stack.
 const display = localFont({
   src: [
-    { path: "./fonts/open-sauce-sans-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/open-sauce-sans-latin-400-normal.woff", weight: "400" /* Fontsource ships a broken 400 .woff2 (it is a Type 1 file); the .woff is valid */ },
     { path: "./fonts/open-sauce-sans-latin-600-normal.woff2", weight: "600" },
+    { path: "./fonts/open-sauce-sans-latin-700-normal.woff2", weight: "700" },
   ],
   variable: "--font-display",
   display: "swap",

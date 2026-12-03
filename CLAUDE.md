@@ -19,7 +19,8 @@ app/[slug]/page.tsx        Case-study pages, one per project (generateStaticPara
 app/template.tsx           Page transition (opacity only — a transform would break fixed/sticky children)
 app/not-found.tsx          404 (exported as out/404.html, which GitHub Pages serves)
 app/globals.css            All styles. Tokens in :root, dark tokens in :root[data-theme="dark"]
-app/fonts/                 Open Sauce Sans 500/600 (display type only, loaded with next/font/local)
+app/fonts/                 Open Sauce Sans 400/600/700 (display type only, next/font/local; OFL licence in OFL.txt).
+                           400 is a .woff on purpose: Fontsource's 400 .woff2 is really a Type 1 file and breaks the build
 content/projects.ts        Every project: home-page info, media frames, case-study sections. Typed.
 content/site.ts            Contact, nav tabs, hero tiles, Play items, experience, education, testimonials, "Also built"
 components/                Nav, Providers (Lenis, Motion, shortcuts, shared UI state), Mosaic, SectionPager,
@@ -28,6 +29,8 @@ components/case/           CaseStudy, Toc (sticky "On this page"), Figures (auto
 lib/useMedia.ts            Media-query hook (Reduce Motion, fine pointer)
 public/img/                Images. img/*.jpg come from the portfolio PDF; img/work/*.webp are the GoWes/Feelo slides
 scripts/optimize-images.mjs  Converts PNGs in public/img to WebP (npm run images)
+app/icon.svg, favicon.ico, apple-icon.png  Site icon. Edit the SVG, then `node scripts/make-icons.mjs`.
+                           Keep a favicon.ico: without it the browser's /favicon.ico request hits /[slug] and `next dev` shows a 500
 .github/workflows/deploy.yml Builds and deploys to GitHub Pages on every push to main
 README.md                  Human-facing notes (Indonesian)
 ```
@@ -51,7 +54,7 @@ Home (`/`):
 
 | id | Section | Notes |
 | --- | --- | --- |
-| `#home` | Hero | h1 statement, lede, meta (Jakarta · live WIB clock · "Open to new roles"), `<Mosaic>` of 8 draggable tiles (`heroTiles`) |
+| `#home` | Hero | h1 statement, lede, meta (Jakarta · live WIB clock · "Open to new roles"), `<Mosaic>`: 9 tiles (`heroTiles`) on a 6-column grid of square cells, `wide` tiles take two; default order fills two rows (wide·sq·sq·wide / sq·sq·wide·sq·sq). Visitors can drag to reorder (not saved) |
 | `#work-1` … `#work-6` | Projects | From `projects`, in order. Info column + `.media` (wide frame + 2 frames). "View case study" and the media both link to `/<slug>/` |
 | `#play` | Carousel | `playItems`: Calorify, FUKI Fasilkom UI, photography, with glass prev/next |
 | `#about` | About | Story (+ portrait), Experience, Also built, Education, Kind words, Say hello |
@@ -74,7 +77,7 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
    Content (tiles, frames, cards, captions, tags) uses opaque surfaces. Never put glass on content. Source: HIG `materials.md` › Liquid Glass.
 2. **One accent.** Modern blue `--accent: #2563eb`, with white `--on-accent` text (5.17:1). Use it only for the primary action (Resume), the status dot and the Story highlight. Don't spread it. (It replaced the earlier lime `#ccf500` in Dec 2026 at Rafi's request.)
 3. **Light by default, with a switch.** Rafi asked for light as the default and a light/dark switch in the nav (`components/ThemeSwitch.tsx`, `role="switch"`). The choice is saved in `localStorage["theme"]` and applied by the inline script in `lib/theme-script.ts` before first paint, so there's no flash. Theme lives on `<html data-theme>`; never use `prefers-color-scheme` for colours. Every color comes from the tokens in `:root` and their `[data-theme="dark"]` overrides; don't hard-code colors in components.
-4. **Type.** The display face is Open Sauce Sans (headlines only). Body and controls use the system stack (`-apple-system`, SF Pro, Inter fallback). Body is 17px. Nothing below 12px.
+4. **Type.** The display face is Open Sauce Sans (headlines only). The hero follows charleshonig.design's scale: h1 regular 400 at `clamp(40px, 4.4vw, 68px)` with only the name in 700, lede in the display face at `clamp(20px, 1.95vw, 30px)` in `--label-2`, meta row at 16–20px. Body and controls use the system stack (`-apple-system`, SF Pro, Inter fallback). Body is 17px. Nothing below 12px.
 5. **Contrast.** Body text ≥ 4.5:1, large text ≥ 3:1. Current values:
    - `--label-2` `#6e6e73` on `#f5f5f7` = 4.66:1
    - dark `#a1a1a6` on `#000` = 8.1:1
@@ -96,7 +99,7 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
 - Reveal-on-enter (`<Reveal>`, Motion `whileInView`, runs once).
 - The current section moves the nav lens (Motion shared layout, `layoutId="tab-lens"`) and the active pager dot. On case-study pages the Work tab is current.
 - Keyboard shortcuts: **H W P A** jump to sections (from a case study they navigate home first), **C** opens Contact. Ignored in inputs and open dialogs.
-- Hero tile drag with rubber-band spring-back (Motion `drag`), plus the glass lens. Fine pointers only, off under reduced motion. A drag doesn't trigger the tile link.
+- Hero tiles reorder by drag and drop (dnd-kit): mouse drag after 6px, touch long-press (250ms), keyboard Space to pick up / arrows / Space to drop, Enter still opens the link. The order updates live and Motion `layout` animates the reflow; `DragOverlay` shows the lifted tile. Screen-reader announcements use tile names. The glass lens follows a fine pointer over the tiles (off under reduced motion). The click that can follow a drop is swallowed.
 - Carousel prev/next buttons and arrow keys, with disabled states at the ends.
 - Case-study pages: sticky table of contents highlights the section in view; Back returns to that project's section on the home page.
 - Page transition: a short fade on every route change.
@@ -125,5 +128,5 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
 - [ ] Case studies are short (Challenge / Objective / Results or What I did). `content/projects.ts` has `TODO(Rafi)` notes where research, process and findings would go.
 - [ ] Possible case studies from the GitHub profile with no images yet: iBrag, KitaADEM, Bahari (listed under "Also built").
 - [ ] Old URLs (`/about/`, `/portfolio/gowes/`, …) now show the 404 page.
-- [ ] Optional: a favicon and an og:image.
+- [ ] Optional: an og:image.
 - [ ] After changes, check desktop (1440×900), tablet (1000px) and phone (390×844), in light and dark, plus reduced motion and reduced transparency.
