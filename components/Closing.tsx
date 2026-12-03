@@ -82,7 +82,8 @@ function RotatingVerb() {
       <motion.span
         className="verb"
         animate={widths[i] ? { width: widths[i] } : undefined}
-        transition={{ duration: 0.6, ease }}
+        // Quick, front-loaded width change so the space before "something" settles almost at once.
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span
@@ -91,7 +92,7 @@ function RotatingVerb() {
             initial={{ y: "100%", opacity: 0 }}
             animate={{ y: "0%", opacity: 1 }}
             exit={{ y: "-100%", opacity: 0 }}
-            transition={{ duration: 0.6, ease }}
+            transition={{ duration: 0.5, ease }}
           >
             {VERBS[i]}
           </motion.span>

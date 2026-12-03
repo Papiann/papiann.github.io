@@ -331,7 +331,8 @@ a:hover > .frame img, .frame:hover img { transform: translateY(-6px); }
 }
 .closing-title b { color: var(--label); font-weight: 700; }
 /* Rotating verb: clipped box whose width eases to the current word; words swipe up through it. */
-.verb { position: relative; display: inline-block; vertical-align: bottom; overflow: hidden; white-space: nowrap; height: 1.2em; margin-bottom: -.08em; }
+/* Clip only top/bottom (for the swipe); sideways stays open so a longer word is never cut while the width catches up. */
+.verb { position: relative; display: inline-block; vertical-align: bottom; clip-path: inset(0 -2em); white-space: nowrap; height: 1.2em; margin-bottom: -.08em; }
 .verb-word { display: inline-block; }
 /* Hidden measuring copies: stacked inside the title box so they never widen the page. */
 .verb-measure { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: flex-start; visibility: hidden; pointer-events: none; white-space: nowrap; }
