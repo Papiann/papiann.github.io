@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { contact } from "@/content/site";
 import { Brand, Icon, type BrandName } from "./Icons";
-import { DribbleGame } from "./DribbleGame";
+import { RunnerGame } from "./RunnerGame";
 import { useMedia } from "@/lib/useMedia";
 
 const VERBS = ["create", "build", "make", "design"];
@@ -46,7 +46,7 @@ export function Closing() {
             </ul>
           </div>
         </div>
-        <DribbleGame />
+        <RunnerGame />
         <div className="closing-meta">
           <span>© 2026 Rafi Rasendrya Favian</span>
           <span>Designed and built by hand in Jakarta</span>

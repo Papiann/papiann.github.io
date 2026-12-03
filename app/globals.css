@@ -324,10 +324,10 @@ a:hover > .frame img, .frame:hover img { transform: translateY(-6px); }
 .cols .when { margin-top: 10px; font-size: 15px; font-variant-numeric: tabular-nums; }
 .cols .what { margin-top: 6px; font-size: 15px; }
 /* ---------- Closing (footer on every page) ---------- */
-.closing { padding: clamp(72px, 10vw, 140px) var(--gutter) 32px; border-top: 1px solid var(--separator); }
-.closing-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 40px 64px; flex-wrap: wrap; }
+.closing { padding: clamp(40px, 5vw, 64px) var(--gutter) 24px; border-top: 1px solid var(--separator); }
+.closing-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px 48px; flex-wrap: wrap; }
 .closing-title {
-  position: relative; font: 700 clamp(30px, 3.3vw, 50px)/1.12 var(--display); letter-spacing: -.03em; color: var(--label-2); max-width: 13em;
+  position: relative; font: 700 clamp(22px, 2.1vw, 30px)/1.15 var(--display); letter-spacing: -.03em; color: var(--label-2); max-width: 13em;
 }
 .closing-title b { color: var(--label); font-weight: 700; }
 /* Rotating verb: clipped box whose width eases to the current word; words swipe up through it. */
@@ -337,34 +337,34 @@ a:hover > .frame img, .frame:hover img { transform: translateY(-6px); }
 .verb-measure { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: flex-start; visibility: hidden; pointer-events: none; white-space: nowrap; }
 .verb-measure > span { display: inline-block; }
 
-.closing-links { display: grid; gap: 22px; padding-top: 6px; }
-.email-row { display: flex; align-items: center; gap: 6px; font-size: clamp(17px, 1.3vw, 20px); font-weight: 500; }
+.closing-links { display: grid; gap: 8px; }
+.email-row { display: flex; align-items: center; gap: 4px; font-size: clamp(15px, 1.1vw, 16px); font-weight: 500; }
 .email:hover { text-decoration: underline; text-underline-offset: 4px; }
 .copy { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; color: var(--label); }
 .copy:hover { background: color-mix(in srgb, var(--label) 7%, transparent); }
-.copy .icon { width: 20px; height: 20px; }
+.copy .icon { width: 18px; height: 18px; }
 .copied { font-size: 13px; color: var(--label-2); min-width: 4em; }
-.profiles { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; }
-.profiles a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: clamp(16px, 1.2vw, 18px); font-weight: 500; }
+.profiles { list-style: none; display: flex; flex-wrap: wrap; gap: 0 24px; }
+.profiles a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; }
 .profiles a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.profiles .brand { width: 18px; height: 18px; flex: none; }
-.profiles .icon { width: 16px; height: 16px; color: var(--label-2); }
+.profiles .brand { width: 16px; height: 16px; flex: none; }
+.profiles .icon { width: 14px; height: 14px; color: var(--label-2); }
 
 /* Mini game */
-.game { margin-top: clamp(48px, 6vw, 80px); position: relative; }
-.game-hud { position: relative; height: 28px; }
-.game-score { font: 600 15px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.game { margin-top: clamp(24px, 3vw, 36px); position: relative; }
+.game-hud { position: relative; height: 22px; }
+.game-score { font: 600 13px/1 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
 .game-score .muted { margin-left: 14px; }
 .game-hint {
   position: absolute; left: 50%; top: 22px; translate: -50% 0; display: flex; align-items: center; gap: 8px;
-  font-size: 14px; color: var(--label-2); white-space: nowrap; pointer-events: none;
+  font-size: 13px; color: var(--label-2); white-space: nowrap; pointer-events: none;
 }
 .game-hint kbd {
-  padding: 3px 7px; border-radius: 7px; box-shadow: inset 0 0 0 1.5px var(--label); color: var(--label);
+  padding: 3px 6px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--label); color: var(--label);
   font: 700 12px/1 var(--text); letter-spacing: .02em;
 }
-.game-canvas { display: block; width: 100%; height: 120px; color: var(--label); touch-action: manipulation; }
-.closing-meta { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--separator); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--label-2); }
+.game-canvas { display: block; width: 100%; height: 104px; color: var(--label); touch-action: none; /* swipes duck instead of scrolling */ }
+.closing-meta { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--separator); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--label-2); }
 
 /* ---------------------------------------------------------------------
    Case-study page
@@ -505,7 +505,7 @@ dialog { color: inherit; }
   .portrait { max-width: 320px; }
   .closing { padding-bottom: 110px; }
   .closing-top { flex-direction: column; }
-  .game-hint { top: 26px; }
+  .game-hint { top: 24px; }
   .case { padding-top: 88px; }
   .case-cover .frame, .case-cover .frame.phones { aspect-ratio: 4 / 3; border-radius: 18px; }
   .case-section .prose { font-size: 17px; }

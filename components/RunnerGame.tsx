@@ -3,25 +3,27 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * A tiny endless runner: a pixel basketball player dribbles along a Jakarta skyline and jumps over
- * cones (and, later, defenders). Space / ↑ / tap or click to start and jump. High score is kept in
- * localStorage. Drawn on a canvas in the current text colour, so it follows light/dark mode.
+ * A tiny endless runner: a pixel runner crosses a Jakarta skyline. Jump over cones, duck under birds.
+ *   Space / ↑ / tap        start, jump
+ *   ↓ / S (hold), swipe down   duck; in the air it drops you faster
+ * High score in localStorage. Drawn on a canvas in the current text colour, so it follows light/dark.
  * Original sprites — no assets from other games.
  */
 
 const P = 2; // CSS px per sprite pixel
-const H = 120; // canvas height (CSS px)
-const GROUND = H - 16; // ground line y
-const PX = 28; // player x
+const H = 104; // canvas height (CSS px)
+const GROUND = H - 14;
+const PX = 28; // runner x
 const GRAVITY = 2300;
+const FAST_FALL = 3;
 const JUMP_V = 560;
 const START_SPEED = 300;
 const MAX_SPEED = 760;
-const HI_KEY = "dribble-hi";
+const HI_KEY = "runner-hi";
 
 type Sprite = string[];
 
-// Player, 11×15. Right arm reaches down toward the ball.
+// Runner, 11×15, two strides.
 const RUN: [Sprite, Sprite] = [
   [
     "....###....",
@@ -30,7 +32,7 @@ const RUN: [Sprite, Sprite] = [
     ".....#.....",
     "...#####...",
     "..#.###.#..",
-    "..#.###..#.",
+    ".#..###..#.",
     "....###....",
     "....###....",
     "....#.#....",
@@ -46,9 +48,9 @@ const RUN: [Sprite, Sprite] = [
     "....###....",
     ".....#.....",
     "...#####...",
+    "...####.#..",
     "..#.###.#..",
-    "..#.###..#.",
-    "....###....",
+    "..#.###....",
     "....###....",
     "....#.#....",
     "....#.#....",
@@ -58,49 +60,62 @@ const RUN: [Sprite, Sprite] = [
     "..##....##.",
   ],
 ];
-// Mid-air: knees tucked, ball held high.
 const JUMP: Sprite = [
-  "....###..#.",
-  "....###.#..",
-  "....###.#..",
-  ".....#.#...",
-  "...#####...",
-  "..#.###....",
-  "..#.###....",
+  "....###....",
+  "....###....",
+  "....###....",
+  ".....#.....",
+  ".#.#####.#.",
+  "..#.###.#..",
+  "....###....",
   "....###....",
   "....###....",
   "...#..#....",
-  "..#...#....",
-  "..#..#.....",
-  "...##......",
+  "..#....#...",
+  "..#....#...",
+  "...#..#....",
   "...........",
   "...........",
 ];
-const BALL: Sprite = [".##.", "####", "####", ".##."];
+// Crouched forward, 14×9 — low enough to pass under a mid-height bird.
+const DUCK: [Sprite, Sprite] = [
+  [
+    ".........###..",
+    ".........###..",
+    "......#####...",
+    "....#####.#...",
+    "..######...#..",
+    ".#######......",
+    ".#....##......",
+    "#......#......",
+    "##.....##.....",
+  ],
+  [
+    ".........###..",
+    ".........###..",
+    "......#####...",
+    "....#####.#...",
+    "..######...#..",
+    ".#######......",
+    "..#..##.......",
+    "..#...#.......",
+    ".##...##......",
+  ],
+];
 const CONE: Sprite = ["...#...", "...#...", "..###..", "..#.#..", ".#####.", ".#...#.", ".#####.", "#######", "#######"];
-const DEFENDER: Sprite = [
-  "#.......#",
-  "#..###..#",
-  ".#.###.#.",
-  "..#####..",
-  "...###...",
-  "...###...",
-  "...###...",
-  "...###...",
-  "...###...",
-  "...#.#...",
-  "...#.#...",
-  "..#...#..",
-  "..#...#..",
-  "..#...#..",
-  ".##...##.",
+const BIRD: [Sprite, Sprite] = [
+  ["..#........", "..##.......", "..###......", ".######.##.", "###########", "....####...", "...........", "..........."],
+  ["...........", "...........", "...........", ".######.##.", "###########", "...####....", "..###......", "..##......."],
 ];
 const CLOUD: Sprite = ["....####....", "..##....##..", ".#........#.", "#..........#", "############"];
 
-type Obstacle = { x: number; sprite: Sprite; count: number };
+/** alt = height of the obstacle's bottom above the ground (birds fly). */
+type Obstacle = { x: number; kind: "cone" | "bird"; count: number; alt: number };
 
-const w = (s: Sprite) => s[0].length * P;
-const h = (s: Sprite) => s.length * P;
+const sw = (s: Sprite) => s[0].length * P;
+const sh = (s: Sprite) => s.length * P;
+// Bird altitudes: low (jump it), mid (duck under it), high (just run).
+const BIRD_ALTS = [4, 20, 40];
 
 /** Skyline outline segments (generated once): low-rise blocks, towers, and Monas. */
 function makeSkyline(length: number) {
@@ -109,11 +124,11 @@ function makeSkyline(length: number) {
   let i = 0;
   while (x < length) {
     if (i % 9 === 4) {
-      parts.push({ x, w: 34, h: 66, monas: true });
+      parts.push({ x, w: 34, h: 60, monas: true });
       x += 34 + 30;
     } else {
       const bw = 18 + ((i * 37) % 40);
-      const bh = 14 + ((i * 53) % 46);
+      const bh = 12 + ((i * 53) % 40);
       parts.push({ x, w: bw, h: bh });
       x += bw + 10 + ((i * 29) % 46);
     }
@@ -122,14 +137,15 @@ function makeSkyline(length: number) {
   return parts;
 }
 
-export function DribbleGame() {
+export function RunnerGame() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const scoreRef = useRef<HTMLSpanElement>(null);
   const hiRef = useRef<HTMLSpanElement>(null);
   const [phase, setPhase] = useState<"idle" | "running" | "over">("idle");
   const [touch, setTouch] = useState(false);
   const [announce, setAnnounce] = useState("");
-  const action = useRef<() => void>(() => {});
+  const jump = useRef<() => void>(() => {});
+  const duck = useRef<(on: boolean) => void>(() => {});
 
   useEffect(() => {
     setTouch(matchMedia("(hover: none)").matches);
@@ -140,7 +156,7 @@ export function DribbleGame() {
     const SKY_LEN = 1600;
     const sky = makeSkyline(SKY_LEN);
     const pebbles = Array.from({ length: 40 }, (_, i) => ({ x: (i * 97) % SKY_LEN, dy: 4 + ((i * 7) % 7), w: 2 + ((i * 5) % 5) }));
-    const clouds = [{ x: 120, y: 18 }, { x: 520, y: 30 }, { x: 900, y: 14 }, { x: 1300, y: 26 }];
+    const clouds = [{ x: 120, y: 14 }, { x: 520, y: 24 }, { x: 900, y: 10 }, { x: 1300, y: 20 }];
 
     const g = {
       phase: "idle" as "idle" | "running" | "over",
@@ -150,6 +166,7 @@ export function DribbleGame() {
       hi: Number(localStorage.getItem(HI_KEY) ?? 0) || 0,
       y: 0, // height above ground
       vy: 0,
+      ducking: false,
       obs: [] as Obstacle[],
       world: 0,
       visible: false,
@@ -179,6 +196,14 @@ export function DribbleGame() {
         for (let c = 0; c < s[r].length; c++) if (s[r][c] === "#") ctx.fillRect(left + c * P, top + r * P, P, P);
     };
 
+    /** The runner's current sprite (also used for its hitbox). */
+    const pose = (): Sprite => {
+      if (g.y > 0) return JUMP;
+      const stride = g.phase === "running" ? Math.floor(g.t * 12) % 2 : 0;
+      return g.ducking && g.phase === "running" ? DUCK[stride] : RUN[stride];
+    };
+    const obSprite = (o: Obstacle) => (o.kind === "bird" ? BIRD[Math.floor(g.t * 6) % 2] : CONE);
+
     const draw = () => {
       if (!W) return;
       const fg = getComputedStyle(canvas).color;
@@ -188,7 +213,7 @@ export function DribbleGame() {
 
       // Skyline (parallax) and clouds, faint.
       ctx.save();
-      ctx.globalAlpha = 0.28;
+      ctx.globalAlpha = 0.26;
       ctx.lineWidth = 1;
       const sx = (g.world * 0.25) % SKY_LEN;
       for (const off of [-sx, -sx + SKY_LEN]) {
@@ -197,7 +222,6 @@ export function DribbleGame() {
           const x0 = Math.round(b.x + off) + 0.5;
           if (x0 > W + 80 || x0 + b.w < -80) continue;
           if (b.monas) {
-            // Monas: base platform, slim obelisk, flame.
             const cx = x0 + b.w / 2;
             ctx.moveTo(x0, GROUND); ctx.lineTo(x0, GROUND - 8); ctx.lineTo(x0 + b.w, GROUND - 8); ctx.lineTo(x0 + b.w, GROUND);
             ctx.moveTo(cx - 4, GROUND - 8); ctx.lineTo(cx - 2, GROUND - b.h + 10); ctx.lineTo(cx + 2, GROUND - b.h + 10); ctx.lineTo(cx + 4, GROUND - 8);
@@ -205,7 +229,7 @@ export function DribbleGame() {
             ctx.moveTo(cx - 2, GROUND - b.h + 10); ctx.lineTo(cx, GROUND - b.h); ctx.lineTo(cx + 2, GROUND - b.h + 10);
           } else {
             ctx.moveTo(x0, GROUND); ctx.lineTo(x0, GROUND - b.h); ctx.lineTo(x0 + b.w, GROUND - b.h); ctx.lineTo(x0 + b.w, GROUND);
-            if (b.h > 40) { ctx.moveTo(x0 + b.w / 2, GROUND - b.h); ctx.lineTo(x0 + b.w / 2, GROUND - b.h - 8); }
+            if (b.h > 36) { ctx.moveTo(x0 + b.w / 2, GROUND - b.h); ctx.lineTo(x0 + b.w / 2, GROUND - b.h - 8); }
           }
         }
         ctx.stroke();
@@ -213,7 +237,7 @@ export function DribbleGame() {
       const cxOff = (g.world * 0.08) % SKY_LEN;
       for (const c of clouds) for (const off of [-cxOff, -cxOff + SKY_LEN]) {
         const x = c.x + off;
-        if (x > -40 && x < W + 40) sprite(CLOUD, x, c.y + h(CLOUD));
+        if (x > -40 && x < W + 40) sprite(CLOUD, x, c.y + sh(CLOUD));
       }
       ctx.restore();
 
@@ -228,33 +252,20 @@ export function DribbleGame() {
       }
       ctx.restore();
 
-      // Obstacles.
-      for (const o of g.obs) for (let k = 0; k < o.count; k++) sprite(o.sprite, o.x + k * (w(o.sprite) + 2), GROUND);
-
-      // Player and ball.
-      const bottom = GROUND - g.y;
-      const airborne = g.y > 0;
-      const body = airborne ? JUMP : RUN[g.phase === "running" ? Math.floor(g.t * 10) % 2 : 0];
-      sprite(body, PX, bottom);
-      const top = bottom - h(body);
-      if (airborne) {
-        sprite(BALL, PX + 8 * P, top - 1);
-      } else {
-        const hand = top + 8 * P;
-        const floor = GROUND;
-        const phi = g.t * (g.phase === "running" ? 11 : 6.5);
-        const bounce = Math.abs(Math.sin(phi));
-        sprite(BALL, PX + 9 * P, hand + (floor - hand) * bounce);
+      for (const o of g.obs) {
+        const s = obSprite(o);
+        for (let k = 0; k < o.count; k++) sprite(s, o.x + k * (sw(s) + 2), GROUND - o.alt);
       }
+      sprite(pose(), PX, GROUND - g.y);
     };
 
-    // Cones from the start (one or a pair); defenders join once the score passes 180.
+    // Cones from the start (one or a pair); birds join at 120 points, at one of three heights.
     const spawn = () => {
       const r = Math.random();
       g.obs.push(
-        g.score > 180 && r < 0.3
-          ? { x: W + 20, sprite: DEFENDER, count: 1 }
-          : { x: W + 20, sprite: CONE, count: r < 0.6 ? 1 : 2 },
+        g.score > 120 && r < 0.35
+          ? { x: W + 20, kind: "bird", count: 1, alt: BIRD_ALTS[Math.floor(Math.random() * BIRD_ALTS.length)] }
+          : { x: W + 20, kind: "cone", count: r < 0.65 ? 1 : 2, alt: 0 },
       );
     };
 
@@ -263,6 +274,7 @@ export function DribbleGame() {
       g.score = 0;
       g.y = 0;
       g.vy = 0;
+      g.ducking = false;
       g.obs = [];
     };
 
@@ -286,22 +298,24 @@ export function DribbleGame() {
         g.speed = Math.min(MAX_SPEED, g.speed + 9 * dt);
         g.world += g.speed * dt;
         g.score += (g.speed * dt) / 40;
-        // Jump physics (y up).
         if (g.y > 0 || g.vy > 0) {
           g.y += g.vy * dt;
-          g.vy -= GRAVITY * dt;
+          g.vy -= GRAVITY * (g.ducking ? FAST_FALL : 1) * dt;
           if (g.y <= 0) { g.y = 0; g.vy = 0; }
         }
-        for (const o of g.obs) o.x -= g.speed * dt;
-        g.obs = g.obs.filter((o) => o.x + o.count * (w(o.sprite) + 2) > -10);
+        for (const o of g.obs) o.x -= g.speed * (o.kind === "bird" ? 1.08 : 1) * dt;
+        g.obs = g.obs.filter((o) => o.x + o.count * (sw(obSprite(o)) + 2) > -10);
         const last = g.obs[g.obs.length - 1];
-        // Keep obstacles a fair jump apart: the gap grows with speed.
+        // Keep obstacles a fair distance apart: the gap grows with speed.
         if (!last || last.x < W - (g.speed * 0.62 + 150) - Math.random() * 220) spawn();
         // Collision (with a little forgiveness).
-        const pL = PX + 3 * P, pR = PX + 8 * P, pB = GROUND - g.y, pT = pB - h(RUN[0]) + 4;
+        const body = pose();
+        const pL = PX + 3 * P, pR = PX + sw(body) - 3 * P, pB = GROUND - g.y, pT = pB - sh(body) + 3;
         for (const o of g.obs) {
-          const oL = o.x + 2, oR = o.x + o.count * (w(o.sprite) + 2) - 4, oT = GROUND - h(o.sprite) + 3;
-          if (pR > oL && pL < oR && pB > oT && pT < GROUND) { over(); break; }
+          const s = obSprite(o);
+          const oL = o.x + 2, oR = o.x + o.count * (sw(s) + 2) - 4;
+          const oB = GROUND - o.alt - 2, oT = GROUND - o.alt - sh(s) + 4;
+          if (pR > oL && pL < oR && pB > oT && pT < oB) { over(); break; }
         }
         paintScore();
       }
@@ -313,7 +327,7 @@ export function DribbleGame() {
       if (!g.raf && g.visible) { g.last = 0; g.raf = requestAnimationFrame(tick); }
     };
 
-    action.current = () => {
+    jump.current = () => {
       if (g.phase !== "running") {
         reset();
         g.phase = "running";
@@ -322,7 +336,10 @@ export function DribbleGame() {
         run();
         return;
       }
-      if (g.y === 0) g.vy = JUMP_V;
+      if (g.y === 0 && !g.ducking) g.vy = JUMP_V;
+    };
+    duck.current = (on) => {
+      if (g.phase === "running") g.ducking = on;
     };
 
     const io = new IntersectionObserver(([en]) => {
@@ -331,18 +348,25 @@ export function DribbleGame() {
     }, { threshold: 0.2 });
     io.observe(canvas);
 
-    const onKey = (e: KeyboardEvent) => {
-      if (e.code !== "Space" && e.code !== "ArrowUp") return;
-      if (!g.visible || e.metaKey || e.ctrlKey || e.altKey) return;
-      const t = e.target as HTMLElement;
-      if (t.closest("a, button, input, textarea, select, [contenteditable], dialog[open], [role='switch']")) return;
-      e.preventDefault();
-      action.current();
+    const isControl = (t: EventTarget | null) =>
+      !!(t as HTMLElement | null)?.closest?.("a, button, input, textarea, select, [contenteditable], dialog[open], [role='switch']");
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!g.visible || e.metaKey || e.ctrlKey || e.altKey || isControl(e.target)) return;
+      if (e.code === "Space" || e.code === "ArrowUp") {
+        e.preventDefault();
+        if (!e.repeat) jump.current();
+      } else if ((e.code === "ArrowDown" || e.code === "KeyS") && g.phase === "running") {
+        e.preventDefault();
+        duck.current(true);
+      }
     };
-    addEventListener("keydown", onKey);
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (e.code === "ArrowDown" || e.code === "KeyS") duck.current(false);
+    };
+    addEventListener("keydown", onKeyDown);
+    addEventListener("keyup", onKeyUp);
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
-    // Repaint when the theme flips (colour comes from CSS).
     const mo = new MutationObserver(() => draw());
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     paintScore();
@@ -353,18 +377,25 @@ export function DribbleGame() {
       io.disconnect();
       ro.disconnect();
       mo.disconnect();
-      removeEventListener("keydown", onKey);
+      removeEventListener("keydown", onKeyDown);
+      removeEventListener("keyup", onKeyUp);
     };
   }, []);
 
-  const verb = touch ? "Tap" : "SPACE";
+  // Touch: tap jumps, a downward swipe ducks briefly.
+  const swipe = useRef<{ y: number; ducked: boolean; timer?: number } | null>(null);
+
   return (
     <div className="game">
       <div className="game-hud">
         <p className="game-score" aria-hidden="true"><span ref={scoreRef}>00000</span> <span ref={hiRef} className="muted">HI 00000</span></p>
         {phase !== "running" && (
           <p className="game-hint">
-            <kbd>{verb}</kbd> {phase === "over" ? "to play again" : "to dribble"}
+            {touch ? (
+              <><kbd>Tap</kbd> {phase === "over" ? "to run again" : "to run"} · swipe down to duck</>
+            ) : (
+              <><kbd>SPACE</kbd> {phase === "over" ? "to run again" : "to run"} · <kbd>↓</kbd> to duck</>
+            )}
           </p>
         )}
       </div>
@@ -373,10 +404,23 @@ export function DribbleGame() {
         className="game-canvas"
         height={H}
         role="img"
-        aria-label="Mini game: a basketball player dribbles along a Jakarta skyline and jumps over cones. Press Space or tap to play and jump."
+        aria-label="Mini game: a runner crosses a Jakarta skyline, jumping over cones and ducking under birds. Space or tap to run and jump, down arrow or swipe down to duck."
         onPointerDown={(e) => {
           e.preventDefault();
-          action.current();
+          if (e.pointerType === "mouse") { jump.current(); return; }
+          swipe.current = { y: e.clientY, ducked: false };
+        }}
+        onPointerMove={(e) => {
+          const s = swipe.current;
+          if (!s || s.ducked || e.clientY - s.y < 24) return;
+          s.ducked = true;
+          duck.current(true);
+          s.timer = window.setTimeout(() => duck.current(false), 450);
+        }}
+        onPointerUp={() => {
+          const s = swipe.current;
+          swipe.current = null;
+          if (s && !s.ducked) jump.current();
         }}
       />
       <p className="sr-only" role="status" aria-live="polite">{announce}</p>
