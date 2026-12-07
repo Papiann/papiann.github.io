@@ -34,7 +34,7 @@ export const heroTiles: Tile[] = [
   { id: "gawein", src: "/img/gawein-1.jpg", label: "GAWE-IN", href: "/gawe-in/", look: "phone" },
   { id: "bixbox", src: "/img/bixbox-5.jpg", label: "Bixbox", href: "/bixbox/", look: "phone" },
   { id: "feelo", wide: true, src: "/img/work/feelo-4.webp", label: "Feelo", href: "/feelo/", look: "cover" },
-  { id: "calorify", src: "/img/calorify-5.jpg", label: "Calorify", href: "/#play", look: "phone" },
+  { id: "calorify", src: "/img/calorify-poster.jpg", label: "Calorify", href: "/#play", look: "phone" },
   { id: "fuki", src: "/img/fuki-1.jpg", label: "FUKI", href: "/#play", look: "phone" },
   { id: "alumni", wide: true, src: "/img/alumni-2.jpg", label: "Alumni UI", href: "/alumni-ui/", look: "screen" },
   { id: "wiradha", src: "/img/wiradha-2.jpg", label: "Wiradha", href: "/wiradha/", look: "screen" },
@@ -45,9 +45,9 @@ export type PlayItem = { src: string; w: number; h: number; title: string; capti
 const play = (src: string, w: number, h: number, title: string, caption: string): PlayItem => ({ src, w, h, title, caption });
 
 export const playItems: PlayItem[] = [
-  play("/img/calorify-1.jpg", 590, 834, "Calorify", "Campaign key visual"),
-  play("/img/calorify-5.jpg", 370, 986, "Calorify", "Instagram story"),
-  play("/img/calorify-2.jpg", 960, 540, "Calorify", "Social carousel"),
+  play("/img/calorify-poster.jpg", 842, 1191, "Calorify", "App launch poster"),
+  play("/img/calorify-5w1h.jpg", 1600, 900, "Calorify", "5W + 1H explainer"),
+  play("/img/calorify-launch.jpg", 675, 1800, "Calorify", "Launch & talkshow poster"),
   play("/img/fuki-1.jpg", 429, 931, "FUKI Fasilkom UI", "Instagram feed"),
   play("/img/fuki-3.jpg", 432, 540, "FUKI Fasilkom UI", "Event poster"),
   play("/img/fuki-6.jpg", 432, 540, "FUKI Fasilkom UI", "Recruitment post"),
