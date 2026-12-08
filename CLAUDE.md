@@ -29,7 +29,8 @@ components/case/           CaseStudy, Toc (sticky "On this page"), Figures (auto
 lib/useMedia.ts            Media-query hook (Reduce Motion, fine pointer)
 public/img/                Images. img/*.jpg come from the portfolio PDF; img/work/*.webp are the GoWes/Feelo slides
 scripts/optimize-images.mjs  Converts PNGs in public/img to WebP (npm run images)
-app/icon.svg, favicon.ico, apple-icon.png  Site icon. Edit the SVG, then `node scripts/make-icons.mjs`.
+app/icon.png, favicon.ico, apple-icon.png  Circular site icon cut from scripts/icon-source.jpg (crop set in the script);
+                           replace the source or adjust CROP, then `node scripts/make-icons.mjs`.
                            Keep a favicon.ico: without it the browser's /favicon.ico request hits /[slug] and `next dev` shows a 500
 .github/workflows/deploy.yml Builds and deploys to GitHub Pages on every push to main
 README.md                  Human-facing notes (Indonesian)
