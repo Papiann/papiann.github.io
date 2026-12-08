@@ -45,9 +45,9 @@ export type PlayItem = { src: string; w: number; h: number; title: string; capti
 const play = (src: string, w: number, h: number, title: string, caption: string): PlayItem => ({ src, w, h, title, caption });
 
 export const playItems: PlayItem[] = [
-  play("/img/calorify-poster.jpg", 842, 1191, "Calorify", "App launch poster"),
-  play("/img/calorify-5w1h.jpg", 1600, 900, "Calorify", "5W + 1H explainer"),
-  play("/img/calorify-launch.jpg", 675, 1800, "Calorify", "Launch & talkshow poster"),
+  play("/img/calorify-poster.jpg", 842, 1191, "Calorify", "A4 poster"),
+  play("/img/calorify-5w1h.jpg", 1600, 900, "Calorify", "Landscape banner"),
+  play("/img/calorify-launch.jpg", 675, 1800, "Calorify", "X-banner poster"),
   play("/img/fuki-1.jpg", 429, 931, "FUKI Fasilkom UI", "Instagram feed"),
   play("/img/fuki-3.jpg", 432, 540, "FUKI Fasilkom UI", "Event poster"),
   play("/img/fuki-6.jpg", 432, 540, "FUKI Fasilkom UI", "Recruitment post"),
