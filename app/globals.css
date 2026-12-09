@@ -232,7 +232,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-radius: 10px 10px 0 0; background: #fff; box-shadow: var(--shadow-media);
 }
 .shot.phone { top: 12%; left: 50%; height: 100%; width: auto; max-width: none; translate: -50% 0; border-radius: 16px 16px 0 0; box-shadow: var(--shadow-media); }
-.shot.device { inset: 7% 6%; width: 88%; height: 86%; object-fit: contain; }
+/* The mockup PNG carries a soft shadow below the laptop, so it sits a little low to look centred. */
+.shot.device { top: 10%; left: 6%; width: 88%; height: 86%; object-fit: contain; }
 .tile-link:hover .shot.screen, .tile-link:hover .shot.device { translate: 0 -6px; }
 .tile-link:hover .shot.phone { translate: -50% -6px; }
 .tile-link:hover .shot.cover { scale: 1.03; }
