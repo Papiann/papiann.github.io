@@ -11,18 +11,21 @@ export function Figures({ images, contain }: { images: Img[]; contain: boolean }
   const land = images.filter((i) => !isPortrait(i));
   const tall = images.filter(isPortrait);
   const pic = (im: Img) => <img key={im.src} src={im.src} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />;
+  // Labelled figures (device mockups) sit zoomed out, with their name in a pill at the bottom-left.
+  const cls = (im: Img) => `fig${contain ? " contain" : ""}${isTall(im) ? " fig-tall" : ""}${im.label ? " fig-labelled" : ""}`;
+  const body = (im: Img) => (im.label ? <>{pic(im)}<span className="fig-label">{im.label}</span></> : pic(im));
 
   return (
     <div className="figs">
       {land.length === 2 ? (
         <div className="fig-pair">
           {land.map((im, i) => (
-            <Reveal key={im.src} delay={i * 0.06} className={`fig${contain ? " contain" : ""}`}>{pic(im)}</Reveal>
+            <Reveal key={im.src} delay={i * 0.06} className={cls(im)}>{body(im)}</Reveal>
           ))}
         </div>
       ) : (
         land.map((im) => (
-          <Reveal key={im.src} className={`fig${contain ? " contain" : ""}${isTall(im) ? " fig-tall" : ""}`}>{pic(im)}</Reveal>
+          <Reveal key={im.src} className={cls(im)}>{body(im)}</Reveal>
         ))
       )}
       {tall.length > 0 && <Reveal className="fig fig-phones">{tall.map(pic)}</Reveal>}

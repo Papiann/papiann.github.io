@@ -2,7 +2,14 @@
 // Copy comes from Rafi's CV, portfolio PDF, the Framer case studies and the GitHub profile — don't invent facts or metrics.
 // Case studies follow Overview → Problem → Research → Ideation → Design → Lessons (see `storyOrder`).
 
-export type Img = { src: string; alt: string; w: number; h: number };
+export type Img = {
+  src: string;
+  alt: string;
+  w: number;
+  h: number;
+  /** Short name shown as a pill in the figure's bottom-left corner (case studies only). */
+  label?: string;
+};
 
 /** How a frame on the home page shows its images. */
 export type FrameKind =
@@ -36,6 +43,8 @@ export type Block = {
   question?: string;
   /** Landscape images stack (two become a pair); phone-shaped images line up as screens. */
   images?: Img[];
+  /** A row of images (e.g. personas); each opens full size in a viewer. */
+  gallery?: Img[];
   /** An embedded YouTube video (privacy-enhanced mode), shown after the text. */
   video?: { youtube: string; title: string };
 };
@@ -98,8 +107,17 @@ const alumni = {
 };
 const gawein = (n: number, w: number, h: number) => img(`/img/gawein-${n}.jpg`, w, h, "GAWE-IN screen");
 const wiradhaImg = (name: string, w: number, h: number, alt: string) => img(`/img/work/wiradha-${name}.webp`, w, h, alt);
+const wiradhaTablet = (name: string, h: number, label: string, alt: string): Img => ({
+  ...wiradhaImg(`${name}-tablet`, 1800, h, alt),
+  label,
+});
 const wiradha = {
-  status: img("/img/wiradha-5.jpg", 768, 432, "An applicant’s status page: registered, interviewed and contract signed, then accepted as a Wiradha at a directorate"),
+  screens: [
+    wiradhaTablet("dashboard", 1257, "Wiradha dashboard", "A Wiradha’s home on a tablet: hours worked and honorarium this month, today’s check-in and check-out times, and announcements"),
+    wiradhaTablet("unit", 1138, "Unit head dashboard", "A unit head’s home on a tablet: Wiradha in the unit, how many are present, announcements, and today’s check-in and check-out times per person"),
+    wiradhaTablet("admin", 1207, "DSDM admin dashboard", "The DSDM admin dashboard on a tablet: Wiradha across all units, how many are present today, and attendance charts by directorate and by unit"),
+    wiradhaTablet("status", 1138, "Applicant status", "An applicant’s status page on a tablet: registered, interviewed and contract signed, then accepted as a Wiradha at a directorate"),
+  ],
   cover: wiradhaImg(
     "cover",
     2400,
@@ -361,7 +379,7 @@ export const projects: Project[] = [
           { title: "Ibnu, unit head:", text: "wants to approve or reject logs, watch attendance, and read monthly reports without chasing paperwork." },
           { title: "Rosita, DSDM admin:", text: "manages openings and every unit’s monthly report in a process that is manual, unstructured and hard to measure." },
         ],
-        images: wiradha.personas,
+        gallery: wiradha.personas,
       },
       ideation: {
         body: [
@@ -379,7 +397,7 @@ export const projects: Project[] = [
           "We built a design system in Figma on atomic design: buttons, text fields, forms, tables, modals and notifications, so every screen stayed consistent. The palette pairs navy and cream, chosen around the client’s preferred colours, with Figtree, Lexend and Roboto for headings, body and subtitles.",
           "Every role lands on a dashboard that summarises what matters to them and links straight into the related feature.",
         ],
-        images: [wiradha.palette, wiradha.dashboard, wiradha.admin, wiradha.status],
+        images: [wiradha.palette, ...wiradha.screens],
       },
     },
   },
