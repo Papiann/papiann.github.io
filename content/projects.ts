@@ -99,6 +99,12 @@ const wiradha = {
   3: img("/img/wiradha-3.jpg", 768, 453, "Wiradha Information System interface"),
   4: img("/img/wiradha-4.jpg", 768, 432, "Wiradha Information System interface"),
   5: img("/img/wiradha-5.jpg", 768, 432, "Wiradha Information System interface"),
+  cover: img(
+    "/img/work/wiradha-cover.webp",
+    2400,
+    1200,
+    "Wiradha Information System (WIS) poster: the login screen on a laptop, dashboards on tablets, and the main features: recruitment, payroll, attendance, reporting and dashboard",
+  ),
 };
 
 export const projects: Project[] = [
@@ -301,7 +307,7 @@ export const projects: Project[] = [
       { kind: "contain", images: [wiradha[3]] },
       { kind: "contain", images: [wiradha[4]] },
     ],
-    cover: { kind: "contain", images: [wiradha[2]] },
+    cover: { kind: "cover", images: [wiradha.cover] },
     // TODO(Rafi): the problem with the old admission process, ideation and lessons.
     story: {
       research: {

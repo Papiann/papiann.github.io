@@ -517,6 +517,9 @@ dialog { color: inherit; }
   .game-hint { top: 24px; }
   .case { padding-top: 88px; }
   .case-cover .frame, .case-cover .frame.phones { aspect-ratio: 4 / 3; border-radius: 18px; }
+  /* Cover artwork (slides, posters) shows whole at its own shape instead of being cropped to 4:3. */
+  .case-cover .frame.cover { aspect-ratio: auto; }
+  .case-cover .frame.cover img { height: auto; }
   .case-section .prose { font-size: 17px; }
   .fig, .fig-pair { border-radius: 18px; }
   .fig-pair { grid-template-columns: 1fr; gap: 10px; }

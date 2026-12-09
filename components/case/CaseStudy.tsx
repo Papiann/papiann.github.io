@@ -21,7 +21,8 @@ export function CaseStudy({ project: p }: { project: Project }) {
       return filled ? { id: key, title: storyTitles[key], block } : null;
     })
     .filter((s) => s !== null);
-  const contain = p.cover.kind === "contain";
+  // Chapter images follow the project's screens (home-page frames), not the cover, which may be a poster.
+  const contain = p.media[0].kind === "contain";
 
   return (
     <>
