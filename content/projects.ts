@@ -113,10 +113,11 @@ const wiradhaTablet = (name: string, h: number, label: string, alt: string): Img
 });
 const wiradha = {
   screens: [
-    wiradhaTablet("dashboard", 1257, "Wiradha dashboard", "A Wiradha’s home on a tablet: hours worked and honorarium this month, today’s check-in and check-out times, and announcements"),
-    wiradhaTablet("unit", 1138, "Unit head dashboard", "A unit head’s home on a tablet: Wiradha in the unit, how many are present, announcements, and today’s check-in and check-out times per person"),
+    // Order follows the Design layout: palette left, admin and unit head stacked right, then status and the Wiradha dashboard.
     wiradhaTablet("admin", 1207, "DSDM admin dashboard", "The DSDM admin dashboard on a tablet: Wiradha across all units, how many are present today, and attendance charts by directorate and by unit"),
+    wiradhaTablet("unit", 1138, "Unit head dashboard", "A unit head’s home on a tablet: Wiradha in the unit, how many are present, announcements, and today’s check-in and check-out times per person"),
     wiradhaTablet("status", 1138, "Applicant status", "An applicant’s status page on a tablet: registered, interviewed and contract signed, then accepted as a Wiradha at a directorate"),
+    wiradhaTablet("dashboard", 1257, "Wiradha dashboard", "A Wiradha’s home on a tablet: hours worked and honorarium this month, today’s check-in and check-out times, and announcements"),
   ],
   cover: wiradhaImg(
     "cover",

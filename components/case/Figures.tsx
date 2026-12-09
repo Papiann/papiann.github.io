@@ -11,7 +11,9 @@ export function Figures({ images, contain }: { images: Img[]; contain: boolean }
   // Labelled screens (two or more) form a two-column grid after the other figures.
   const labelled = images.filter((i) => !isPortrait(i) && i.label);
   const grid = labelled.length >= 2 ? labelled : [];
-  const land = images.filter((i) => !isPortrait(i) && !grid.includes(i));
+  // With a grid, one squarish figure (e.g. a colour palette) joins it on the left, spanning two rows.
+  const lead = grid.length >= 2 ? images.find((i) => !isPortrait(i) && !i.label && isTall(i)) : undefined;
+  const land = images.filter((i) => !isPortrait(i) && !grid.includes(i) && i !== lead);
   const tall = images.filter(isPortrait);
   const pic = (im: Img) => <img key={im.src} src={im.src} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />;
   // Labelled figures (device mockups) sit zoomed out, with their name in a pill at the bottom-left.
@@ -33,6 +35,7 @@ export function Figures({ images, contain }: { images: Img[]; contain: boolean }
       )}
       {grid.length > 0 && (
         <div className="fig-grid">
+          {lead && <Reveal key={lead.src} className={`${cls(lead)} fig-span`}>{body(lead)}</Reveal>}
           {grid.map((im, i) => (
             <Reveal key={im.src} delay={(i % 2) * 0.06} className={cls(im)}>{body(im)}</Reveal>
           ))}
