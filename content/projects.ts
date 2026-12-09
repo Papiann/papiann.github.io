@@ -7,7 +7,8 @@ export type Img = { src: string; alt: string; w: number; h: number };
 /** How a frame on the home page shows its images. */
 export type FrameKind =
   | "cover" // full-bleed slide image
-  | "contain" // device mockup on a white background, shown whole
+  | "contain" // device mockup on a white background, shown whole (top-aligned, can run off the bottom)
+  | "device" // device mockup on a transparent background, shown whole and centred
   | "phones"; // 2–3 phone screens side by side
 
 export type Frame = { kind: FrameKind; images: Img[] };
@@ -91,7 +92,6 @@ const alumni = {
   alumnigrafis: alumniScreen("alumnigrafis", "Alumnigrafis: notable alumni in a carousel, each with name, faculty and class year"),
   biography: alumniScreen("biography", "An alumni biography page: portrait card, occupations, full name and a short biography, with a Back button"),
   tracer: alumniScreen("tracer", "Tracer Study page: a call to fill in the survey, then what the tracer study is and why it matters"),
-  stats: img("/img/alumni-5.jpg", 900, 614, "Alumni UI tracer-study statistics"),
 };
 const gawein = (n: number, w: number, h: number) => img(`/img/gawein-${n}.jpg`, w, h, "GAWE-IN screen");
 const wiradha = {
@@ -233,8 +233,8 @@ export const projects: Project[] = [
     tags: ["Website", "WordPress", "Tracer study"],
     media: [
       { kind: "contain", images: [alumni.laptop.home] },
-      { kind: "contain", images: [alumni.laptop.alumnigrafis] },
-      { kind: "contain", images: [alumni.laptop.tracer] },
+      { kind: "device", images: [alumni.laptop.alumnigrafis] },
+      { kind: "device", images: [alumni.laptop.tracer] },
     ],
     cover: { kind: "contain", images: [alumni.laptop.home] },
     // TODO(Rafi): the problem with the old site, ideation and lessons.
@@ -244,7 +244,6 @@ export const projects: Project[] = [
       },
       research: {
         body: ["Processed and analysed tracer-study questionnaire data and visualised the findings for stakeholders."],
-        images: [alumni.stats],
       },
       design: {
         body: [

@@ -65,7 +65,7 @@ Case study (`/<slug>/`): eyebrow, h1, tagline, reading time (computed from the w
 
 **Adding a project** is one entry in `content/projects.ts` (put images in `public/img/`). The home section, pager dot, case-study page and "More work" card all follow. Optionally add a hero tile in `content/site.ts`.
 
-Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on white), `phones` (2–3 phone screens side by side). In case-study sections, `Figures` picks the layout from each image's shape, so set `w`/`h` correctly.
+Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on white, top-aligned), `device` (transparent device mockups, centred), `phones` (2–3 phone screens side by side). In case-study sections, `Figures` picks the layout from each image's shape, so set `w`/`h` correctly.
 
 ## Design rules (keep these)
 
