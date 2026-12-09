@@ -25,9 +25,10 @@ export const groupOf = (sectionId: string): TabGroup =>
 /**
  * Hero mosaic tile. 6-column grid of square cells: `wide` tiles take two cells.
  * The default order fills two rows exactly (wide·sq·sq·wide / sq·sq·wide·sq·sq); visitors can drag to reorder.
- * look: "cover" = full-bleed artwork, "screen" = landscape UI on a white card, "phone" = portrait screen.
+ * look: "cover" = full-bleed artwork, "screen" = landscape UI on a white card, "phone" = portrait screen,
+ * "device" = transparent device mockup, shown whole and centred, "poster" = finished artwork shown whole as a card.
  */
-export type Tile = { id: string; wide?: boolean; src: string; label: string; href: string; look: "cover" | "screen" | "phone" };
+export type Tile = { id: string; wide?: boolean; src: string; label: string; href: string; look: "cover" | "screen" | "phone" | "device" | "poster" };
 
 export const heroTiles: Tile[] = [
   { id: "gowes", wide: true, src: "/img/work/gowes-4.webp", label: "GoWes", href: "/gowes/", look: "cover" },
@@ -36,9 +37,8 @@ export const heroTiles: Tile[] = [
   { id: "feelo", wide: true, src: "/img/work/feelo-4.webp", label: "Feelo", href: "/feelo/", look: "cover" },
   { id: "calorify", src: "/img/calorify-poster.jpg", label: "Calorify", href: "/#play", look: "phone" },
   { id: "fuki", src: "/img/fuki-1.jpg", label: "FUKI", href: "/#play", look: "phone" },
-  { id: "alumni", wide: true, src: "/img/alumni-2.jpg", label: "Alumni UI", href: "/alumni-ui/", look: "screen" },
-  { id: "wiradha", src: "/img/wiradha-2.jpg", label: "Wiradha", href: "/wiradha/", look: "screen" },
-  { id: "photo", src: "/img/photo-night-1.jpg", label: "Photography", href: "/#play", look: "cover" },
+  { id: "alumni", wide: true, src: "/img/work/alumni-home-laptop.webp", label: "Alumni UI", href: "/alumni-ui/", look: "device" },
+  { id: "wiradha", wide: true, src: "/img/work/wiradha-cover.webp", label: "Wiradha", href: "/wiradha/", look: "poster" },
 ];
 
 export type PlayItem = { src: string; w: number; h: number; title: string; caption: string };

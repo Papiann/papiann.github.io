@@ -25,9 +25,9 @@ content/projects.ts        Every project: home-page info, media frames, case-stu
 content/site.ts            Contact, nav tabs, hero tiles, Play items, experience, education, testimonials, "Also built"
 components/                Nav, Providers (Lenis, Motion, shortcuts, shared UI state), Mosaic, SectionPager,
                            WorkSection, Frame, Play, About, ContactPopover, Reveal, Clock, Footer, Icons
-components/case/           CaseStudy, Toc (sticky "On this page"), Figures (auto layout by image shape)
+components/case/           CaseStudy, Toc (sticky "On this page"), Figures (auto layout by image shape), Gallery (row + full-size viewer), YouTube
 lib/useMedia.ts            Media-query hook (Reduce Motion, fine pointer)
-public/img/                Images. img/*.jpg come from the portfolio PDF; img/work/*.webp are the GoWes/Feelo slides
+public/img/                Images. img/*.jpg come from the portfolio PDF; img/work/*.webp are the GoWes/Feelo slides and the Alumni UI screens (`alumni-*.webp`, plus `-laptop` mockups with the clean screen pasted over the template placeholder)
 scripts/optimize-images.mjs  Converts PNGs in public/img to WebP (npm run images)
 app/icon.png, favicon.ico, apple-icon.png  Circular site icon cut from scripts/icon-source.jpg (crop set in the script);
                            replace the source or adjust CROP, then `node scripts/make-icons.mjs`.
@@ -55,17 +55,17 @@ Home (`/`):
 
 | id | Section | Notes |
 | --- | --- | --- |
-| `#home` | Hero | h1 statement, lede, meta (Jakarta · live WIB clock · "Open to new roles"), `<Mosaic>`: 9 tiles (`heroTiles`) on a 6-column grid of square cells, `wide` tiles take two; default order fills two rows (wide·sq·sq·wide / sq·sq·wide·sq·sq). Visitors can drag to reorder (not saved) |
+| `#home` | Hero | h1 statement, lede, meta (Jakarta · live WIB clock · "Open to new roles"), `<Mosaic>`: 8 tiles (`heroTiles`) on a 6-column grid of square cells, `wide` tiles take two; default order fills two rows (wide·sq·sq·wide / sq·sq·wide·wide). Visitors can drag to reorder (not saved) |
 | `#work-1` … `#work-6` | Projects | From `projects`, in order. Info column + `.media` (wide frame + 2 frames). "View case study" and the media both link to `/<slug>/` |
 | `#play` | Carousel | `playItems`: Calorify, FUKI Fasilkom UI, photography, with glass prev/next |
 | `#about` | About | Story (+ portrait), Experience, Also built, Education, Kind words |
 | `footer.closing` | Closing (home only, `components/Closing.tsx` via `Footer`; case studies use `<Footer compact />` = copyright line only) | "**Let’s create** something great together." with the verb swiping up through create → build → make → design; email + copy button; LinkedIn / GitHub / Instagram with brand marks; the runner mini game; copyright line. Kept compact so it doesn't dominate the page |
 
-Case study (`/<slug>/`): eyebrow, h1, tagline, reading time (computed from the words, 200 wpm), facts (Year, Role, Stack, Scope), tags → cover frame → sticky table of contents + chapters in a fixed order (no numbers): **Overview → Problem → Research → Ideation → Design → Lessons** (`storyOrder` in `content/projects.ts`). Each chapter is a `Block` (`lead`, `body`, `points`, `question` for a "How might we" pull quote, `images`). Overview always opens with `summary`. Empty chapters are skipped → "More work" (next project first).
+Case study (`/<slug>/`): eyebrow, h1, tagline, reading time (computed from the words, 200 wpm), facts (Year, Role, Stack, Scope), tags → cover frame → sticky table of contents + chapters in a fixed order (no numbers): **Overview → Problem → Research → Ideation → Design → Lessons** (`storyOrder` in `content/projects.ts`). Each chapter is a `Block` (`lead`, `body`, `points`, `question` for a "How might we" pull quote, `images` (an image's optional `label` shows as a pill bottom-left, zoomed out), `gallery` for a row of images that open full size in a viewer `<dialog>` (← → to step, Esc closes), `video` for a YouTube embed via youtube-nocookie.com that loads near the viewport and autoplays muted, except under reduced motion). An even number of `points` sits in two equal columns. Two or more labelled images form a two-column grid; a squarish image in the same chapter (e.g. a colour palette) joins it on the left, spanning two rows, so image order matters. Overview always opens with `summary`. Empty chapters are skipped → "More work" (next project first).
 
 **Adding a project** is one entry in `content/projects.ts` (put images in `public/img/`). The home section, pager dot, case-study page and "More work" card all follow. Optionally add a hero tile in `content/site.ts`.
 
-Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on white), `phones` (2–3 phone screens side by side). In case-study sections, `Figures` picks the layout from each image's shape, so set `w`/`h` correctly.
+Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on white, top-aligned), `device` (transparent device mockups, centred), `poster` (finished artwork shown whole as a card with space around it), `phones` (2–3 phone screens side by side). In case-study sections, `Figures` picks the layout from each image's shape (taller than 1.5× wide = phone screen; taller than wide = centred figure up to 560px), so set `w`/`h` correctly.
 
 ## Design rules (keep these)
 
@@ -132,7 +132,7 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
 
 - [ ] Replace the `public/img/*` images, which come from a compressed PDF, with full-resolution Figma exports (keep the file names).
 - [ ] Rafi should proofread the project copy for Bixbox, Alumni UI, GAWE-IN and Wiradha (it was written from his CV and portfolio PDF).
-- [ ] Case studies are short. No project has Lessons yet; GoWes and Feelo lack Research and Ideation; Bixbox, Alumni UI, GAWE-IN and Wiradha lack Problem. `content/projects.ts` has `TODO(Rafi)` notes per project.
+- [ ] Case studies are short. No project has Lessons yet; GoWes and Feelo lack Research and Ideation; Bixbox, Alumni UI and GAWE-IN lack Problem. Wiradha's case study comes from the team's Project Documentation PDF (B03 · Arkadia, v1.1). `content/projects.ts` has `TODO(Rafi)` notes per project.
 - [ ] Possible case studies from the GitHub profile with no images yet: iBrag, KitaADEM, Bahari (listed under "Also built").
 - [ ] Old URLs (`/about/`, `/portfolio/gowes/`, …) now show the 404 page.
 - [ ] Optional: an og:image.

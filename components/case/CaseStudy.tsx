@@ -5,6 +5,8 @@ import { Icon } from "../Icons";
 import { Reveal } from "../Reveal";
 import { Footer } from "../Footer";
 import { Figures } from "./Figures";
+import { Gallery } from "./Gallery";
+import { YouTube } from "./YouTube";
 import { Toc } from "./Toc";
 
 /** Case-study page: hero, cover, sticky table of contents + sections, then the rest of the work. */
@@ -17,11 +19,12 @@ export function CaseStudy({ project: p }: { project: Project }) {
     .map((key) => {
       const b: Block = p.story[key] ?? {};
       const block = key === "overview" ? { ...b, body: [p.summary, ...(b.body ?? [])] } : b;
-      const filled = block.lead || block.question || block.body?.length || block.points?.length || block.images?.length;
+      const filled = block.lead || block.question || block.body?.length || block.points?.length || block.images?.length || block.gallery?.length || block.video;
       return filled ? { id: key, title: storyTitles[key], block } : null;
     })
     .filter((s) => s !== null);
-  const contain = p.cover.kind === "contain";
+  // Chapter images follow the project's screens (home-page frames), not the poster or slide in a cover frame.
+  const contain = p.media.some((f) => f.kind === "contain" || f.kind === "device");
 
   return (
     <>
@@ -60,11 +63,14 @@ export function CaseStudy({ project: p }: { project: Project }) {
                     {b.body && b.body.length > 0 && <div className="prose">{b.body.map((t, k) => <p key={k}>{t}</p>)}</div>}
                     {b.question && <blockquote className="case-question"><p>{b.question}</p></blockquote>}
                     {b.points && b.points.length > 0 && (
-                      <ul className="case-points">
+                      // An even number of points sits in two equal columns.
+                      <ul className={`case-points${b.points.length % 2 === 0 ? " two-col" : ""}`}>
                         {b.points.map((pt) => <li key={pt.title}><b>{pt.title}</b> {pt.text}</li>)}
                       </ul>
                     )}
                   </Reveal>
+                  {b.video && <YouTube id={b.video.youtube} title={b.video.title} />}
+                  {b.gallery && b.gallery.length > 0 && <Gallery images={b.gallery} />}
                   {b.images && b.images.length > 0 && <Figures images={b.images} contain={contain} />}
                 </section>
               ))}

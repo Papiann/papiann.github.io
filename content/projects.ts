@@ -2,12 +2,21 @@
 // Copy comes from Rafi's CV, portfolio PDF, the Framer case studies and the GitHub profile — don't invent facts or metrics.
 // Case studies follow Overview → Problem → Research → Ideation → Design → Lessons (see `storyOrder`).
 
-export type Img = { src: string; alt: string; w: number; h: number };
+export type Img = {
+  src: string;
+  alt: string;
+  w: number;
+  h: number;
+  /** Short name shown as a pill in the figure's bottom-left corner (case studies only). */
+  label?: string;
+};
 
 /** How a frame on the home page shows its images. */
 export type FrameKind =
   | "cover" // full-bleed slide image
-  | "contain" // device mockup on a white background, shown whole
+  | "contain" // device mockup on a white background, shown whole (top-aligned, can run off the bottom)
+  | "device" // device mockup on a transparent background, shown whole and centred
+  | "poster" // finished artwork (poster, banner) shown whole as a card, with space around it
   | "phones"; // 2–3 phone screens side by side
 
 export type Frame = { kind: FrameKind; images: Img[] };
@@ -32,8 +41,12 @@ export type Block = {
   points?: { title: string; text: string }[];
   /** A "How might we …" challenge statement, shown as a pull quote. */
   question?: string;
-  /** Landscape images stack (two become a pair); portrait images line up as phone screens. */
+  /** Landscape images stack (two become a pair); phone-shaped images line up as screens. */
   images?: Img[];
+  /** A row of images (e.g. personas); each opens full size in a viewer. */
+  gallery?: Img[];
+  /** An embedded YouTube video (privacy-enhanced mode), shown after the text. */
+  video?: { youtube: string; title: string };
 };
 
 export type Project = {
@@ -79,18 +92,65 @@ const bixbox = {
   4: img("/img/bixbox-4.jpg", 900, 536, "Bixbox interface"),
   5: img("/img/bixbox-5.jpg", 273, 591, "Bixbox on mobile"),
 };
+const alumniScreen = (name: string, alt: string) => img(`/img/work/alumni-${name}.webp`, 2016, 1309, alt);
+const alumniLaptop = (name: string, alt: string) => img(`/img/work/alumni-${name}-laptop.webp`, 2016, 1241, alt);
 const alumni = {
-  2: img("/img/alumni-2.jpg", 756, 425, "Alumni UI homepage"),
-  3: img("/img/alumni-3.jpg", 900, 536, "Alumni UI page"),
-  4: img("/img/alumni-4.jpg", 900, 536, "Alumni UI page"),
-  5: img("/img/alumni-5.jpg", 900, 614, "Alumni UI tracer-study statistics"),
+  laptop: {
+    home: alumniLaptop("home", "Alumni UI homepage on a laptop: a welcome to Universitas Indonesia’s alumni website with a Fill in the survey button"),
+    alumnigrafis: alumniLaptop("alumnigrafis", "Alumnigrafis on a laptop: a carousel of notable Universitas Indonesia alumni on yellow frames"),
+    tracer: alumniLaptop("tracer", "Tracer Study page on a laptop: a call to fill in the survey and an introduction to the tracer study"),
+  },
+  home: alumniScreen("home", "Alumni UI homepage: hero over the Universitas Indonesia rectorate building, then an introduction to the directorate"),
+  alumnigrafis: alumniScreen("alumnigrafis", "Alumnigrafis: notable alumni in a carousel, each with name, faculty and class year"),
+  biography: alumniScreen("biography", "An alumni biography page: portrait card, occupations, full name and a short biography, with a Back button"),
+  tracer: alumniScreen("tracer", "Tracer Study page: a call to fill in the survey, then what the tracer study is and why it matters"),
 };
 const gawein = (n: number, w: number, h: number) => img(`/img/gawein-${n}.jpg`, w, h, "GAWE-IN screen");
+const wiradhaImg = (name: string, w: number, h: number, alt: string) => img(`/img/work/wiradha-${name}.webp`, w, h, alt);
+const wiradhaTablet = (name: string, h: number, label: string, alt: string): Img => ({
+  ...wiradhaImg(`${name}-tablet`, 1800, h, alt),
+  label,
+});
 const wiradha = {
-  2: img("/img/wiradha-2.jpg", 768, 432, "Wiradha Information System interface"),
-  3: img("/img/wiradha-3.jpg", 768, 453, "Wiradha Information System interface"),
-  4: img("/img/wiradha-4.jpg", 768, 432, "Wiradha Information System interface"),
-  5: img("/img/wiradha-5.jpg", 768, 432, "Wiradha Information System interface"),
+  screens: [
+    // Order follows the Design layout: palette left, admin and unit head stacked right, then status and the Wiradha dashboard.
+    wiradhaTablet("admin", 1207, "DSDM admin dashboard", "The DSDM admin dashboard on a tablet: Wiradha across all units, how many are present today, and attendance charts by directorate and by unit"),
+    wiradhaTablet("unit", 1138, "Unit head dashboard", "A unit head’s home on a tablet: Wiradha in the unit, how many are present, announcements, and today’s check-in and check-out times per person"),
+    wiradhaTablet("status", 1138, "Applicant status", "An applicant’s status page on a tablet: registered, interviewed and contract signed, then accepted as a Wiradha at a directorate"),
+    wiradhaTablet("dashboard", 1257, "Wiradha dashboard", "A Wiradha’s home on a tablet: hours worked and honorarium this month, today’s check-in and check-out times, and announcements"),
+  ],
+  cover: wiradhaImg(
+    "cover",
+    2400,
+    1200,
+    "Wiradha Information System (WIS) poster: the login screen on a laptop, dashboards on tablets, and the main features: recruitment, payroll, attendance, reporting and dashboard",
+  ),
+  dashboard: wiradhaImg(
+    "dashboard-laptop",
+    1946,
+    1165,
+    "A Wiradha’s home on a laptop: hours worked and honorarium this month, today’s check-in and check-out times, and announcements",
+  ),
+  admin: wiradhaImg(
+    "admin-laptop",
+    1946,
+    1165,
+    "The DSDM admin dashboard on a laptop: Wiradha across all units, how many are present today, and attendance charts by directorate and by unit",
+  ),
+  palette: {
+    ...wiradhaImg(
+      "palette",
+      1748,
+      2047,
+      "WIS colour palette: neutral greys as primary colours, navy and cream as accents with lighter and darker shades, plus supporting blues",
+    ),
+    label: "Color palette",
+  },
+  personas: [
+    wiradhaImg("persona-wira", 800, 600, "Persona: Wira, 20, a final-year student who wants easy registration, transparent pay and attendance recorded in real time"),
+    wiradhaImg("persona-ibnu", 800, 600, "Persona: Ibnu, 38, a unit head who wants to approve logs, monitor attendance and see monthly reports without manual work"),
+    wiradhaImg("persona-rosita", 800, 600, "Persona: Rosita, 58, the DSDM admin who manages openings and every unit’s monthly report, still largely by hand"),
+  ],
 };
 
 export const projects: Project[] = [
@@ -224,11 +284,11 @@ export const projects: Project[] = [
     scope: ["Web design", "WordPress", "Data visualisation"],
     tags: ["Website", "WordPress", "Tracer study"],
     media: [
-      { kind: "contain", images: [alumni[2]] },
-      { kind: "contain", images: [alumni[3]] },
-      { kind: "contain", images: [alumni[4]] },
+      { kind: "contain", images: [alumni.laptop.home] },
+      { kind: "device", images: [alumni.laptop.alumnigrafis] },
+      { kind: "device", images: [alumni.laptop.tracer] },
     ],
-    cover: { kind: "contain", images: [alumni[2]] },
+    cover: { kind: "contain", images: [alumni.laptop.home] },
     // TODO(Rafi): the problem with the old site, ideation and lessons.
     story: {
       overview: {
@@ -236,13 +296,12 @@ export const projects: Project[] = [
       },
       research: {
         body: ["Processed and analysed tracer-study questionnaire data and visualised the findings for stakeholders."],
-        images: [alumni[5]],
       },
       design: {
         body: [
           "Redesigned and implemented the full site, covering the Homepage, Alumni Stats, Tracer Study, Events and About Us, with a focus on the achievements of Universitas Indonesia’s alumni.",
         ],
-        images: [alumni[3], alumni[4]],
+        images: [alumni.home, alumni.alumnigrafis, alumni.biography, alumni.tracer],
       },
     },
   },
@@ -284,28 +343,65 @@ export const projects: Project[] = [
     year: "2024",
     tagline: "Admissions for student officers",
     summary:
-      "WIS streamlines registration and administration for students applying to become Wiradha officers at the Directorate of Human Resources, through to the allocation of funds.",
+      "WIS brings the whole Wiradha journey into one web app for the Directorate of Human Resources (DSDM) at Universitas Indonesia: applying for an opening, daily check-ins and work logs, and the monthly hours report that pays the honorarium.",
     role: "Product Designer & Developer",
-    stack: "Java Spring Boot",
-    scope: ["Personas", "Wireframes", "Prototype"],
+    stack: "Spring Boot, PostgreSQL, Docker",
+    scope: ["Personas", "Business flows", "Design system", "Hi-fi design"],
     tags: ["Web app", "Admin", "Multi-role"],
     media: [
-      { kind: "contain", images: [wiradha[2]] },
-      { kind: "contain", images: [wiradha[3]] },
-      { kind: "contain", images: [wiradha[4]] },
+      { kind: "poster", images: [wiradha.cover] },
+      { kind: "device", images: [wiradha.dashboard] },
+      { kind: "device", images: [wiradha.admin] },
     ],
-    cover: { kind: "contain", images: [wiradha[2]] },
-    // TODO(Rafi): the problem with the old admission process, ideation and lessons.
+    cover: { kind: "cover", images: [wiradha.cover] },
+    // Source: the team's Project Documentation (B03 · Arkadia, v1.1, May 2024).
+    // TODO(Rafi): lessons, and Rafi's own part in the team.
     story: {
+      overview: {
+        body: [
+          "Wiradha are UI students who work part-time in units across the rectorate, on fixed-term contracts and paid by the hour. WIS serves four roles: applicants, Wiradha, unit heads and DSDM admins.",
+          "Built by team B03 · Arkadia in the Propensi course, over three sprints from February to May 2024.",
+        ],
+        video: { youtube: "gmsmrgJJeHs", title: "2024 - B03 - Wiradha Information System (WIS)" },
+      },
+      problem: {
+        lead: "Registration, attendance and pay reports all ran on manual steps.",
+        points: [
+          { title: "Applicants", text: "re-entered their details for every opening, even after applying before." },
+          { title: "DSDM admins", text: "had no track record of an applicant’s earlier applications or past work as a Wiradha." },
+          { title: "Unit heads", text: "collected each Wiradha’s work log by hand to check hours and approve the monthly report." },
+          { title: "Wiradha", text: "got announcements through social media and email, scattered across channels and easy to miss." },
+        ],
+        question: "How might we make Wiradha admission integrated and structured, from registration all the way to paying the honorarium?",
+      },
       research: {
-        body: ["Created personas for four perspectives: the DSDM admin, unit heads, applicants and active Wiradha."],
+        body: [
+          "We interviewed staff at DSDM and sent them a Google Form questionnaire, with respondents from every role in the system requirements. From that we wrote one persona per role.",
+        ],
+        points: [
+          { title: "Wira, Wiradha:", text: "wants simpler registration, transparent pay, and attendance recorded in real time so no one can cheat it." },
+          { title: "Ibnu, unit head:", text: "wants to approve or reject logs, watch attendance, and read monthly reports without chasing paperwork." },
+          { title: "Rosita, DSDM admin:", text: "manages openings and every unit’s monthly report in a process that is manual, unstructured and hard to measure." },
+        ],
+        gallery: wiradha.personas,
       },
       ideation: {
-        body: ["Turned those perspectives into wireframes for each role’s part of the admission process."],
+        body: [
+          "We mapped six as-is business flows (registration, selection, opening a vacancy, daily reporting, attendance revisions and the monthly and annual report) and redesigned each one as a to-be flow inside the system. Sitemaps for each role followed.",
+          "The goals became 14 features, released over three sprints:",
+        ],
+        points: [
+          { title: "Sprint 1 (Feb–Mar):", text: "applicant profiles, registration, acceptance by unit heads, and unit-head accounts." },
+          { title: "Sprint 2 (Mar–Apr):", text: "check-in limited to the campus network, check-out with a daily log, time revisions, approval of hours, total hours, and monthly and annual reports." },
+          { title: "Sprint 3 (Apr–May):", text: "announcements, and dashboards for unit heads, DSDM staff and Wiradha." },
+        ],
       },
       design: {
-        body: ["Built interactive prototypes for all four roles, and presented the system in an exhibition video and a public demo."],
-        images: [wiradha[3], wiradha[4], wiradha[5]],
+        body: [
+          "We built a design system in Figma on atomic design: buttons, text fields, forms, tables, modals and notifications, so every screen stayed consistent. The palette pairs navy and cream, chosen around the client’s preferred colours, with Figtree, Lexend and Roboto for headings, body and subtitles.",
+          "Every role lands on a dashboard that summarises what matters to them and links straight into the related feature.",
+        ],
+        images: [wiradha.palette, ...wiradha.screens],
       },
     },
   },
