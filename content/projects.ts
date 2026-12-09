@@ -91,10 +91,6 @@ const bixboxImg = (name: string, w: number, h: number, alt: string, label?: stri
   ...(label ? { label } : {}),
 });
 const bixbox = {
-  2: img("/img/bixbox-2.jpg", 756, 425, "Bixbox dashboard on desktop"),
-  3: img("/img/bixbox-3.jpg", 900, 536, "Bixbox interface"),
-  4: img("/img/bixbox-4.jpg", 900, 536, "Bixbox interface"),
-  5: img("/img/bixbox-5.jpg", 273, 591, "Bixbox on mobile"),
   userflow: bixboxImg("userflow", 1707, 1250, "User flow on sticky notes: from opening the Financial page and answering the assessment questionnaire to the analyst’s approval and booking a video call"),
   wires: [
     bixboxImg("wire-credit", 1509, 1110, "Wireframe of the Bixbox Credit tab on the Financial page: benefits, terms checkboxes and the apply button"),
@@ -265,11 +261,11 @@ export const projects: Project[] = [
     scope: ["User flow", "Wireframes", "Hi-fi prototype", "Handover"],
     tags: ["B2B", "Web & mobile", "Figma"],
     media: [
-      { kind: "contain", images: [bixbox[2]] },
-      { kind: "contain", images: [bixbox[3]] },
-      { kind: "contain", images: [bixbox[4]] },
+      { kind: "poster", images: [bixbox.screens[0]] },
+      { kind: "poster", images: [bixbox.screens[3]] },
+      { kind: "poster", images: [bixbox.screens[5]] },
     ],
-    cover: { kind: "contain", images: [bixbox[2]] },
+    cover: { kind: "poster", images: [bixbox.screens[0]] },
     // Source: the Bixbox Figma file (Brainstorm, Wireframe and Prototype pages) and Rafi's task board.
     // Internal slides (business flow, customer journey) and admin screens with account data are described, never shown.
     // TODO(Rafi): what the A/B tests showed, outcomes after launch, and lessons.

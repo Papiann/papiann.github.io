@@ -24,7 +24,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
     })
     .filter((s) => s !== null);
   // Chapter images follow the project's screens (home-page frames), not the poster or slide in a cover frame.
-  const contain = p.media.some((f) => f.kind === "contain" || f.kind === "device");
+  const contain = p.media.some((f) => f.kind === "contain" || f.kind === "device" || f.kind === "poster");
 
   return (
     <>
