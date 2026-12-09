@@ -37,8 +37,8 @@ export const heroTiles: Tile[] = [
   { id: "feelo", wide: true, src: "/img/work/feelo-4.webp", label: "Feelo", href: "/feelo/", look: "cover" },
   { id: "calorify", src: "/img/calorify-poster.jpg", label: "Calorify", href: "/#play", look: "phone" },
   { id: "fuki", src: "/img/fuki-1.jpg", label: "FUKI", href: "/#play", look: "phone" },
-  { id: "alumni", wide: true, src: "/img/work/alumni-home-laptop.webp", label: "Alumni UI", href: "/alumni-ui/", look: "device" },
-  { id: "wiradha", src: "/img/work/wiradha-cover.webp", label: "Wiradha", href: "/wiradha/", look: "cover" },
+  { id: "alumni", src: "/img/work/alumni-home-laptop.webp", label: "Alumni UI", href: "/alumni-ui/", look: "device" },
+  { id: "wiradha", wide: true, src: "/img/work/wiradha-cover.webp", label: "Wiradha", href: "/wiradha/", look: "cover" },
   { id: "photo", src: "/img/photo-night-1.jpg", label: "Photography", href: "/#play", look: "cover" },
 ];
 

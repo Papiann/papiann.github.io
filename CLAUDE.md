@@ -55,7 +55,7 @@ Home (`/`):
 
 | id | Section | Notes |
 | --- | --- | --- |
-| `#home` | Hero | h1 statement, lede, meta (Jakarta · live WIB clock · "Open to new roles"), `<Mosaic>`: 9 tiles (`heroTiles`) on a 6-column grid of square cells, `wide` tiles take two; default order fills two rows (wide·sq·sq·wide / sq·sq·wide·sq·sq). Visitors can drag to reorder (not saved) |
+| `#home` | Hero | h1 statement, lede, meta (Jakarta · live WIB clock · "Open to new roles"), `<Mosaic>`: 9 tiles (`heroTiles`) on a 6-column grid of square cells, `wide` tiles take two; default order fills two rows (wide·sq·sq·wide / sq·sq·sq·wide·sq). Visitors can drag to reorder (not saved) |
 | `#work-1` … `#work-6` | Projects | From `projects`, in order. Info column + `.media` (wide frame + 2 frames). "View case study" and the media both link to `/<slug>/` |
 | `#play` | Carousel | `playItems`: Calorify, FUKI Fasilkom UI, photography, with glass prev/next |
 | `#about` | About | Story (+ portrait), Experience, Also built, Education, Kind words |
@@ -65,7 +65,7 @@ Case study (`/<slug>/`): eyebrow, h1, tagline, reading time (computed from the w
 
 **Adding a project** is one entry in `content/projects.ts` (put images in `public/img/`). The home section, pager dot, case-study page and "More work" card all follow. Optionally add a hero tile in `content/site.ts`.
 
-Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on white, top-aligned), `device` (transparent device mockups, centred), `phones` (2–3 phone screens side by side). In case-study sections, `Figures` picks the layout from each image's shape, so set `w`/`h` correctly.
+Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on white, top-aligned), `device` (transparent device mockups, centred), `poster` (finished artwork shown whole as a card with space around it), `phones` (2–3 phone screens side by side). In case-study sections, `Figures` picks the layout from each image's shape, so set `w`/`h` correctly.
 
 ## Design rules (keep these)
 

@@ -9,6 +9,7 @@ export type FrameKind =
   | "cover" // full-bleed slide image
   | "contain" // device mockup on a white background, shown whole (top-aligned, can run off the bottom)
   | "device" // device mockup on a transparent background, shown whole and centred
+  | "poster" // finished artwork (poster, banner) shown whole as a card, with space around it
   | "phones"; // 2–3 phone screens side by side
 
 export type Frame = { kind: FrameKind; images: Img[] };
@@ -302,7 +303,7 @@ export const projects: Project[] = [
     scope: ["Personas", "Wireframes", "Prototype"],
     tags: ["Web app", "Admin", "Multi-role"],
     media: [
-      { kind: "cover", images: [wiradha.cover] },
+      { kind: "poster", images: [wiradha.cover] },
       { kind: "contain", images: [wiradha[3]] },
       { kind: "contain", images: [wiradha[4]] },
     ],
