@@ -17,7 +17,7 @@ export function CaseStudy({ project: p }: { project: Project }) {
     .map((key) => {
       const b: Block = p.story[key] ?? {};
       const block = key === "overview" ? { ...b, body: [p.summary, ...(b.body ?? [])] } : b;
-      const filled = block.lead || block.question || block.body?.length || block.points?.length || block.images?.length;
+      const filled = block.lead || block.question || block.body?.length || block.points?.length || block.images?.length || block.video;
       return filled ? { id: key, title: storyTitles[key], block } : null;
     })
     .filter((s) => s !== null);
@@ -66,6 +66,19 @@ export function CaseStudy({ project: p }: { project: Project }) {
                       </ul>
                     )}
                   </Reveal>
+                  {b.video && (
+                    <Reveal className="fig fig-video">
+                      {/* Privacy-enhanced mode: no YouTube cookies until the visitor presses play. */}
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${b.video.youtube}?rel=0`}
+                        title={b.video.title}
+                        loading="lazy"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                      />
+                    </Reveal>
+                  )}
                   {b.images && b.images.length > 0 && <Figures images={b.images} contain={contain} />}
                 </section>
               ))}

@@ -61,11 +61,11 @@ Home (`/`):
 | `#about` | About | Story (+ portrait), Experience, Also built, Education, Kind words |
 | `footer.closing` | Closing (home only, `components/Closing.tsx` via `Footer`; case studies use `<Footer compact />` = copyright line only) | "**Let’s create** something great together." with the verb swiping up through create → build → make → design; email + copy button; LinkedIn / GitHub / Instagram with brand marks; the runner mini game; copyright line. Kept compact so it doesn't dominate the page |
 
-Case study (`/<slug>/`): eyebrow, h1, tagline, reading time (computed from the words, 200 wpm), facts (Year, Role, Stack, Scope), tags → cover frame → sticky table of contents + chapters in a fixed order (no numbers): **Overview → Problem → Research → Ideation → Design → Lessons** (`storyOrder` in `content/projects.ts`). Each chapter is a `Block` (`lead`, `body`, `points`, `question` for a "How might we" pull quote, `images`). Overview always opens with `summary`. Empty chapters are skipped → "More work" (next project first).
+Case study (`/<slug>/`): eyebrow, h1, tagline, reading time (computed from the words, 200 wpm), facts (Year, Role, Stack, Scope), tags → cover frame → sticky table of contents + chapters in a fixed order (no numbers): **Overview → Problem → Research → Ideation → Design → Lessons** (`storyOrder` in `content/projects.ts`). Each chapter is a `Block` (`lead`, `body`, `points`, `question` for a "How might we" pull quote, `images`, `video` for a YouTube embed via youtube-nocookie.com). Overview always opens with `summary`. Empty chapters are skipped → "More work" (next project first).
 
 **Adding a project** is one entry in `content/projects.ts` (put images in `public/img/`). The home section, pager dot, case-study page and "More work" card all follow. Optionally add a hero tile in `content/site.ts`.
 
-Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on white, top-aligned), `device` (transparent device mockups, centred), `poster` (finished artwork shown whole as a card with space around it), `phones` (2–3 phone screens side by side). In case-study sections, `Figures` picks the layout from each image's shape, so set `w`/`h` correctly.
+Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on white, top-aligned), `device` (transparent device mockups, centred), `poster` (finished artwork shown whole as a card with space around it), `phones` (2–3 phone screens side by side). In case-study sections, `Figures` picks the layout from each image's shape (taller than 1.5× wide = phone screen; taller than wide = centred figure up to 560px), so set `w`/`h` correctly.
 
 ## Design rules (keep these)
 
@@ -132,7 +132,7 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
 
 - [ ] Replace the `public/img/*` images, which come from a compressed PDF, with full-resolution Figma exports (keep the file names).
 - [ ] Rafi should proofread the project copy for Bixbox, Alumni UI, GAWE-IN and Wiradha (it was written from his CV and portfolio PDF).
-- [ ] Case studies are short. No project has Lessons yet; GoWes and Feelo lack Research and Ideation; Bixbox, Alumni UI, GAWE-IN and Wiradha lack Problem. `content/projects.ts` has `TODO(Rafi)` notes per project.
+- [ ] Case studies are short. No project has Lessons yet; GoWes and Feelo lack Research and Ideation; Bixbox, Alumni UI and GAWE-IN lack Problem. Wiradha's case study comes from the team's Project Documentation PDF (B03 · Arkadia, v1.1). `content/projects.ts` has `TODO(Rafi)` notes per project.
 - [ ] Possible case studies from the GitHub profile with no images yet: iBrag, KitaADEM, Bahari (listed under "Also built").
 - [ ] Old URLs (`/about/`, `/portfolio/gowes/`, …) now show the 404 page.
 - [ ] Optional: an og:image.

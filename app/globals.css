@@ -426,6 +426,9 @@ a:hover > .frame img, .frame:hover img { transform: translateY(-6px); }
 .fig-phones img { width: min(24%, 240px); height: auto; border-radius: 18px 18px 0 0; box-shadow: var(--shadow-media); }
 .fig.contain { padding: clamp(16px, 3vw, 40px); background: #fff; }
 :root[data-theme="dark"] .fig.contain { background: var(--surface); }
+.fig-tall img { display: block; max-width: 560px; margin-inline: auto; }
+.fig-video { aspect-ratio: 16 / 9; margin-top: clamp(24px, 3vw, 36px); background: #000; }
+.fig-video iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 .more { padding: clamp(56px, 8vw, 112px) 0 24px; border-top: 1px solid var(--separator); }
 .more h2 { font: 600 30px/1.15 var(--display); letter-spacing: -.025em; margin-bottom: 28px; }

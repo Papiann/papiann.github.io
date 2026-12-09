@@ -2,7 +2,9 @@
 import type { Img } from "@/content/projects";
 import { Reveal } from "../Reveal";
 
-const isPortrait = (im: Img) => im.h > im.w * 1.15;
+// Phone screens are about twice as tall as wide; anything squarer (a poster, a palette) is laid out as a figure.
+const isPortrait = (im: Img) => im.h > im.w * 1.5;
+const isTall = (im: Img) => im.h > im.w;
 
 /** Lays out a section's images by shape: landscape ones stack (two become a pair), portrait ones line up as phone screens. */
 export function Figures({ images, contain }: { images: Img[]; contain: boolean }) {
@@ -20,7 +22,7 @@ export function Figures({ images, contain }: { images: Img[]; contain: boolean }
         </div>
       ) : (
         land.map((im) => (
-          <Reveal key={im.src} className={`fig${contain ? " contain" : ""}`}>{pic(im)}</Reveal>
+          <Reveal key={im.src} className={`fig${contain ? " contain" : ""}${isTall(im) ? " fig-tall" : ""}`}>{pic(im)}</Reveal>
         ))
       )}
       {tall.length > 0 && <Reveal className="fig fig-phones">{tall.map(pic)}</Reveal>}
