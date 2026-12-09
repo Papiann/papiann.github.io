@@ -95,7 +95,6 @@ const alumni = {
 };
 const gawein = (n: number, w: number, h: number) => img(`/img/gawein-${n}.jpg`, w, h, "GAWE-IN screen");
 const wiradha = {
-  2: img("/img/wiradha-2.jpg", 768, 432, "Wiradha Information System interface"),
   3: img("/img/wiradha-3.jpg", 768, 453, "Wiradha Information System interface"),
   4: img("/img/wiradha-4.jpg", 768, 432, "Wiradha Information System interface"),
   5: img("/img/wiradha-5.jpg", 768, 432, "Wiradha Information System interface"),
@@ -303,7 +302,7 @@ export const projects: Project[] = [
     scope: ["Personas", "Wireframes", "Prototype"],
     tags: ["Web app", "Admin", "Multi-role"],
     media: [
-      { kind: "contain", images: [wiradha[2]] },
+      { kind: "cover", images: [wiradha.cover] },
       { kind: "contain", images: [wiradha[3]] },
       { kind: "contain", images: [wiradha[4]] },
     ],
