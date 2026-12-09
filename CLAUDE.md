@@ -27,7 +27,7 @@ components/                Nav, Providers (Lenis, Motion, shortcuts, shared UI s
                            WorkSection, Frame, Play, About, ContactPopover, Reveal, Clock, Footer, Icons
 components/case/           CaseStudy, Toc (sticky "On this page"), Figures (auto layout by image shape)
 lib/useMedia.ts            Media-query hook (Reduce Motion, fine pointer)
-public/img/                Images. img/*.jpg come from the portfolio PDF; img/work/*.webp are the GoWes/Feelo slides
+public/img/                Images. img/*.jpg come from the portfolio PDF; img/work/*.webp are the GoWes/Feelo slides and the Alumni UI screens (`alumni-*.webp`, plus `-laptop` mockups with the clean screen pasted over the template placeholder)
 scripts/optimize-images.mjs  Converts PNGs in public/img to WebP (npm run images)
 app/icon.png, favicon.ico, apple-icon.png  Circular site icon cut from scripts/icon-source.jpg (crop set in the script);
                            replace the source or adjust CROP, then `node scripts/make-icons.mjs`.

@@ -79,11 +79,19 @@ const bixbox = {
   4: img("/img/bixbox-4.jpg", 900, 536, "Bixbox interface"),
   5: img("/img/bixbox-5.jpg", 273, 591, "Bixbox on mobile"),
 };
+const alumniScreen = (name: string, alt: string) => img(`/img/work/alumni-${name}.webp`, 2016, 1309, alt);
+const alumniLaptop = (name: string, alt: string) => img(`/img/work/alumni-${name}-laptop.webp`, 2016, 1241, alt);
 const alumni = {
-  2: img("/img/alumni-2.jpg", 756, 425, "Alumni UI homepage"),
-  3: img("/img/alumni-3.jpg", 900, 536, "Alumni UI page"),
-  4: img("/img/alumni-4.jpg", 900, 536, "Alumni UI page"),
-  5: img("/img/alumni-5.jpg", 900, 614, "Alumni UI tracer-study statistics"),
+  laptop: {
+    home: alumniLaptop("home", "Alumni UI homepage on a laptop: a welcome to Universitas Indonesia’s alumni website with a Fill in the survey button"),
+    alumnigrafis: alumniLaptop("alumnigrafis", "Alumnigrafis on a laptop: a carousel of notable Universitas Indonesia alumni on yellow frames"),
+    tracer: alumniLaptop("tracer", "Tracer Study page on a laptop: a call to fill in the survey and an introduction to the tracer study"),
+  },
+  home: alumniScreen("home", "Alumni UI homepage: hero over the Universitas Indonesia rectorate building, then an introduction to the directorate"),
+  alumnigrafis: alumniScreen("alumnigrafis", "Alumnigrafis: notable alumni in a carousel, each with name, faculty and class year"),
+  biography: alumniScreen("biography", "An alumni biography page: portrait card, occupations, full name and a short biography, with a Back button"),
+  tracer: alumniScreen("tracer", "Tracer Study page: a call to fill in the survey, then what the tracer study is and why it matters"),
+  stats: img("/img/alumni-5.jpg", 900, 614, "Alumni UI tracer-study statistics"),
 };
 const gawein = (n: number, w: number, h: number) => img(`/img/gawein-${n}.jpg`, w, h, "GAWE-IN screen");
 const wiradha = {
@@ -224,11 +232,11 @@ export const projects: Project[] = [
     scope: ["Web design", "WordPress", "Data visualisation"],
     tags: ["Website", "WordPress", "Tracer study"],
     media: [
-      { kind: "contain", images: [alumni[2]] },
-      { kind: "contain", images: [alumni[3]] },
-      { kind: "contain", images: [alumni[4]] },
+      { kind: "contain", images: [alumni.laptop.home] },
+      { kind: "contain", images: [alumni.laptop.alumnigrafis] },
+      { kind: "contain", images: [alumni.laptop.tracer] },
     ],
-    cover: { kind: "contain", images: [alumni[2]] },
+    cover: { kind: "contain", images: [alumni.laptop.home] },
     // TODO(Rafi): the problem with the old site, ideation and lessons.
     story: {
       overview: {
@@ -236,13 +244,13 @@ export const projects: Project[] = [
       },
       research: {
         body: ["Processed and analysed tracer-study questionnaire data and visualised the findings for stakeholders."],
-        images: [alumni[5]],
+        images: [alumni.stats],
       },
       design: {
         body: [
           "Redesigned and implemented the full site, covering the Homepage, Alumni Stats, Tracer Study, Events and About Us, with a focus on the achievements of Universitas Indonesia’s alumni.",
         ],
-        images: [alumni[3], alumni[4]],
+        images: [alumni.home, alumni.alumnigrafis, alumni.biography, alumni.tracer],
       },
     },
   },
