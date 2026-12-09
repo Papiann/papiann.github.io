@@ -55,7 +55,7 @@ Home (`/`):
 
 | id | Section | Notes |
 | --- | --- | --- |
-| `#home` | Hero | h1 statement, lede, meta (Jakarta · live WIB clock · "Open to new roles"), `<Mosaic>`: 9 tiles (`heroTiles`) on a 6-column grid of square cells, `wide` tiles take two; default order fills two rows (wide·sq·sq·wide / sq·sq·sq·wide·sq). Visitors can drag to reorder (not saved) |
+| `#home` | Hero | h1 statement, lede, meta (Jakarta · live WIB clock · "Open to new roles"), `<Mosaic>`: 8 tiles (`heroTiles`) on a 6-column grid of square cells, `wide` tiles take two; default order fills two rows (wide·sq·sq·wide / sq·sq·wide·wide). Visitors can drag to reorder (not saved) |
 | `#work-1` … `#work-6` | Projects | From `projects`, in order. Info column + `.media` (wide frame + 2 frames). "View case study" and the media both link to `/<slug>/` |
 | `#play` | Carousel | `playItems`: Calorify, FUKI Fasilkom UI, photography, with glass prev/next |
 | `#about` | About | Story (+ portrait), Experience, Also built, Education, Kind words |
