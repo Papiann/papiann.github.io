@@ -431,11 +431,15 @@ a:hover > .frame img, .frame:hover img { transform: translateY(-6px); }
 .fig-tall { padding-block: clamp(28px, 5vw, 64px); }
 .fig-tall img { display: block; max-width: 440px; margin-inline: auto; }
 .fig.fig-labelled { padding: clamp(28px, 5vw, 64px) clamp(32px, 8vw, 112px) clamp(64px, 7vw, 88px); }
+.fig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fig-grid .fig.fig-labelled { display: grid; place-items: center; padding: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) clamp(56px, 5vw, 64px); }
 .fig-label {
   position: absolute; left: 16px; bottom: 16px; padding: 4px 10px; border-radius: 999px;
   font-size: 13px; font-weight: 600; background: var(--surface); box-shadow: var(--shadow-media);
 }
-:root[data-theme="dark"] .fig.contain .fig-label { background: var(--surface-2); }
+:root[data-theme="dark"] .fig.contain .fig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fig-grid .fig.fig-labelled { display: grid; place-items: center; padding: clamp(20px, 3vw, 40px) clamp(20px, 3vw, 40px) clamp(56px, 5vw, 64px); }
+.fig-label { background: var(--surface-2); }
 
 /* Gallery: a row of images that open full size in a viewer. */
 .gallery { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
@@ -557,6 +561,7 @@ dialog { color: inherit; }
   .fig, .fig-pair { border-radius: 18px; }
   .fig-pair { grid-template-columns: 1fr; gap: 10px; }
   .case-points.two-col { grid-template-columns: 1fr; }
+  .fig-grid { grid-template-columns: 1fr; gap: 10px; }
   .gallery { grid-template-columns: 1fr; }
   .fig-phones img { width: 30%; border-radius: 12px 12px 0 0; }
   .popover { top: 66px; right: 12px; left: 12px; width: auto; }
