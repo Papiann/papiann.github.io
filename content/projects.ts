@@ -86,11 +86,24 @@ const feelo = [
   img("/img/work/feelo-4.webp", 1920, 1080, "Feelo’s AI motion detection on iPad: a child pops bubbles and pumps a ball with hand movements"),
   img("/img/work/feelo-5.webp", 2048, 822, "Feelo user flow in Figma, from choosing a story through movement activities to sticker rewards"),
 ];
+const bixboxImg = (name: string, w: number, h: number, alt: string, label?: string): Img => ({
+  ...img(`/img/work/bixbox-${name}.webp`, w, h, alt),
+  ...(label ? { label } : {}),
+});
 const bixbox = {
-  2: img("/img/bixbox-2.jpg", 756, 425, "Bixbox dashboard on desktop"),
-  3: img("/img/bixbox-3.jpg", 900, 536, "Bixbox interface"),
-  4: img("/img/bixbox-4.jpg", 900, 536, "Bixbox interface"),
-  5: img("/img/bixbox-5.jpg", 273, 591, "Bixbox on mobile"),
+  userflow: bixboxImg("userflow", 1707, 1250, "User flow on sticky notes: from opening the Financial page and answering the assessment questionnaire to the analyst’s approval and booking a video call"),
+  wires: [
+    bixboxImg("wire-credit", 1509, 1110, "Wireframe of the Bixbox Credit tab on the Financial page: benefits, terms checkboxes and the apply button"),
+    bixboxImg("wire-confirm", 1512, 765, "Wireframe of the analyst confirming a booked time slot in the meeting scheduler"),
+  ],
+  screens: [
+    bixboxImg("credit", 1509, 1109, "Bixbox Credit tab: the account isn’t registered yet, the benefits of credit insurance, terms checkboxes and the apply button", "Bixbox Credit"),
+    bixboxImg("limit", 1509, 1109, "Credit limit in use: 75% used and 25% available, with each order’s amount, status and due date", "Credit limit"),
+    bixboxImg("login", 1512, 982, "Bixbox Meeting Platform login with email, password and reCAPTCHA", "Meeting login"),
+    bixboxImg("scheduler", 1512, 777, "The customer picks a date and a 30-minute slot for the verification call, with a booking summary", "Customer books a call"),
+    bixboxImg("confirm", 1512, 776, "The analyst confirms the booked schedule, with options to reschedule or reject", "Analyst confirms"),
+    bixboxImg("call", 1512, 953, "The verification video call: both cameras, a camera permission prompt, and the customer’s live location on a map", "Verification call"),
+  ],
 };
 const alumniScreen = (name: string, alt: string) => img(`/img/work/alumni-${name}.webp`, 2016, 1309, alt);
 const alumniLaptop = (name: string, alt: string) => img(`/img/work/alumni-${name}-laptop.webp`, 2016, 1241, alt);
@@ -245,30 +258,53 @@ export const projects: Project[] = [
     summary:
       "Bixbox connects packaging providers with business clients. During my internship I designed end-to-end features such as Credit Limit, Term of Payment and Admin Roles, optimised for desktop and mobile.",
     role: "UI/UX Designer (Intern)",
-    scope: ["Feature design", "A/B testing", "Handover"],
+    scope: ["User flow", "Wireframes", "Hi-fi prototype", "Handover"],
     tags: ["B2B", "Web & mobile", "Figma"],
     media: [
-      { kind: "contain", images: [bixbox[2]] },
-      { kind: "contain", images: [bixbox[3]] },
-      { kind: "contain", images: [bixbox[4]] },
+      { kind: "poster", images: [bixbox.screens[0]] },
+      { kind: "poster", images: [bixbox.screens[3]] },
+      { kind: "poster", images: [bixbox.screens[5]] },
     ],
-    cover: { kind: "contain", images: [bixbox[2]] },
-    // TODO(Rafi): the problem each feature solved, what the A/B tests showed, and lessons.
+    cover: { kind: "poster", images: [bixbox.screens[0]] },
+    // Source: the Bixbox Figma file (Brainstorm, Wireframe and Prototype pages) and Rafi's task board.
+    // Internal slides (business flow, customer journey) and admin screens with account data are described, never shown.
+    // TODO(Rafi): what the A/B tests showed, outcomes after launch, and lessons.
     story: {
       overview: {
-        body: ["Interfaces were optimised for both desktop and mobile, so business clients get responsive, user-friendly access across devices."],
+        body: [
+          "This case study follows one of them, Bixbox Credit: a business customer applies for a credit limit and payment terms (TOP) online, then verifies the company in a video call with a credit analyst before the limit goes live.",
+        ],
+      },
+      problem: {
+        lead: "Credit terms went through sales support, phone calls and a long chain of approvals.",
+        points: [
+          { title: "Customers", text: "couldn’t apply themselves: sales support submitted every request on their behalf." },
+          { title: "Analysts", text: "reviewed each request over a phone call before proposing a limit." },
+          { title: "Approvals", text: "passed six approvers in turn. The online flow needs three, and keeps the CCD lead’s step as an automatic approval." },
+          { title: "Limits", text: "were maintained in SAP, then synced to Bixbox by the Bixbox team before the customer could use them." },
+        ],
+        question: "How might we let a business customer apply for credit terms on their own, while the credit team can still verify who they are?",
       },
       research: {
         body: [
-          "Ran A/B testing and user-flow analysis for Authentication, Scheduler and Video Call Meeting, iterating with Business Analysts and the CCD division.",
+          "The brainstorm starts from the business team’s customer journey and process notes, which map who does what across the customer, the app team and the Bixbox team, from signing in to an active limit.",
+          "From there I wrote the user flow step by step, alongside activity diagrams for activating a limit and for the video call. In the flow, the analyst approves the company assessment before the customer can book a call.",
         ],
+        images: [bixbox.userflow],
+      },
+      ideation: {
+        body: [
+          "The wireframes cover both points of view: the customer applying, answering the assessment and booking a call, and the analyst receiving the request, confirming a slot and running the meeting. They also covered the alternate flows for rescheduling and for a rejected meeting, plus an admin area for managing Super Admin, Analyst and Customer accounts.",
+        ],
+        images: bixbox.wires,
       },
       design: {
         body: [
-          "Designed and prototyped Financial Credit Limit, Term of Payment and Admin Role features in Figma and Adobe XD.",
-          "Led documentation and project handover, including user manuals and UI artefacts for QA and developers, and helped keep email templates and social content consistent with the product.",
+          "The hi-fi prototype follows the same flows on desktop. My part covered the analyst’s side (login with reCAPTCHA, accepting and confirming a booked schedule, and the video call page). I also redesigned the video call session, made the login responsive on desktop and mobile, and adapted the schedule confirmation for desktop.",
+          "The call asks for camera access and shares the customer’s live location. Once the limit is active, the Financial page shows how much of it is used and when each order is due.",
+          "I also led documentation and handover, including user manuals and UI artefacts for QA and developers.",
         ],
-        images: [bixbox[3], bixbox[4], bixbox[5]],
+        images: bixbox.screens,
       },
     },
   },
