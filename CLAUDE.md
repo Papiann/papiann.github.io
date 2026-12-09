@@ -132,7 +132,7 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
 
 - [ ] Replace the `public/img/*` images, which come from a compressed PDF, with full-resolution Figma exports (keep the file names).
 - [ ] Rafi should proofread the project copy for Bixbox, Alumni UI, GAWE-IN and Wiradha (it was written from his CV and portfolio PDF).
-- [ ] Case studies are short. No project has Lessons yet; GoWes and Feelo lack Research and Ideation; Bixbox, Alumni UI and GAWE-IN lack Problem. Wiradha's case study comes from the team's Project Documentation PDF (B03 · Arkadia, v1.1). `content/projects.ts` has `TODO(Rafi)` notes per project.
+- [ ] Case studies are short. No project has Lessons yet; GoWes and Feelo lack Research and Ideation; Alumni UI and GAWE-IN lack Problem. Bixbox's case study comes from its Figma file (Brainstorm, Wireframe, Prototype pages); internal slides and admin screens with account data are described in text, not shown. Wiradha's case study comes from the team's Project Documentation PDF (B03 · Arkadia, v1.1). `content/projects.ts` has `TODO(Rafi)` notes per project.
 - [ ] Possible case studies from the GitHub profile with no images yet: iBrag, KitaADEM, Bahari (listed under "Also built").
 - [ ] Old URLs (`/about/`, `/portfolio/gowes/`, …) now show the 404 page.
 - [ ] Optional: an og:image.
