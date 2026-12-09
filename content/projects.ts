@@ -137,12 +137,15 @@ const wiradha = {
     1165,
     "The DSDM admin dashboard on a laptop: Wiradha across all units, how many are present today, and attendance charts by directorate and by unit",
   ),
-  palette: wiradhaImg(
-    "palette",
-    1748,
-    2047,
-    "WIS colour palette: neutral greys as primary colours, navy and cream as accents with lighter and darker shades, plus supporting blues",
-  ),
+  palette: {
+    ...wiradhaImg(
+      "palette",
+      1748,
+      2047,
+      "WIS colour palette: neutral greys as primary colours, navy and cream as accents with lighter and darker shades, plus supporting blues",
+    ),
+    label: "Color palette",
+  },
   personas: [
     wiradhaImg("persona-wira", 800, 600, "Persona: Wira, 20, a final-year student who wants easy registration, transparent pay and attendance recorded in real time"),
     wiradhaImg("persona-ibnu", 800, 600, "Persona: Ibnu, 38, a unit head who wants to approve logs, monitor attendance and see monthly reports without manual work"),
