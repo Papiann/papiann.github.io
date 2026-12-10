@@ -281,6 +281,8 @@ a:hover > .frame img, .frame:hover img { transform: translateY(-6px); }
 .media-wide { grid-column: span 2; }
 
 /* ---------- Play (carousel) ---------- */
+/* Play and About sit close to their neighbours: no full-screen height, and just enough top room to clear the nav after a jump. */
+.section.play, .section.about { min-height: 0; padding-top: calc(var(--nav-h) + 32px); }
 .play .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px; }
 .play h2, .about h2 { font: 600 30px/1.15 var(--display); letter-spacing: -.025em; }
 .play .head p { margin-top: 10px; max-width: 34em; color: var(--label-2); }
@@ -474,7 +476,7 @@ a:hover > .frame img, .frame:hover img { transform: translateY(-6px); }
 .more-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .more-card { display: flex; flex-direction: column; gap: 14px; }
 .more-card .frame { aspect-ratio: 4 / 3; }
-.work-more { padding: clamp(40px, 6vw, 80px) var(--gutter); }
+.work-more { padding: clamp(40px, 6vw, 80px) var(--gutter) 0; }
 .work-more-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: clamp(32px, 4vw, 48px); border-bottom: 1px solid var(--separator); }
 .work-more h2 { font: 600 clamp(26px, 2.4vw, 34px)/1.15 var(--display); letter-spacing: -.025em; }
 .work-more p { margin-top: 8px; font-size: 17px; max-width: 36em; }

@@ -246,7 +246,7 @@ export const projects: Project[] = [
       },
       ideation: {
         body: [
-          "Early proof-of-concept screens, first set in Jakarta, and several layout explorations were narrowed down to one flow. The final version annotates that flow by what the cyclist does, sees and decides:",
+          "Early proof-of-concept screens and several layout explorations were narrowed down to one flow. The final version annotates that flow by what the cyclist does, sees and decides:",
         ],
         points: [
           { title: "Acts:", text: "enters an origin and a destination." },
