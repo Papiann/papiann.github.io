@@ -166,6 +166,24 @@ const wiradha = {
   ],
 };
 
+const bahariImg = (name: string, w: number, h: number, alt: string, label?: string): Img => ({
+  ...img(`/img/work/bahari-${name}.webp`, w, h, alt),
+  ...(label ? { label } : {}),
+});
+const bahari = {
+  home: bahariImg("home", 1512, 986, "Bahari’s home page: a welcome banner with a search bar for lecturers, and the start of the competency map", "Home"),
+  map: bahariImg("map", 1512, 1490, "The competency map: Indonesian provinces shaded by lecturer density, switches for density, degree and expertise, the top five provinces and the distribution by region", "Competency map"),
+  stats: bahariImg("statistics", 1512, 1462, "Lecturer statistics: new lecturers over time, totals, education level, top research fields and the most active institutions", "Statistics"),
+  setup: bahariImg("profile-setup", 1512, 982, "Profile set-up, step three of five: connecting a SINTA ID, with three illustrated instructions", "Profile set-up"),
+  styleGuide: bahariImg("style-guide", 1366, 1933, "Bahari style guide: blue primary and secondary colours with text and stroke colours, the Inter type scale, and a 12-column layout grid", "Style guide"),
+  personas: [
+    bahariImg("persona-brian", 1536, 1024, "Persona: Brian Hutagalung, 23, a final-year Informatics student in Medan looking for a thesis supervisor and research collaborations"),
+    bahariImg("persona-nova", 1536, 1024, "Persona: Nova Novianti, 40, a lecturer in Depok looking for research partners at other institutions"),
+  ],
+  affinity: bahariImg("affinity", 1350, 1809, "Affinity diagram of the features lecturers proposed, grouped into mapping, search, profiles, collaboration, integrations, analytics and more"),
+  matrix: bahariImg("impact-effort", 2400, 1354, "Impact and effort matrix sorting the solution ideas into four quadrants"),
+};
+
 export const projects: Project[] = [
   {
     slug: "gowes",
@@ -246,6 +264,81 @@ export const projects: Project[] = [
           "Designed for short family routines, the app equips parents with a practical tool to decode their child’s feelings, which was validated through positive hands-on usability testing.",
         ],
         images: [feelo[3], feelo[4]],
+      },
+    },
+  },
+  {
+    slug: "bahari",
+    title: "Bahari",
+    client: "Universitas Indonesia · Thesis",
+    year: "2025",
+    tagline: "Mapping lecturer competencies across Indonesia",
+    summary:
+      "Bahari is a web platform that maps the competencies of Informatics and Computer Science lecturers across Indonesia, so students, researchers and institutions can find lecturers by expertise, academic background and publications. It was my undergraduate thesis, designed with a user-centred design process.",
+    role: "Product Designer & Researcher",
+    stack: "Java Spring Boot, Tailwind",
+    scope: ["User research", "Affinity mapping", "Design system", "Usability testing"],
+    tags: ["Web app", "Data visualisation", "Thesis"],
+    media: [
+      { kind: "poster", images: [bahari.home] },
+      { kind: "poster", images: [bahari.map] },
+      { kind: "poster", images: [bahari.stats] },
+    ],
+    cover: { kind: "poster", images: [bahari.home] },
+    // Source: Rafi's thesis summary and the Bahari Figma file (Brainstorm, Design System, Prototype pages).
+    // Screens with real lecturers' names, photos and emails, and the respondent poster with contact handles, are not shown.
+    // TODO(Rafi): numbers of respondents and usability-test results, and lessons.
+    story: {
+      overview: {
+        body: [
+          "Information about lecturers sits in many places (PDDikti, SINTA, LinkedIn, university websites) and is rarely complete or current. Bahari brings public data from PDDikti, SINTA and LinkedIn together through web scraping, then shows it as an interactive map, statistics and searchable profiles.",
+          "Built with team Arkadia from February to July 2025. I worked as the product designer and researcher.",
+        ],
+        video: { youtube: "2O5GSiQjcdk", title: "Bahari App Demo Video" },
+      },
+      problem: {
+        lead: "Finding the right lecturer meant searching one site after another.",
+        points: [
+          { title: "Scattered", text: "Competency information lives on many platforms that aren’t connected to each other." },
+          { title: "Out of date", text: "Syncing with Scopus or Google Scholar is slow, and profiles are often incomplete or inaccurate." },
+          { title: "Hard to filter", text: "Searches are too general for informatics fields, and narrowing down large results takes real effort." },
+          { title: "Hard to read", text: "Existing visualisations are either too thin to be useful or too complex to interpret quickly." },
+        ],
+        question: "How might we design a platform that is informative, easy to use, and integrated with up-to-date data?",
+      },
+      research: {
+        body: [
+          "We surveyed Informatics and Computer Science lecturers and students, then grouped their open answers into affinity diagrams: eight for lecturers and four for students.",
+        ],
+        points: [
+          { title: "Lecturers", text: "look for partners in the same field, for research, community service, grants and institutional targets." },
+          { title: "Students", text: "look for a thesis supervisor whose expertise fits their topic, and use lecturer profiles to plan their classes." },
+          { title: "Today", text: "both rely on university websites, SINTA, Google Scholar, ResearchGate, LinkedIn and word of mouth." },
+          { title: "Infographics", text: "were preferred because they are quicker to read, calmer on the eyes, and show expertise across regions." },
+        ],
+        gallery: bahari.personas,
+        images: [bahari.affinity],
+      },
+      ideation: {
+        body: [
+          "From the affinity diagrams we wrote How Might We questions for each role, generated solution ideas, and sorted them on an impact and effort matrix to decide what to build first.",
+          "That left six use cases: signing in, managing a lecturer profile, integrating information channels with tags, searching for lecturers, the competency map, and a statistics dashboard.",
+        ],
+        images: [bahari.matrix],
+      },
+      design: {
+        body: [
+          "A design system in Figma (colour, the Inter type scale, a layout grid, icons and components) kept every screen consistent.",
+          "Lecturers set up their profile in five steps, connecting PDDikti, SINTA and LinkedIn so their data fills in automatically. Anyone can search lecturers, explore the map by density, degree or expertise, and read the statistics.",
+          "Each flow was then tested with real tasks for lecturers and for students, and the system itself was evaluated:",
+        ],
+        points: [
+          { title: "Usability testing", text: "in Maze, with seven tasks each for lecturers and students, from signing up and setting up a profile to resetting a password." },
+          { title: "User acceptance testing", text: "passed every scenario (100%)." },
+          { title: "Load testing", text: "with Apache JMeter to check how the system holds up under many users." },
+          { title: "Performance audits", text: "with Google Lighthouse." },
+        ],
+        images: [bahari.styleGuide, bahari.home, bahari.map, bahari.stats, bahari.setup],
       },
     },
   },

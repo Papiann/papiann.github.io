@@ -85,5 +85,4 @@ export const testimonials = [
 export const otherProjects = [
   { name: "iBrag", what: "A running app with AI-powered auto-edit and auto-post, turning run stats, photos and activity data into aesthetic Instagram Stories.", role: "Product Designer & Developer", stack: "SwiftUI" },
   { name: "KitaADEM", what: "Web platform for a Ministry of Education (via Puslapdik) assistance programme, helping SMP/MTs graduates from OAP, Special Regions and Repatriation backgrounds continue to SMA/SMK.", role: "Product Designer / UI-UX", stack: "TypeScript" },
-  { name: "Bahari", what: "Web platform visualising the professional competencies of Informatics and Computer Science lecturers across Indonesia, helping students and institutions explore expertise and publications.", role: "Product Designer & Developer", stack: "Java Spring Boot, Tailwind" },
 ];
