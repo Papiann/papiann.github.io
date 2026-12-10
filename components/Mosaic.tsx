@@ -155,7 +155,13 @@ function SortableTile({ tile, index, reduce }: { tile: Tile; index: number; redu
 function TileFace({ tile, lifted = false }: { tile: Tile; lifted?: boolean }) {
   return (
     <span className={`tile-face${lifted ? " lifted" : ""}${tile.wide ? " wide" : ""}`}>
-      <img className={`shot ${tile.look}`} src={tile.src} alt="" draggable={false} />
+      {tile.look === "pair" ? (
+        <span className="shot pair">
+          {[tile.src, ...(tile.more ?? [])].map((src) => <img key={src} src={src} alt="" draggable={false} />)}
+        </span>
+      ) : (
+        <img className={`shot ${tile.look}`} src={tile.src} alt="" draggable={false} />
+      )}
       <span className="tile-name" aria-hidden="true">{tile.label}</span>
     </span>
   );

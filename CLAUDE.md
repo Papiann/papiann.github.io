@@ -16,6 +16,7 @@ A personal portfolio website built with **Next.js (App Router) + TypeScript**, e
 app/layout.tsx             Root layout: fonts, metadata, <Providers>, <Nav>, <ContactPopover>
 app/page.tsx               Home: hero + mosaic, one <WorkSection> per project, Play, About
 app/[slug]/page.tsx        Case-study pages, one per project (generateStaticParams, dynamicParams = false)
+app/work/page.tsx          /work/: every case study as a card grid (featured or not)
 app/template.tsx           Page transition (opacity only — a transform would break fixed/sticky children)
 app/not-found.tsx          404 (exported as out/404.html, which GitHub Pages serves)
 app/globals.css            All styles. Tokens in :root, dark tokens in :root[data-theme="dark"]
@@ -55,13 +56,13 @@ Home (`/`):
 
 | id | Section | Notes |
 | --- | --- | --- |
-| `#home` | Hero | h1 statement, lede, meta (Jakarta · live WIB clock · "Open to new roles"), `<Mosaic>`: 8 tiles (`heroTiles`) on a 6-column grid of square cells, `wide` tiles take two; default order fills two rows (wide·sq·sq·wide / sq·sq·wide·wide). Visitors can drag to reorder (not saved) |
-| `#work-1` … `#work-6` | Projects | From `projects`, in order. Info column + `.media` (wide frame + 2 frames). "View case study" and the media both link to `/<slug>/` |
+| `#home` | Hero | h1 statement, lede, meta (Jakarta · live WIB clock · "Open to new roles"), `<Mosaic>`: 7 tiles (`heroTiles`) on a 6-column grid of square cells, `wide` tiles take two; default order fills two rows (GoWes sq · Bahari wide · Bixbox sq · Feelo wide / Graphic Design wide · Alumni UI wide · Wiradha wide; "Graphic Design" shows the Calorify and FUKI posters side by side, look `pair`). Visitors can drag to reorder (not saved) |
+| `#work-1` … `#work-5` | Projects | From `featuredProjects` (projects with `featured: true`), in order; then `<WorkMore>` names the rest and links to /work/ with "View all projects". Info column + `.media` (wide frame + 2 frames). "View case study" and the media both link to `/<slug>/` |
 | `#play` | Carousel | `playItems`: Calorify, FUKI Fasilkom UI, photography, with glass prev/next |
 | `#about` | About | Story (+ portrait), Experience, Also built, Education, Kind words |
 | `footer.closing` | Closing (home only, `components/Closing.tsx` via `Footer`; case studies use `<Footer compact />` = copyright line only) | "**Let’s create** something great together." with the verb swiping up through create → build → make → design; email + copy button; LinkedIn / GitHub / Instagram with brand marks; the runner mini game; copyright line. Kept compact so it doesn't dominate the page |
 
-Case study (`/<slug>/`): eyebrow, h1, tagline, reading time (computed from the words, 200 wpm), facts (Year, Role, Stack, Scope), tags → cover frame → sticky table of contents + chapters in a fixed order (no numbers): **Overview → Problem → Research → Ideation → Design → Lessons** (`storyOrder` in `content/projects.ts`). Each chapter is a `Block` (`lead`, `body`, `points`, `question` for a "How might we" pull quote, `images` (an image's optional `label` shows as a pill bottom-left, zoomed out), `gallery` for a row of images that open full size in a viewer `<dialog>` (← → to step, Esc closes), `video` for a YouTube embed via youtube-nocookie.com that loads near the viewport and autoplays muted, except under reduced motion). An even number of `points` sits in two equal columns. Two or more labelled images form a two-column grid; a squarish image in the same chapter (e.g. a colour palette) joins it on the left, spanning two rows, so image order matters. Overview always opens with `summary`. Empty chapters are skipped → "More work" (next project first).
+Case study (`/<slug>/`): eyebrow, h1, tagline, reading time (computed from the words, 200 wpm), facts (Year, Role, Stack, Scope), tags → cover frame → sticky table of contents + chapters in a fixed order (no numbers): **Overview → Problem → Research → Ideation → Design → Lessons** (`storyOrder` in `content/projects.ts`). Each chapter is a `Block` (`lead`, `body`, `points`, `question` for a "How might we" pull quote, `images` (an image's optional `label` shows as a pill bottom-left, zoomed out), `gallery` for a row of images that open full size in a viewer `<dialog>` (← → to step, Esc closes), `video` for a YouTube embed via youtube-nocookie.com that loads near the viewport and autoplays muted, except under reduced motion). An even number of `points` sits in two equal columns. `after` holds text and points shown below the chapter's images. Two or more labelled images form a two-column grid; a squarish image in the same chapter (e.g. a colour palette) joins it on the left, spanning two rows, so image order matters. Overview always opens with `summary`. Empty chapters are skipped → "More work" (next project first).
 
 **Adding a project** is one entry in `content/projects.ts` (put images in `public/img/`). The home section, pager dot, case-study page and "More work" card all follow. Optionally add a hero tile in `content/site.ts`.
 
@@ -103,7 +104,7 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
 - Keyboard shortcuts: **H W P A** jump to sections (from a case study they navigate home first), **C** opens Contact. Ignored in inputs and open dialogs.
 - Hero tiles reorder by drag and drop (dnd-kit): mouse drag after 6px, touch long-press (250ms), keyboard Space to pick up / arrows / Space to drop, Enter still opens the link. The order updates live and Motion `layout` animates the reflow; `DragOverlay` shows the lifted tile. Screen-reader announcements use tile names. Over a tile the site pointer becomes a glass lens labelled "Drag to reorder" (`data-cursor="drag"`, `data-cursor-label`); `<html data-dragging>` grows it during a drag. The click that can follow a drop is swallowed.
 - Carousel prev/next buttons and arrow keys, with disabled states at the ends.
-- Case-study pages: sticky table of contents highlights the section in view; Back returns to that project's section on the home page.
+- Case-study pages: sticky table of contents highlights the section in view; Back returns to that project's section on the home page, or to /work/ for projects that aren't featured. On /work/ and case studies the Work tab is current.
 - Page transition: a short fade on every route change.
 - Contact popover: a `<dialog>` with a copy-email button and an `aria-live` status message.
 - Pointer (`components/Cursor.tsx`), iPadOS-style, fine pointers only and off under reduced motion: translucent circle; snaps to small controls (≤480×80) as a highlight with slight parallax; grows over large links; I-beam over text; glass lens over `[data-cursor="drag"]`. It hides while a modal `<dialog>` is open (the top layer would cover it) and `html.has-cursor` hides the system cursor only while it's active.
@@ -133,7 +134,7 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
 - [ ] Replace the `public/img/*` images, which come from a compressed PDF, with full-resolution Figma exports (keep the file names).
 - [ ] Rafi should proofread the project copy for Bixbox, Alumni UI, GAWE-IN and Wiradha (it was written from his CV and portfolio PDF).
 - [ ] Case studies are short. No project has Lessons yet; GoWes and Feelo lack Research and Ideation; Alumni UI and GAWE-IN lack Problem. Bixbox's case study comes from its Figma file (Brainstorm, Wireframe, Prototype pages); internal slides and admin screens with account data are described in text, not shown. Wiradha's case study comes from the team's Project Documentation PDF (B03 · Arkadia, v1.1). `content/projects.ts` has `TODO(Rafi)` notes per project.
-- [ ] Possible case studies from the GitHub profile with no images yet: iBrag, KitaADEM, Bahari (listed under "Also built").
+- [ ] Possible case studies from the GitHub profile with no images yet: iBrag, KitaADEM (listed under "Also built"). Bahari became a case study (Dec 2026) from its Figma file and Rafi's thesis summary; screens showing real lecturers' names, photos or emails stay out.
 - [ ] Old URLs (`/about/`, `/portfolio/gowes/`, …) now show the 404 page.
 - [ ] Optional: an og:image.
 - [ ] After changes, check desktop (1440×900), tablet (1000px) and phone (390×844), in light and dark, plus reduced motion and reduced transparency.

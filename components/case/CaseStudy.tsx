@@ -72,6 +72,16 @@ export function CaseStudy({ project: p }: { project: Project }) {
                   {b.video && <YouTube id={b.video.youtube} title={b.video.title} />}
                   {b.gallery && b.gallery.length > 0 && <Gallery images={b.gallery} />}
                   {b.images && b.images.length > 0 && <Figures images={b.images} contain={contain} />}
+                  {b.after && (
+                    <Reveal className="case-after">
+                      {b.after.body && <div className="prose">{b.after.body.map((t, k) => <p key={k}>{t}</p>)}</div>}
+                      {b.after.points && b.after.points.length > 0 && (
+                        <ul className={`case-points${b.after.points.length % 2 === 0 ? " two-col" : ""}`}>
+                          {b.after.points.map((pt) => <li key={pt.title}><b>{pt.title}</b> {pt.text}</li>)}
+                        </ul>
+                      )}
+                    </Reveal>
+                  )}
                 </section>
               ))}
             </article>

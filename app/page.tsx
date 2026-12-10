@@ -1,10 +1,11 @@
-import { projects } from "@/content/projects";
+import { featuredProjects } from "@/content/projects";
 import { Clock } from "@/components/Clock";
 import { Icon } from "@/components/Icons";
 import { Mosaic } from "@/components/Mosaic";
 import { Reveal } from "@/components/Reveal";
 import { SectionPager } from "@/components/SectionPager";
 import { WorkSection } from "@/components/WorkSection";
+import { WorkMore } from "@/components/WorkMore";
 import { Play } from "@/components/Play";
 import { About } from "@/components/About";
 import { Footer } from "@/components/Footer";
@@ -39,7 +40,8 @@ export default function Home() {
           </div>
         </section>
 
-        {projects.map((p, i) => <WorkSection key={p.slug} project={p} index={i} />)}
+        {featuredProjects.map((p, i) => <WorkSection key={p.slug} project={p} index={i} />)}
+        <WorkMore />
 
         <Play />
         <About />

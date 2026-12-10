@@ -45,6 +45,8 @@ export type Block = {
   images?: Img[];
   /** A row of images (e.g. personas); each opens full size in a viewer. */
   gallery?: Img[];
+  /** Text and points shown after the chapter's images (e.g. an evaluation that follows the screens). */
+  after?: { body?: string[]; points?: { title: string; text: string }[] };
   /** An embedded YouTube video (privacy-enhanced mode), shown after the text. */
   video?: { youtube: string; title: string };
 };
@@ -68,6 +70,8 @@ export type Project = {
   cover: Frame;
   /** Overview always opens with `summary`; add anything else per chapter. */
   story: Partial<Record<StoryKey, Block>>;
+  /** Shown on the home page; every project is listed on /work/. */
+  featured?: boolean;
 };
 
 const img = (src: string, w: number, h: number, alt: string): Img => ({ src, w, h, alt });
@@ -76,15 +80,31 @@ const gowes = [
   img("/img/work/gowes-1.webp", 960, 540, "GoWes title slide"),
   img("/img/work/gowes-2.webp", 960, 540, "GoWes presentation slide"),
   img("/img/work/gowes-3.webp", 960, 540, "GoWes presentation slide"),
-  img("/img/work/gowes-4.webp", 1844, 1274, "GoWes on iPhone: plan your ride, the route map with NO₂ levels, the launch screen, route recommendations and why a route is recommended"),
-  img("/img/work/gowes-5.webp", 2048, 1448, "GoWes final design in Figma: map, plan ride, route options, time filter, onboarding, error alerts and information sheets"),
 ];
+const gowesScreen = (name: string, h: number, alt: string) => img(`/img/work/gowes-screen-${name}.webp`, 804, h, alt);
+const gowesScreens = {
+  map: gowesScreen("map", 1748, "GoWes home: a map of Salt Lake City with a search field asking where you want to go"),
+  plan: gowesScreen("plan", 1748, "Plan your ride: origin Salt Lake City, UT and destination Copperton, UT"),
+  route: gowesScreen("route", 1748, "Route recommendation: three routes with predicted NO₂ in ppb, distance and time, the cleanest one tagged, and the route on the map coloured by pollution"),
+  time: gowesScreen("time", 1748, "Choosing a departure time with a wheel picker, with the NO₂ legend and the Salt Lake City limitation on the map"),
+  info: gowesScreen("info", 1828, "Why this recommendation? A sheet explaining the route, the departure time, what affects exposure, and that levels are predictions"),
+  alert: gowesScreen("alert", 1748, "An alert when GoWes can’t predict air quality for a route, with Try Again and Cancel"),
+};
+const feeloScreen = (name: string, alt: string, label: string): Img => ({
+  ...img(`/img/work/feelo-screen-${name}.webp`, 1600, 1199, alt),
+  label,
+});
+const feeloScreens = {
+  home: feeloScreen("home", "Feelo home: stories (Playground unlocked, School and Home locked) and a row of emotions, two of them unlocked", "Home"),
+  story: feeloScreen("story", "A story scene: Tilly the squirrel invites the child to play and gets her bubble wand ready", "Story"),
+  emotion: feeloScreen("emotion", "Tilly beams among the bubbles; a card names the feeling, Bersemangat (excited), with a short definition and audio", "Naming the emotion"),
+  stickers: feeloScreen("stickers", "Sticker collection with Bubble Pop! and Pom-pom-pa! collected and four still hidden", "Sticker collection"),
+};
 const feelo = [
   img("/img/work/feelo-1.webp", 1920, 1080, "Feelo title slide"),
   img("/img/work/feelo-2.webp", 1920, 1080, "Feelo presentation slide"),
   img("/img/work/feelo-3.webp", 1920, 1080, "Feelo presentation slide"),
   img("/img/work/feelo-4.webp", 1920, 1080, "Feelo’s AI motion detection on iPad: a child pops bubbles and pumps a ball with hand movements"),
-  img("/img/work/feelo-5.webp", 2048, 822, "Feelo user flow in Figma, from choosing a story through movement activities to sticker rewards"),
 ];
 const bixboxImg = (name: string, w: number, h: number, alt: string, label?: string): Img => ({
   ...img(`/img/work/bixbox-${name}.webp`, w, h, alt),
@@ -166,6 +186,24 @@ const wiradha = {
   ],
 };
 
+const bahariImg = (name: string, w: number, h: number, alt: string, label?: string): Img => ({
+  ...img(`/img/work/bahari-${name}.webp`, w, h, alt),
+  ...(label ? { label } : {}),
+});
+const bahari = {
+  home: bahariImg("home", 1512, 986, "Bahari’s home page: a welcome banner with a search bar for lecturers, and the start of the competency map", "Home"),
+  map: bahariImg("map", 1512, 1490, "The competency map: Indonesian provinces shaded by lecturer density, switches for density, degree and expertise, the top five provinces and the distribution by region", "Competency map"),
+  stats: bahariImg("statistics", 1512, 1462, "Lecturer statistics: new lecturers over time, totals, education level, top research fields and the most active institutions", "Statistics"),
+  setup: bahariImg("profile-setup", 1512, 982, "Profile set-up, step three of five: connecting a SINTA ID, with three illustrated instructions", "Profile set-up"),
+  styleGuide: bahariImg("style-guide", 1366, 1933, "Bahari style guide: blue primary and secondary colours with text and stroke colours, the Inter type scale, and a 12-column layout grid", "Style guide"),
+  personas: [
+    bahariImg("persona-brian", 1536, 1024, "Persona: Brian Hutagalung, 23, a final-year Informatics student in Medan looking for a thesis supervisor and research collaborations"),
+    bahariImg("persona-nova", 1536, 1024, "Persona: Nova Novianti, 40, a lecturer in Depok looking for research partners at other institutions"),
+  ],
+  affinity: bahariImg("affinity", 1350, 1809, "Affinity diagram of the features lecturers proposed, grouped into mapping, search, profiles, collaboration, integrations, analytics and more"),
+  matrix: bahariImg("impact-effort", 2400, 1354, "Impact and effort matrix sorting the solution ideas into four quadrants"),
+};
+
 export const projects: Project[] = [
   {
     slug: "gowes",
@@ -179,13 +217,15 @@ export const projects: Project[] = [
     stack: "SwiftUI",
     scope: ["iOS app", "AI/ML", "Prototyping"],
     tags: ["iPhone", "SwiftUI", "Air quality"],
+    featured: true,
     media: [
       { kind: "cover", images: [gowes[0]] },
-      { kind: "cover", images: [gowes[1]] },
-      { kind: "cover", images: [gowes[2]] },
+      { kind: "phones", images: [gowesScreens.map, gowesScreens.plan, gowesScreens.route] },
+      { kind: "phones", images: [gowesScreens.time, gowesScreens.alert] },
     ],
     cover: { kind: "cover", images: [gowes[0]] },
-    // TODO(Rafi): research (who you talked to, what you learned), ideation (options you explored) and lessons.
+    // Source: the GoWes Figma file (Benchmark, Lo-Fi and the "Final Version" section of Hi-Fi).
+    // TODO(Rafi): who you talked to and what you learned, test results, and lessons.
     story: {
       overview: {
         body: [
@@ -199,12 +239,30 @@ export const projects: Project[] = [
         ],
         images: [gowes[1]],
       },
+      research: {
+        body: [
+          "We benchmarked Apple Maps and Google Maps in light and dark mode: searching, saved places, place sheets and route options. GoWes builds on the same patterns iPhone users already know, with a search field over the map, a sheet for planning, and cards for each route.",
+        ],
+      },
+      ideation: {
+        body: [
+          "Early proof-of-concept screens and several layout explorations were narrowed down to one flow. The final version annotates that flow by what the cyclist does, sees and decides:",
+        ],
+        points: [
+          { title: "Acts:", text: "enters an origin and a destination." },
+          { title: "Sees:", text: "three alternative routes with their forecast NO₂." },
+          { title: "Decides:", text: "which route to ride, knowing how much each one exposes them." },
+          { title: "Limitation:", text: "predictions are available for Salt Lake City only." },
+        ],
+        images: [gowesScreens.map, gowesScreens.plan, gowesScreens.route],
+      },
       design: {
         body: [
-          "GoWes enables cyclists to compare alternative routes based on estimated pollution exposure, understand how departure time affects their exposure, and choose a route that balances travel time with air quality.",
+          "Each route card shows the predicted NO₂ in parts per billion, the distance and the time, and the cleanest route is tagged. On the map, the line is coloured by pollution level along the way.",
+          "Changing the departure time updates the forecast. A sheet explains why a route and a time are recommended, what affects exposure, and that the levels are predictions, not measurements. Alerts cover a failed or slow prediction and missing data, so the route stays usable even without the forecast.",
           "The prototype was developed and tested for Salt Lake City, Utah, USA, where the required environmental data was available, with the approach designed to be scalable to other cities as more data becomes accessible.",
         ],
-        images: [gowes[3], gowes[4]],
+        images: [gowesScreens.time, gowesScreens.info, gowesScreens.alert],
       },
     },
   },
@@ -220,13 +278,16 @@ export const projects: Project[] = [
     stack: "SwiftUI",
     scope: ["iPad app", "Motion detection", "Usability testing"],
     tags: ["iPad", "Kids", "AI motion"],
+    featured: true,
     media: [
       { kind: "cover", images: [feelo[0]] },
-      { kind: "cover", images: [feelo[1]] },
-      { kind: "cover", images: [feelo[2]] },
+      { kind: "poster", images: [feeloScreens.emotion] },
+      { kind: "poster", images: [feeloScreens.stickers] },
     ],
     cover: { kind: "cover", images: [feelo[0]] },
-    // TODO(Rafi): research (talking to parents), ideation, the usability-testing setup and findings, and lessons.
+    // Source: the Feelo Figma file (Benchmark and "User Flow after UT" in Hi-fi).
+    // Screens from the movement activity show a real person on camera, so they stay out; the existing motion-detection slide covers it.
+    // TODO(Rafi): research with parents, the usability-testing setup and findings, and lessons.
     story: {
       overview: {
         body: [
@@ -240,12 +301,96 @@ export const projects: Project[] = [
         ],
         images: [feelo[1]],
       },
+      research: {
+        body: [
+          "For the look and feel we studied children’s learning apps such as Keiki World and Lingokids: friendly characters, bold colour, and short tasks a child can finish on their own.",
+        ],
+      },
       design: {
         body: [
           "We developed Feelo, an interactive emotion-learning app powered by AI motion detection. By transforming stories into movement-based scenarios, Feelo enables children to recognise emotions through physical play.",
-          "Designed for short family routines, the app equips parents with a practical tool to decode their child’s feelings, which was validated through positive hands-on usability testing.",
+          "Every story follows the same loop. Tilly the squirrel sets up a situation, Feelo names the feeling with a short definition and audio, and the child acts it out in front of the camera, popping bubbles or pumping up a flat ball. A parent reviews the moment together with the child, and the adventure ends with a new sticker for the collection.",
+          "Designed for short family routines, the app equips parents with a practical tool to decode their child’s feelings, which was validated through positive hands-on usability testing. The flow shown here is the version revised after that testing.",
         ],
-        images: [feelo[3], feelo[4]],
+        images: [feelo[3], feeloScreens.home, feeloScreens.story, feeloScreens.emotion, feeloScreens.stickers],
+      },
+    },
+  },
+  {
+    slug: "bahari",
+    title: "Bahari",
+    client: "Universitas Indonesia · Thesis",
+    year: "2025",
+    tagline: "Mapping lecturer competencies across Indonesia",
+    summary:
+      "Bahari is a web platform that maps the competencies of Informatics and Computer Science lecturers across Indonesia, so students, researchers and institutions can find lecturers by expertise, academic background and publications. It was my undergraduate thesis, designed with a user-centred design process.",
+    role: "Product Designer & Researcher",
+    stack: "Java Spring Boot, Tailwind",
+    scope: ["User research", "Affinity mapping", "Design system", "Usability testing"],
+    tags: ["Web app", "Data visualisation", "Thesis"],
+    featured: true,
+    media: [
+      { kind: "poster", images: [bahari.home] },
+      { kind: "poster", images: [bahari.map] },
+      { kind: "poster", images: [bahari.stats] },
+    ],
+    cover: { kind: "poster", images: [bahari.home] },
+    // Source: Rafi's thesis summary and the Bahari Figma file (Brainstorm, Design System, Prototype pages).
+    // Screens with real lecturers' names, photos and emails, and the respondent poster with contact handles, are not shown.
+    // TODO(Rafi): numbers of respondents and usability-test results, and lessons.
+    story: {
+      overview: {
+        body: [
+          "Information about lecturers sits in many places (PDDikti, SINTA, LinkedIn, university websites) and is rarely complete or current. Bahari brings public data from PDDikti, SINTA and LinkedIn together through web scraping, then shows it as an interactive map, statistics and searchable profiles.",
+          "Built with team Arkadia from February to July 2025. I worked as the product designer and researcher.",
+        ],
+        video: { youtube: "2O5GSiQjcdk", title: "Bahari App Demo Video" },
+      },
+      problem: {
+        lead: "Finding the right lecturer meant searching one site after another.",
+        points: [
+          { title: "Scattered", text: "Competency information lives on many platforms that aren’t connected to each other." },
+          { title: "Out of date", text: "Syncing with Scopus or Google Scholar is slow, and profiles are often incomplete or inaccurate." },
+          { title: "Hard to filter", text: "Searches are too general for informatics fields, and narrowing down large results takes real effort." },
+          { title: "Hard to read", text: "Existing visualisations are either too thin to be useful or too complex to interpret quickly." },
+        ],
+        question: "How might we design a platform that is informative, easy to use, and integrated with up-to-date data?",
+      },
+      research: {
+        body: [
+          "We surveyed Informatics and Computer Science lecturers and students, then grouped their open answers into affinity diagrams: eight for lecturers and four for students.",
+        ],
+        points: [
+          { title: "Lecturers", text: "look for partners in the same field, for research, community service, grants and institutional targets." },
+          { title: "Students", text: "look for a thesis supervisor whose expertise fits their topic, and use lecturer profiles to plan their classes." },
+          { title: "Today", text: "both rely on university websites, SINTA, Google Scholar, ResearchGate, LinkedIn and word of mouth." },
+          { title: "Infographics", text: "were preferred because they are quicker to read, calmer on the eyes, and show expertise across regions." },
+        ],
+        gallery: bahari.personas,
+        images: [bahari.affinity],
+      },
+      ideation: {
+        body: [
+          "From the affinity diagrams we wrote How Might We questions for each role, generated solution ideas, and sorted them on an impact and effort matrix to decide what to build first.",
+          "That left six use cases: signing in, managing a lecturer profile, integrating information channels with tags, searching for lecturers, the competency map, and a statistics dashboard.",
+        ],
+        images: [bahari.matrix],
+      },
+      design: {
+        body: [
+          "A design system in Figma (colour, the Inter type scale, a layout grid, icons and components) kept every screen consistent.",
+          "Lecturers set up their profile in five steps, connecting PDDikti, SINTA and LinkedIn so their data fills in automatically. Anyone can search lecturers, explore the map by density, degree or expertise, and read the statistics.",
+        ],
+        images: [bahari.styleGuide, bahari.home, bahari.map, bahari.stats, bahari.setup],
+        after: {
+          body: ["Each flow was then tested with real tasks for lecturers and for students, and the system itself was evaluated:"],
+          points: [
+            { title: "Usability testing", text: "in Maze, with seven tasks each for lecturers and students, from signing up and setting up a profile to resetting a password." },
+            { title: "User acceptance testing", text: "passed every scenario (100%)." },
+            { title: "Load testing", text: "with Apache JMeter to check how the system holds up under many users." },
+            { title: "Performance audits", text: "with Google Lighthouse." },
+          ],
+        },
       },
     },
   },
@@ -260,6 +405,7 @@ export const projects: Project[] = [
     role: "UI/UX Designer (Intern)",
     scope: ["User flow", "Wireframes", "Hi-fi prototype", "Handover"],
     tags: ["B2B", "Web & mobile", "Figma"],
+    featured: true,
     media: [
       { kind: "poster", images: [bixbox.screens[0]] },
       { kind: "poster", images: [bixbox.screens[3]] },
@@ -368,7 +514,7 @@ export const projects: Project[] = [
       },
       design: {
         body: ["Built interactive prototypes for both sides of the marketplace: people offering services and people looking for them."],
-        images: [gawein(2, 263, 518), gawein(6, 263, 569), gawein(7, 263, 569), gawein(9, 263, 569), gawein(4, 263, 569), gawein(8, 239, 296)],
+        images: [gawein(2, 263, 518), gawein(6, 263, 569), gawein(7, 263, 569), gawein(9, 263, 569), gawein(4, 263, 569)],
       },
     },
   },
@@ -384,6 +530,7 @@ export const projects: Project[] = [
     stack: "Spring Boot, PostgreSQL, Docker",
     scope: ["Personas", "Business flows", "Design system", "Hi-fi design"],
     tags: ["Web app", "Admin", "Multi-role"],
+    featured: true,
     media: [
       { kind: "poster", images: [wiradha.cover] },
       { kind: "device", images: [wiradha.dashboard] },
@@ -444,6 +591,8 @@ export const projects: Project[] = [
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+/** The projects with a section on the home page, in order (section ids are work-1, work-2, …). */
+export const featuredProjects = projects.filter((p) => p.featured);
 
 /** Rough reading time from the words on the page (200 wpm, minimum 1). */
 export function readingTime(p: Project) {
