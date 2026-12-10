@@ -235,7 +235,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* The mockup PNG carries a soft shadow below the laptop, so it sits a little low to look centred. */
 .shot.device { top: 10%; left: 6%; width: 88%; height: 86%; object-fit: contain; }
 .shot.poster { inset: 0; margin: auto; width: auto; height: auto; max-width: 90%; max-height: 84%; border-radius: 10px; }
-.tile-link:hover .shot.screen, .tile-link:hover .shot.device, .tile-link:hover .shot.poster { translate: 0 -6px; }
+.shot.pair { inset: 12% 0 0; display: flex; justify-content: center; gap: 5%; }
+.shot.pair img { height: 100%; width: auto; border-radius: 16px 16px 0 0; box-shadow: var(--shadow-media); }
+.tile-link:hover .shot.screen, .tile-link:hover .shot.device, .tile-link:hover .shot.poster, .tile-link:hover .shot.pair { translate: 0 -6px; }
 .tile-link:hover .shot.phone { translate: -50% -6px; }
 .tile-link:hover .shot.cover { scale: 1.03; }
 .tile-name {
@@ -417,6 +419,7 @@ a:hover > .frame img, .frame:hover img { transform: translateY(-6px); }
 .case-points li { padding: 14px 18px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--separator); }
 .case-points b { font-weight: 600; }
 .case-points.two-col { grid-template-columns: 1fr 1fr; }
+.case-after { margin-top: clamp(28px, 4vw, 40px); }
 
 .case-section .prose p + p { margin-top: 18px; }
 .figs { margin-top: 32px; display: grid; gap: 14px; }

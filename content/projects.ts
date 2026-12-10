@@ -45,6 +45,8 @@ export type Block = {
   images?: Img[];
   /** A row of images (e.g. personas); each opens full size in a viewer. */
   gallery?: Img[];
+  /** Text and points shown after the chapter's images (e.g. an evaluation that follows the screens). */
+  after?: { body?: string[]; points?: { title: string; text: string }[] };
   /** An embedded YouTube video (privacy-enhanced mode), shown after the text. */
   video?: { youtube: string; title: string };
 };
@@ -330,15 +332,17 @@ export const projects: Project[] = [
         body: [
           "A design system in Figma (colour, the Inter type scale, a layout grid, icons and components) kept every screen consistent.",
           "Lecturers set up their profile in five steps, connecting PDDikti, SINTA and LinkedIn so their data fills in automatically. Anyone can search lecturers, explore the map by density, degree or expertise, and read the statistics.",
-          "Each flow was then tested with real tasks for lecturers and for students, and the system itself was evaluated:",
-        ],
-        points: [
-          { title: "Usability testing", text: "in Maze, with seven tasks each for lecturers and students, from signing up and setting up a profile to resetting a password." },
-          { title: "User acceptance testing", text: "passed every scenario (100%)." },
-          { title: "Load testing", text: "with Apache JMeter to check how the system holds up under many users." },
-          { title: "Performance audits", text: "with Google Lighthouse." },
         ],
         images: [bahari.styleGuide, bahari.home, bahari.map, bahari.stats, bahari.setup],
+        after: {
+          body: ["Each flow was then tested with real tasks for lecturers and for students, and the system itself was evaluated:"],
+          points: [
+            { title: "Usability testing", text: "in Maze, with seven tasks each for lecturers and students, from signing up and setting up a profile to resetting a password." },
+            { title: "User acceptance testing", text: "passed every scenario (100%)." },
+            { title: "Load testing", text: "with Apache JMeter to check how the system holds up under many users." },
+            { title: "Performance audits", text: "with Google Lighthouse." },
+          ],
+        },
       },
     },
   },
