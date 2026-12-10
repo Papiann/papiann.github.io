@@ -514,7 +514,7 @@ export const projects: Project[] = [
       },
       design: {
         body: ["Built interactive prototypes for both sides of the marketplace: people offering services and people looking for them."],
-        images: [gawein(2, 263, 518), gawein(6, 263, 569), gawein(7, 263, 569), gawein(9, 263, 569), gawein(4, 263, 569), gawein(8, 239, 296)],
+        images: [gawein(2, 263, 518), gawein(6, 263, 569), gawein(7, 263, 569), gawein(9, 263, 569), gawein(4, 263, 569)],
       },
     },
   },
