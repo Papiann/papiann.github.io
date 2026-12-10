@@ -70,6 +70,8 @@ export type Project = {
   cover: Frame;
   /** Overview always opens with `summary`; add anything else per chapter. */
   story: Partial<Record<StoryKey, Block>>;
+  /** Shown on the home page; every project is listed on /work/. */
+  featured?: boolean;
 };
 
 const img = (src: string, w: number, h: number, alt: string): Img => ({ src, w, h, alt });
@@ -78,15 +80,31 @@ const gowes = [
   img("/img/work/gowes-1.webp", 960, 540, "GoWes title slide"),
   img("/img/work/gowes-2.webp", 960, 540, "GoWes presentation slide"),
   img("/img/work/gowes-3.webp", 960, 540, "GoWes presentation slide"),
-  img("/img/work/gowes-4.webp", 1844, 1274, "GoWes on iPhone: plan your ride, the route map with NO₂ levels, the launch screen, route recommendations and why a route is recommended"),
-  img("/img/work/gowes-5.webp", 2048, 1448, "GoWes final design in Figma: map, plan ride, route options, time filter, onboarding, error alerts and information sheets"),
 ];
+const gowesScreen = (name: string, h: number, alt: string) => img(`/img/work/gowes-screen-${name}.webp`, 804, h, alt);
+const gowesScreens = {
+  map: gowesScreen("map", 1748, "GoWes home: a map of Salt Lake City with a search field asking where you want to go"),
+  plan: gowesScreen("plan", 1748, "Plan your ride: origin Salt Lake City, UT and destination Copperton, UT"),
+  route: gowesScreen("route", 1748, "Route recommendation: three routes with predicted NO₂ in ppb, distance and time, the cleanest one tagged, and the route on the map coloured by pollution"),
+  time: gowesScreen("time", 1748, "Choosing a departure time with a wheel picker, with the NO₂ legend and the Salt Lake City limitation on the map"),
+  info: gowesScreen("info", 1828, "Why this recommendation? A sheet explaining the route, the departure time, what affects exposure, and that levels are predictions"),
+  alert: gowesScreen("alert", 1748, "An alert when GoWes can’t predict air quality for a route, with Try Again and Cancel"),
+};
+const feeloScreen = (name: string, alt: string, label: string): Img => ({
+  ...img(`/img/work/feelo-screen-${name}.webp`, 1600, 1199, alt),
+  label,
+});
+const feeloScreens = {
+  home: feeloScreen("home", "Feelo home: stories (Playground unlocked, School and Home locked) and a row of emotions, two of them unlocked", "Home"),
+  story: feeloScreen("story", "A story scene: Tilly the squirrel invites the child to play and gets her bubble wand ready", "Story"),
+  emotion: feeloScreen("emotion", "Tilly beams among the bubbles; a card names the feeling, Bersemangat (excited), with a short definition and audio", "Naming the emotion"),
+  stickers: feeloScreen("stickers", "Sticker collection with Bubble Pop! and Pom-pom-pa! collected and four still hidden", "Sticker collection"),
+};
 const feelo = [
   img("/img/work/feelo-1.webp", 1920, 1080, "Feelo title slide"),
   img("/img/work/feelo-2.webp", 1920, 1080, "Feelo presentation slide"),
   img("/img/work/feelo-3.webp", 1920, 1080, "Feelo presentation slide"),
   img("/img/work/feelo-4.webp", 1920, 1080, "Feelo’s AI motion detection on iPad: a child pops bubbles and pumps a ball with hand movements"),
-  img("/img/work/feelo-5.webp", 2048, 822, "Feelo user flow in Figma, from choosing a story through movement activities to sticker rewards"),
 ];
 const bixboxImg = (name: string, w: number, h: number, alt: string, label?: string): Img => ({
   ...img(`/img/work/bixbox-${name}.webp`, w, h, alt),
@@ -199,13 +217,15 @@ export const projects: Project[] = [
     stack: "SwiftUI",
     scope: ["iOS app", "AI/ML", "Prototyping"],
     tags: ["iPhone", "SwiftUI", "Air quality"],
+    featured: true,
     media: [
       { kind: "cover", images: [gowes[0]] },
-      { kind: "cover", images: [gowes[1]] },
-      { kind: "cover", images: [gowes[2]] },
+      { kind: "phones", images: [gowesScreens.map, gowesScreens.plan, gowesScreens.route] },
+      { kind: "phones", images: [gowesScreens.time, gowesScreens.alert] },
     ],
     cover: { kind: "cover", images: [gowes[0]] },
-    // TODO(Rafi): research (who you talked to, what you learned), ideation (options you explored) and lessons.
+    // Source: the GoWes Figma file (Benchmark, Lo-Fi and the "Final Version" section of Hi-Fi).
+    // TODO(Rafi): who you talked to and what you learned, test results, and lessons.
     story: {
       overview: {
         body: [
@@ -219,12 +239,30 @@ export const projects: Project[] = [
         ],
         images: [gowes[1]],
       },
+      research: {
+        body: [
+          "We benchmarked Apple Maps and Google Maps in light and dark mode: searching, saved places, place sheets and route options. GoWes builds on the same patterns iPhone users already know, with a search field over the map, a sheet for planning, and cards for each route.",
+        ],
+      },
+      ideation: {
+        body: [
+          "Early proof-of-concept screens, first set in Jakarta, and several layout explorations were narrowed down to one flow. The final version annotates that flow by what the cyclist does, sees and decides:",
+        ],
+        points: [
+          { title: "Acts:", text: "enters an origin and a destination." },
+          { title: "Sees:", text: "three alternative routes with their forecast NO₂." },
+          { title: "Decides:", text: "which route to ride, knowing how much each one exposes them." },
+          { title: "Limitation:", text: "predictions are available for Salt Lake City only." },
+        ],
+        images: [gowesScreens.map, gowesScreens.plan, gowesScreens.route],
+      },
       design: {
         body: [
-          "GoWes enables cyclists to compare alternative routes based on estimated pollution exposure, understand how departure time affects their exposure, and choose a route that balances travel time with air quality.",
+          "Each route card shows the predicted NO₂ in parts per billion, the distance and the time, and the cleanest route is tagged. On the map, the line is coloured by pollution level along the way.",
+          "Changing the departure time updates the forecast. A sheet explains why a route and a time are recommended, what affects exposure, and that the levels are predictions, not measurements. Alerts cover a failed or slow prediction and missing data, so the route stays usable even without the forecast.",
           "The prototype was developed and tested for Salt Lake City, Utah, USA, where the required environmental data was available, with the approach designed to be scalable to other cities as more data becomes accessible.",
         ],
-        images: [gowes[3], gowes[4]],
+        images: [gowesScreens.time, gowesScreens.info, gowesScreens.alert],
       },
     },
   },
@@ -240,13 +278,16 @@ export const projects: Project[] = [
     stack: "SwiftUI",
     scope: ["iPad app", "Motion detection", "Usability testing"],
     tags: ["iPad", "Kids", "AI motion"],
+    featured: true,
     media: [
       { kind: "cover", images: [feelo[0]] },
-      { kind: "cover", images: [feelo[1]] },
-      { kind: "cover", images: [feelo[2]] },
+      { kind: "poster", images: [feeloScreens.emotion] },
+      { kind: "poster", images: [feeloScreens.stickers] },
     ],
     cover: { kind: "cover", images: [feelo[0]] },
-    // TODO(Rafi): research (talking to parents), ideation, the usability-testing setup and findings, and lessons.
+    // Source: the Feelo Figma file (Benchmark and "User Flow after UT" in Hi-fi).
+    // Screens from the movement activity show a real person on camera, so they stay out; the existing motion-detection slide covers it.
+    // TODO(Rafi): research with parents, the usability-testing setup and findings, and lessons.
     story: {
       overview: {
         body: [
@@ -260,12 +301,18 @@ export const projects: Project[] = [
         ],
         images: [feelo[1]],
       },
+      research: {
+        body: [
+          "For the look and feel we studied children’s learning apps such as Keiki World and Lingokids: friendly characters, bold colour, and short tasks a child can finish on their own.",
+        ],
+      },
       design: {
         body: [
           "We developed Feelo, an interactive emotion-learning app powered by AI motion detection. By transforming stories into movement-based scenarios, Feelo enables children to recognise emotions through physical play.",
-          "Designed for short family routines, the app equips parents with a practical tool to decode their child’s feelings, which was validated through positive hands-on usability testing.",
+          "Every story follows the same loop. Tilly the squirrel sets up a situation, Feelo names the feeling with a short definition and audio, and the child acts it out in front of the camera, popping bubbles or pumping up a flat ball. A parent reviews the moment together with the child, and the adventure ends with a new sticker for the collection.",
+          "Designed for short family routines, the app equips parents with a practical tool to decode their child’s feelings, which was validated through positive hands-on usability testing. The flow shown here is the version revised after that testing.",
         ],
-        images: [feelo[3], feelo[4]],
+        images: [feelo[3], feeloScreens.home, feeloScreens.story, feeloScreens.emotion, feeloScreens.stickers],
       },
     },
   },
@@ -281,6 +328,7 @@ export const projects: Project[] = [
     stack: "Java Spring Boot, Tailwind",
     scope: ["User research", "Affinity mapping", "Design system", "Usability testing"],
     tags: ["Web app", "Data visualisation", "Thesis"],
+    featured: true,
     media: [
       { kind: "poster", images: [bahari.home] },
       { kind: "poster", images: [bahari.map] },
@@ -357,6 +405,7 @@ export const projects: Project[] = [
     role: "UI/UX Designer (Intern)",
     scope: ["User flow", "Wireframes", "Hi-fi prototype", "Handover"],
     tags: ["B2B", "Web & mobile", "Figma"],
+    featured: true,
     media: [
       { kind: "poster", images: [bixbox.screens[0]] },
       { kind: "poster", images: [bixbox.screens[3]] },
@@ -481,6 +530,7 @@ export const projects: Project[] = [
     stack: "Spring Boot, PostgreSQL, Docker",
     scope: ["Personas", "Business flows", "Design system", "Hi-fi design"],
     tags: ["Web app", "Admin", "Multi-role"],
+    featured: true,
     media: [
       { kind: "poster", images: [wiradha.cover] },
       { kind: "device", images: [wiradha.dashboard] },
@@ -541,6 +591,8 @@ export const projects: Project[] = [
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+/** The projects with a section on the home page, in order (section ids are work-1, work-2, …). */
+export const featuredProjects = projects.filter((p) => p.featured);
 
 /** Rough reading time from the words on the page (200 wpm, minimum 1). */
 export function readingTime(p: Project) {

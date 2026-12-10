@@ -41,10 +41,10 @@ export type Tile = {
 };
 
 export const heroTiles: Tile[] = [
-  { id: "gowes", wide: true, src: "/img/work/gowes-4.webp", label: "GoWes", href: "/gowes/", look: "cover" },
-  { id: "bahari", src: "/img/work/bahari-home.webp", label: "Bahari", href: "/bahari/", look: "screen" },
+  { id: "gowes", src: "/img/work/gowes-phone.webp", label: "GoWes", href: "/gowes/", look: "device" },
+  { id: "bahari", wide: true, src: "/img/work/bahari-home.webp", label: "Bahari", href: "/bahari/", look: "screen" },
   { id: "bixbox", src: "/img/bixbox-5.jpg", label: "Bixbox", href: "/bixbox/", look: "phone" },
-  { id: "feelo", wide: true, src: "/img/work/feelo-4.webp", label: "Feelo", href: "/feelo/", look: "cover" },
+  { id: "feelo", wide: true, src: "/img/work/feelo-ipad.webp", label: "Feelo", href: "/feelo/", look: "device" },
   { id: "graphic", wide: true, src: "/img/calorify-poster.jpg", more: ["/img/fuki-1.jpg"], label: "Graphic Design", href: "/#play", look: "pair" },
   { id: "alumni", wide: true, src: "/img/work/alumni-home-laptop.webp", label: "Alumni UI", href: "/alumni-ui/", look: "device" },
   { id: "wiradha", wide: true, src: "/img/work/wiradha-cover.webp", label: "Wiradha", href: "/wiradha/", look: "poster" },

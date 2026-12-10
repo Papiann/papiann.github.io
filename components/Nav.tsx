@@ -7,7 +7,7 @@ import { navTabs, groupOf, contact, type TabGroup } from "@/content/site";
 import { Icon, type IconName } from "./Icons";
 import { ThemeSwitch } from "./ThemeSwitch";
 import { useUI, useScrollToSection } from "./Providers";
-import { projects } from "@/content/projects";
+import { featuredProjects, projects } from "@/content/projects";
 
 const icons: Record<TabGroup, IconName> = { home: "home", work: "work", play: "play", about: "about" };
 
@@ -17,10 +17,13 @@ export function Nav() {
   const { section, setContactOpen } = useUI();
   const scrollTo = useScrollToSection();
 
-  // On a case-study page the Work tab is current and Back returns to that project on the home page.
-  const caseIndex = projects.findIndex((p) => pathname.startsWith(`/${p.slug}`));
-  const current: TabGroup | null = isHome ? groupOf(section) : caseIndex >= 0 ? "work" : null;
-  const backHref = caseIndex >= 0 ? `/#work-${caseIndex + 1}` : "/";
+  // On a case study or /work/ the Work tab is current. Back returns to the project's section on the home page,
+  // or to /work/ for projects that aren't featured there.
+  const slug = projects.find((p) => pathname.startsWith(`/${p.slug}/`) || pathname === `/${p.slug}`)?.slug;
+  const homeIndex = featuredProjects.findIndex((p) => p.slug === slug);
+  const onWork = pathname.startsWith("/work");
+  const current: TabGroup | null = isHome ? groupOf(section) : slug || onWork ? "work" : null;
+  const backHref = homeIndex >= 0 ? `/#work-${homeIndex + 1}` : slug ? "/work/" : "/";
 
   return (
     <header className="nav">

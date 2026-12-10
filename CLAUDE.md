@@ -16,6 +16,7 @@ A personal portfolio website built with **Next.js (App Router) + TypeScript**, e
 app/layout.tsx             Root layout: fonts, metadata, <Providers>, <Nav>, <ContactPopover>
 app/page.tsx               Home: hero + mosaic, one <WorkSection> per project, Play, About
 app/[slug]/page.tsx        Case-study pages, one per project (generateStaticParams, dynamicParams = false)
+app/work/page.tsx          /work/: every case study as a card grid (featured or not)
 app/template.tsx           Page transition (opacity only — a transform would break fixed/sticky children)
 app/not-found.tsx          404 (exported as out/404.html, which GitHub Pages serves)
 app/globals.css            All styles. Tokens in :root, dark tokens in :root[data-theme="dark"]
@@ -55,8 +56,8 @@ Home (`/`):
 
 | id | Section | Notes |
 | --- | --- | --- |
-| `#home` | Hero | h1 statement, lede, meta (Jakarta · live WIB clock · "Open to new roles"), `<Mosaic>`: 7 tiles (`heroTiles`) on a 6-column grid of square cells, `wide` tiles take two; default order fills two rows (wide·sq·sq·wide / wide·wide·wide; "Graphic Design" shows the Calorify and FUKI posters side by side, look `pair`). Visitors can drag to reorder (not saved) |
-| `#work-1` … `#work-7` | Projects | From `projects`, in order. Info column + `.media` (wide frame + 2 frames). "View case study" and the media both link to `/<slug>/` |
+| `#home` | Hero | h1 statement, lede, meta (Jakarta · live WIB clock · "Open to new roles"), `<Mosaic>`: 7 tiles (`heroTiles`) on a 6-column grid of square cells, `wide` tiles take two; default order fills two rows (GoWes sq · Bahari wide · Bixbox sq · Feelo wide / Graphic Design wide · Alumni UI wide · Wiradha wide; "Graphic Design" shows the Calorify and FUKI posters side by side, look `pair`). Visitors can drag to reorder (not saved) |
+| `#work-1` … `#work-5` | Projects | From `featuredProjects` (projects with `featured: true`), in order; then `<WorkMore>` names the rest and links to /work/ with "View all projects". Info column + `.media` (wide frame + 2 frames). "View case study" and the media both link to `/<slug>/` |
 | `#play` | Carousel | `playItems`: Calorify, FUKI Fasilkom UI, photography, with glass prev/next |
 | `#about` | About | Story (+ portrait), Experience, Also built, Education, Kind words |
 | `footer.closing` | Closing (home only, `components/Closing.tsx` via `Footer`; case studies use `<Footer compact />` = copyright line only) | "**Let’s create** something great together." with the verb swiping up through create → build → make → design; email + copy button; LinkedIn / GitHub / Instagram with brand marks; the runner mini game; copyright line. Kept compact so it doesn't dominate the page |
@@ -103,7 +104,7 @@ Frame kinds: `cover` (full-bleed slide image), `contain` (device mockups on whit
 - Keyboard shortcuts: **H W P A** jump to sections (from a case study they navigate home first), **C** opens Contact. Ignored in inputs and open dialogs.
 - Hero tiles reorder by drag and drop (dnd-kit): mouse drag after 6px, touch long-press (250ms), keyboard Space to pick up / arrows / Space to drop, Enter still opens the link. The order updates live and Motion `layout` animates the reflow; `DragOverlay` shows the lifted tile. Screen-reader announcements use tile names. Over a tile the site pointer becomes a glass lens labelled "Drag to reorder" (`data-cursor="drag"`, `data-cursor-label`); `<html data-dragging>` grows it during a drag. The click that can follow a drop is swallowed.
 - Carousel prev/next buttons and arrow keys, with disabled states at the ends.
-- Case-study pages: sticky table of contents highlights the section in view; Back returns to that project's section on the home page.
+- Case-study pages: sticky table of contents highlights the section in view; Back returns to that project's section on the home page, or to /work/ for projects that aren't featured. On /work/ and case studies the Work tab is current.
 - Page transition: a short fade on every route change.
 - Contact popover: a `<dialog>` with a copy-email button and an `aria-live` status message.
 - Pointer (`components/Cursor.tsx`), iPadOS-style, fine pointers only and off under reduced motion: translucent circle; snaps to small controls (≤480×80) as a highlight with slight parallax; grows over large links; I-beam over text; glass lens over `[data-cursor="drag"]`. It hides while a modal `<dialog>` is open (the top layer would cover it) and `html.has-cursor` hides the system cursor only while it's active.
