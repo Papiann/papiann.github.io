@@ -202,6 +202,8 @@ const bahari = {
   ],
   affinity: bahariImg("affinity", 1350, 1809, "Affinity diagram of the features lecturers proposed, grouped into mapping, search, profiles, collaboration, integrations, analytics and more"),
   matrix: bahariImg("impact-effort", 2400, 1354, "Impact and effort matrix sorting the solution ideas into four quadrants"),
+  ia: bahariImg("ia", 2048, 1508, "Information architecture for lecturers: a landing page with sign-in, then Home, Authors, Mapping, Statistic and Profile, where profile set-up connects PDDikti, SINTA and LinkedIn"),
+  lofi: bahariImg("lofi", 1500, 1679, "Low-fidelity wireframe of the home page: a banner with a search bar, a short introduction, and a map of Indonesia with a legend"),
 };
 
 export const projects: Project[] = [
@@ -325,7 +327,7 @@ export const projects: Project[] = [
     summary:
       "Bahari is a web platform that maps the competencies of Informatics and Computer Science lecturers across Indonesia, so students, researchers and institutions can find lecturers by expertise, academic background and publications. It was my undergraduate thesis, designed with a user-centred design process.",
     role: "Product Designer & Researcher",
-    stack: "Java Spring Boot, Tailwind",
+    stack: "Next.js, Tailwind, Spring Boot, FastAPI",
     scope: ["User research", "Affinity mapping", "Design system", "Usability testing"],
     tags: ["Web app", "Data visualisation", "Thesis"],
     featured: true,
@@ -335,19 +337,22 @@ export const projects: Project[] = [
       { kind: "poster", images: [bahari.stats] },
     ],
     cover: { kind: "poster", images: [bahari.home] },
-    // Source: Rafi's thesis summary and the Bahari Figma file (Brainstorm, Design System, Prototype pages).
+    // Source: Rafi's thesis summary, the Bahari Figma file and the thesis defence deck (Presentasi Sidang, June 2025).
     // Screens with real lecturers' names, photos and emails, and the respondent poster with contact handles, are not shown.
-    // TODO(Rafi): numbers of respondents and usability-test results, and lessons.
+    // TODO(Rafi): proofread Lessons; they are drawn from the defence deck's findings, not written by you.
     story: {
       overview: {
         body: [
           "Information about lecturers sits in many places (PDDikti, SINTA, LinkedIn, university websites) and is rarely complete or current. Bahari brings public data from PDDikti, SINTA and LinkedIn together through web scraping, then shows it as an interactive map, statistics and searchable profiles.",
-          "Built with team Arkadia from February to July 2025. I worked as the product designer and researcher.",
+          "A team of three, from February to July 2025. I owned the design side: the personas, information architecture, style guide, low- and high-fidelity prototypes, running the usability tests and the revised prototype that followed. My teammates built the Next.js front end and the Spring Boot and FastAPI back end.",
         ],
         video: { youtube: "2O5GSiQjcdk", title: "Bahari App Demo Video" },
       },
       problem: {
-        lead: "Finding the right lecturer meant searching one site after another.",
+        lead: "How many Informatics lecturers with cybersecurity expertise work in South Sulawesi right now? No system could answer that.",
+        body: [
+          "Indonesia had 312,890 lecturers with a national lecturer number in 2020 (Ditjen Dikti), and the number grows every year. Yet there was no real-time, user-centred way to see who they are, what they know and where they work. Existing services such as SINTA, RAMA and Garuda index publications or institutions, not lecturers’ competencies by region, and an earlier competency system we studied showed its data only as tables.",
+        ],
         points: [
           { title: "Scattered", text: "Competency information lives on many platforms that aren’t connected to each other." },
           { title: "Out of date", text: "Syncing with Scopus or Google Scholar is slow, and profiles are often incomplete or inaccurate." },
@@ -358,7 +363,7 @@ export const projects: Project[] = [
       },
       research: {
         body: [
-          "We surveyed Informatics and Computer Science lecturers and students, then grouped their open answers into affinity diagrams: eight for lecturers and four for students.",
+          "We ran a survey from 12 March to 12 April 2025, answered by 59 lecturers and 102 students, then semi-structured interviews over Zoom with 5 lecturers and 8 students until 13 May. A thematic analysis of both, and affinity diagrams of the open answers (eight for lecturers, four for students), gave us three groups of pain points: finding a relevant partner, limited access to lecturer data across institutions, and too many disconnected platforms that make it hard to reach out.",
         ],
         points: [
           { title: "Lecturers", text: "look for partners in the same field, for research, community service, grants and institutional targets." },
@@ -371,10 +376,10 @@ export const projects: Project[] = [
       },
       ideation: {
         body: [
-          "From the affinity diagrams we wrote How Might We questions for each role, generated solution ideas, and sorted them on an impact and effort matrix to decide what to build first.",
-          "That left six use cases: signing in, managing a lecturer profile, integrating information channels with tags, searching for lecturers, the competency map, and a statistics dashboard.",
+          "From the personas we wrote 14 How Might We questions, eight for lecturers and six for students, and generated 34 solution ideas. An impact and effort matrix, with impact judged by the research goals and users’ needs and effort by technical complexity, narrowed them to 11 ideas to build.",
+          "Those became five features: sign-in and personalisation, managing a lecturer’s profile, searching for lecturers, the competency map, and a statistics dashboard. Use case diagrams and an information architecture for each role came next, then low-fidelity wireframes.",
         ],
-        images: [bahari.matrix],
+        images: [bahari.matrix, bahari.ia, bahari.lofi],
       },
       design: {
         body: [
@@ -383,14 +388,25 @@ export const projects: Project[] = [
         ],
         images: [bahari.styleGuide, bahari.home, bahari.map, bahari.stats, bahari.setup],
         after: {
-          body: ["Each flow was then tested with real tasks for lecturers and for students, and the system itself was evaluated:"],
+          body: [
+            "From 26 to 29 May 2025 I ran usability tests in Maze with 3 lecturers and 8 students, seven tasks each, followed by a short contextual interview. Every task was completed on the expected path, but the scores showed where people struggled: lecturers’ tasks scored 53 to 92, students’ 77 to 100, and the lowest was a lecturer exploring the map. Maze heatmaps and the interviews pointed to five fixes before development started:",
+          ],
           points: [
-            { title: "Usability testing", text: "in Maze, with seven tasks each for lecturers and students, from signing up and setting up a profile to resetting a password." },
-            { title: "User acceptance testing", text: "passed every scenario (100%)." },
-            { title: "Load testing", text: "with Apache JMeter to check how the system holds up under many users." },
-            { title: "Performance audits", text: "with Google Lighthouse." },
+            { title: "Search button", text: "next to the search bar. People typed a name and waited, not knowing they had to press Enter." },
+            { title: "Map hover", text: "that shows the province’s name and lecturer count. Some testers didn’t know the map was interactive, or couldn’t tell provinces apart." },
+            { title: "Sort and filter", text: "made more visible, with sorting by institution, education and SINTA score." },
+            { title: "Set-up steps", text: "given more contrast, since the step numbers blended into the LinkedIn background." },
           ],
         },
+      },
+      lessons: {
+        lead: "The built app passed every acceptance test. The harder lessons came from watching people use it.",
+        points: [
+          { title: "Small tests, big catches", text: "Eleven testers were enough to find a missing search button and a map nobody knew they could hover. Neither showed up in our own reviews." },
+          { title: "Interactivity has to be visible", text: "A map that responds to hover is only useful if it looks like it will. Affordances and hover states belong in the first prototype, not the last." },
+          { title: "Design for the data’s cost", text: "Under a load test of 1,000 users, profile and search answered in under a second, but the map and statistics, which aggregate the most data, slowed to around 25 seconds. Those screens need loading states and precomputed data from the start." },
+          { title: "Measure the whole product", text: "Lighthouse averaged 87.6 for performance and 90.6 for accessibility across the main pages, while SEO lagged at 82. Next would be meta tags, network views of collaborations and alerts for collaboration opportunities." },
+        ],
       },
     },
   },
