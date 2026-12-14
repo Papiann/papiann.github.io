@@ -46,7 +46,7 @@ export const heroTiles: Tile[] = [
   { id: "bixbox", src: "/img/bixbox-5.jpg", label: "Bixbox", href: "/bixbox/", look: "phone" },
   { id: "feelo", wide: true, src: "/img/work/feelo-ipad.webp", label: "Feelo", href: "/feelo/", look: "device" },
   { id: "graphic", wide: true, src: "/img/calorify-poster.jpg", more: ["/img/fuki-1.jpg"], label: "Graphic Design", href: "/#play", look: "pair" },
-  { id: "alumni", wide: true, src: "/img/work/alumni-home-laptop.webp", label: "Alumni UI", href: "/alumni-ui/", look: "device" },
+  { id: "rakid", wide: true, src: "/img/work/rakid-poster.webp", label: "rakid", href: "/rakid/", look: "poster" },
   { id: "wiradha", wide: true, src: "/img/work/wiradha-cover.webp", label: "Wiradha", href: "/wiradha/", look: "poster" },
 ];
 

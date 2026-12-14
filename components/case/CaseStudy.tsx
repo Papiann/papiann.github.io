@@ -71,6 +71,11 @@ export function CaseStudy({ project: p }: { project: Project }) {
                   </Reveal>
                   {b.video && <YouTube id={b.video.youtube} title={b.video.title} />}
                   {b.gallery && b.gallery.length > 0 && <Gallery images={b.gallery} />}
+                  {b.between && b.between.length > 0 && (
+                    <Reveal className="case-after">
+                      <div className="prose">{b.between.map((t, k) => <p key={k}>{t}</p>)}</div>
+                    </Reveal>
+                  )}
                   {b.images && b.images.length > 0 && <Figures images={b.images} contain={contain} />}
                   {b.after && (
                     <Reveal className="case-after">

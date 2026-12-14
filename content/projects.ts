@@ -45,6 +45,8 @@ export type Block = {
   images?: Img[];
   /** A row of images (e.g. personas); each opens full size in a viewer. */
   gallery?: Img[];
+  /** Text shown between the gallery and the images, when a chapter has both. */
+  between?: string[];
   /** Text and points shown after the chapter's images (e.g. an evaluation that follows the screens). */
   after?: { body?: string[]; points?: { title: string; text: string }[] };
   /** An embedded YouTube video (privacy-enhanced mode), shown after the text. */
@@ -206,7 +208,139 @@ const bahari = {
   lofi: bahariImg("lofi", 1500, 1679, "Low-fidelity wireframe of the home page: a banner with a search bar, a short introduction, and a map of Indonesia with a legend"),
 };
 
+const rakidImg = (name: string, w: number, h: number, alt: string, label?: string): Img => ({
+  ...img(`/img/work/rakid-${name}.webp`, w, h, alt),
+  ...(label ? { label } : {}),
+});
+const rakid = {
+  poster: rakidImg("poster", 2400, 1350, "rakid poster: the app icon, the background, how a class works (host, join, do the challenges, monitor) and iPads showing the canteen, a challenge board and the topic editor"),
+  overview: rakidImg("overview", 1656, 932, "rakid on three iPads: the teacher watching students work as Ayu raises a hand, the class code with a QR code, and a student’s challenge board with a plate of food on one tray and rupiah notes on the other"),
+  monitor: rakidImg("monitor", 1920, 1080, "Teacher’s live session: each student’s board as a tile with their status, and Ayu’s tile lifted with a raised hand. Pantau progres siswa, saat itu juga!"),
+  appStore: rakidImg("app-store", 1462, 1142, "rakid on the App Store: Education, designed for iPad, age rating 9+, in Indonesian, with the first two screenshots", "App Store"),
+  // Design system, from the Design System page (Color Styles, Typography, rakid UI components, rakid Asset Components).
+  ds: {
+    colour: rakidImg("ds-colour", 1026, 1100, "Design system foundations: flat illustration, Lemon Drop #FABF37 as primary and Violet Sirup #7A88FE as secondary with their shades, accent colours, greys, and Nunito as the typeface", "Colour"),
+    type: rakidImg("ds-type", 1650, 1300, "Typography in Nunito following the Human Interface Guidelines type scale, from Large Title to Caption, in light and dark", "Typography"),
+    buttons: rakidImg("ds-buttons", 678, 500, "Button styles in yellow, violet, white, tinted and red with pressed and disabled states, plus the Mainkan Level and Gabung Kelas buttons", "Buttons"),
+    characters: rakidImg("ds-characters", 1288, 852, "Character set for Nina and Budi, two classmates in school uniform, each in five expressions", "Characters"),
+    money: rakidImg("ds-money", 1561, 603, "Rupiah notes from 1,000 to 100,000, as simple flat notes and as detailed illustrated ones", "Rupiah notes"),
+  },
+  storeCanteen: rakidImg("store-canteen", 2000, 1500, "App Store screenshot: Belajar aljabar mulai dari sekitar kita! The canteen title screen on an iPad next to a student character"),
+  storeExplore: rakidImg("store-explore", 2000, 1500, "App Store screenshot: Coba dan eksplorasi langsung! Picking mie ayam from the display case onto a tray, then paying with rupiah notes from the wallet"),
+  posterPortrait: rakidImg("poster-portrait", 1080, 1920, "Portrait rakid poster: More concrete, Free to explore and In class, with screens of the canteen and the teacher’s session, and quotes from two students and a maths teacher"),
+  ia: rakidImg("ia-teacher", 2000, 1742, "Information architecture for the teacher: from Home into the topic editor (slide list, slide details, abstraction level, story and counting toggles, try a slide), then the waiting room with the session code and QR, the live session and ending it", "Information architecture"),
+  // Early phases, from the Figma Archive (Hi-Fi - 1st Iteration, Mid-Fi › Hi-Fi V2 Concept 2) and the second POC.
+  early: [
+    rakidImg("poc1-map", 1194, 871, "First POC, the level map: World 1, From Egg to Algebra, with ten levels, World 2 in a notebook still locked, stars and a feedback link", "POC 1 · Level map"),
+    rakidImg("poc1-balance", 1194, 834, "First POC, a level: drag weights onto a balance until it levels out, then answer how many grams one apple weighs", "POC 1 · Balance"),
+    rakidImg("lofi-live", 1194, 834, "Lo-fi teacher live session after Amplify Classroom: joined, average correct, students needing help, time running, and each student’s result per question", "Teacher live session, lo-fi"),
+    rakidImg("concept-story", 1290, 914, "Concept 2, a story opening: Bu Sari has run out of eggs and asks the student to come along to the shop", "Concept 2 · Story"),
+    rakidImg("concept-tray", 1290, 914, "Concept 2, the same problem on two trays on a table with an equals sign between them", "Metaphor · Tray"),
+    rakidImg("concept-pulley", 1290, 914, "Concept 2, the same problem as two baskets hanging from a pulley", "Metaphor · Pulley"),
+    rakidImg("concept-balloon", 1290, 914, "Concept 2, a balloon lifting 10 g off one side of a balance, to show subtraction", "Metaphor · Balloon"),
+    rakidImg("poc2-home", 1366, 1024, "Second POC: rakid by rekad, learning algebra through everyday stories at the canteen, with Start Session for teachers, Join Live Session, Lesson and Kanvas", "POC 2 · Home"),
+  ],
+};
+
 export const projects: Project[] = [
+  {
+    slug: "rakid",
+    title: "rakid",
+    client: "Apple Developer Academy",
+    year: "2026",
+    tagline: "Algebra, learned at the school canteen",
+    summary:
+      "rakid is an iPad app that turns algebra into an interactive canteen story. Students put food portions and rupiah notes on trays to explore equations hands-on, while their teacher runs the lesson live in class. Our team took it from idea to an App Store release and piloted it at Hello Motion High School with a maths teacher and five students.",
+    role: "Product Designer",
+    scope: ["Information architecture", "Design system", "Hi-fi design", "Launch materials"],
+    tags: ["iPad", "Education", "App Store"],
+    featured: true,
+    media: [
+      { kind: "cover", images: [rakid.poster] },
+      { kind: "poster", images: [rakid.storeExplore] },
+      { kind: "poster", images: [rakid.monitor] },
+    ],
+    cover: { kind: "cover", images: [rakid.poster] },
+    // Sources: Rafi's case-study notes (Google Doc), the rekad App Figma file (Brainstorm & Benchmark, Information
+    // Architecture, Archive › Hi-Fi - 1st Iteration and Mid-Fi), the two POCs (rakid.andrewaryo.com, rakidv2.rekad.id),
+    // the rakid repo's specs (product.md from the PRD, roadmap, ADR 0002) and the posters.
+    // The networking and the fastlane pipeline are credited to the team: the repo has them under another teammate.
+    // TODO(Rafi): confirm your own part (design system, hi-fi, posters, App Store screenshots?), what the pilot showed beyond the quotes, and Lessons.
+    story: {
+      overview: {
+        body: [
+          "rakid was our final challenge at the Apple Developer Academy: a team of six (three product designers, two iOS developers and a product manager) from September to November 2026, released on the App Store for iPad.",
+          "As a product designer I worked on the teacher and student flows, the design system and the hi-fi screens in Figma, and the launch materials: the App Store screenshots and the landscape and portrait posters.",
+        ],
+        images: [rakid.overview],
+        video: { youtube: "FTVgi8Nk1mI", title: "rakid: Belajar Matematika Seru dari Cerita Kantin!" },
+      },
+      problem: {
+        lead: "Grade 7 is where arithmetic turns into algebra, and many students learn the steps without knowing why they work.",
+        body: [
+          "Students memorise how to solve an equation without understanding equality, what a variable stands for, or why an operation has to be done to both sides. Teachers who follow PMRI, Indonesia’s realistic mathematics education, want contextual, hands-on activities, but finding a context, drawing the visuals and putting the material together across several tools takes more time than they have.",
+        ],
+        points: [
+          { title: "Disconnected", text: "Mathematics feels far from students’ everyday lives." },
+          { title: "No room to try", text: "Students need more chances to explore and experiment before they meet the notation." },
+          { title: "Costly to prepare", text: "Engaging activities take teachers time and effort they rarely have." },
+        ],
+      },
+      research: {
+        body: [
+          "The team’s product requirements draw on interviews with teachers and students, classroom observations, desk research on PMRI, and a look at what classes already use: GeoGebra, Amplify Classroom, Wordwall and printed worksheets. Two personas came out of it.",
+        ],
+        points: [
+          { title: "Rauf, a Grade 7 student,", text: "is comfortable with games and touch screens but finds symbolic algebra disconnected from anything familiar, and wants to try things and see how they work." },
+          { title: "Bu Indah, a maths teacher,", text: "already uses Kahoot, Quizizz, GeoGebra and ChatGPT, is short on preparation time, and wants ready-to-use activities that fit the lesson and need no setup." },
+        ],
+        after: {
+          body: [
+            "For the look and feel we built moodboards for colour, logo, type, tone of voice and a mascot, and looked at the warm, hand-drawn worlds of games like Tahu Bulat and Overcooked.",
+          ],
+        },
+      },
+      ideation: {
+        body: [
+          "We tested ideas as working prototypes. The first POC put algebra on a balance: students dragged weights until both sides levelled out, then worked out what one apple weighs, moving through worlds of levels on a map. It asked for consent and logged what students dragged and answered, so playtests gave us real data. On the teacher’s side, lo-fi screens covered a question bank, classes and sessions, and a live dashboard modelled on Amplify Classroom.",
+          "The next concept added a story and tried the same problem beyond the balance: on two trays, as baskets on a pulley, and with a balloon that takes weight away. The trays carried over: food and money on two trays became the heart of rakid. The second POC moved everything into the canteen, with a live session for the teacher, joining for students, solo lessons and a free canvas.",
+        ],
+        images: rakid.early,
+        after: {
+          body: [
+            "Each POC went back out for feedback. We ran concept tests with teachers at Hello Motion High School and SMPN 11 Kota Tangerang Selatan, interviewed IGRIME about the pedagogy, and reviewed the design with our mentors at the Apple Developer Academy. Those rounds shaped the version of rakid that shipped.",
+            "For the first release we kept what a class could use straight away: premade canteen lessons and the live session. Teacher authoring, AI generation and worksheet scanning moved to the roadmap. The move from concrete to abstract stayed: a challenge can be shown as pictures, as numbers, or with a variable.",
+          ],
+        },
+      },
+      design: {
+        body: [
+          "A lesson starts as a story. Ibu Kantin, who runs the canteen, takes the student’s order: pick one dish from the display case, take three portions, and pay with rupiah notes from the wallet, with coupons and change along the way. The same transaction then becomes a challenge board, where the food on one tray has to equal the money on the other.",
+          "Every student gets different but checked numbers, so the class can’t copy one answer. A student who is stuck raises a hand from the board, and a reflection at the end names the algebra behind what they just did.",
+          "The teacher picks topics in an editor, starts a session and shows a QR code and a six-digit code. Students appear as they join; during the lesson each tile shows whether a student is waiting, reading the story or working, and a raised hand comes up at the top of the screen.",
+          "There is no server and no account: the teacher’s iPad hosts the class over Bonjour on the local network, with peer-to-peer Wi-Fi, so a lesson runs without internet. The flows cover what that brings: camera access denied, an invalid code, no session found on the network, a name already taken, a full class, and a lost connection to the teacher.",
+        ],
+        // Order on the page: the text above, the gallery (lesson flow and live session as the App Store shows them),
+        // `between` (design system), the grid, then `after` (release and pilot).
+        gallery: [rakid.storeCanteen, rakid.storeExplore, rakid.monitor, rakid.posterPortrait],
+        between: [
+          "Under all of this sits the design system I built in Figma on top of Apple’s iPadOS kit. Illustrations are flat; Lemon Drop (#FABF37) is the primary colour and Violet Sirup (#7A88FE) the secondary, with seven accent colours for food, money and status. Nunito runs through the whole Human Interface Guidelines type scale, in light and dark. The components cover buttons, the cast (Ibu Kantin, and the classmates Nina and Budi in several expressions), food, rupiah notes, coupons and the wallet, and the session pieces: student tiles, the raise-hand banner and the reflection dialog. The information architecture maps both roles; the teacher’s runs from Home through the topic editor to the waiting room and the live session.",
+        ],
+        // Colour is squarish, so it leads the two-column grid on the left, spanning two rows.
+        images: [rakid.ds.colour, rakid.ds.type, rakid.ds.buttons, rakid.ds.characters, rakid.ds.money, rakid.ia, rakid.appStore],
+        after: {
+          body: [
+            "rakid is on the App Store for iPad, in Indonesian. For the release the team set up a fastlane pipeline that signs and ships builds to TestFlight and the App Store in under five minutes, replacing a 15-minute manual process. We then piloted it at Hello Motion High School with a maths teacher and five students. In their words:",
+          ],
+          points: [
+            { title: "Noya, student:", text: "“The first time I played, I was shocked. I’d never seen a maths quiz app this visual.”" },
+            { title: "Kristina, student:", text: "“Good, and really easy to use, especially for kids like me who struggle with maths and algebra.”" },
+            { title: "Pak Deni, maths teacher:", text: "“Cool, because students finally have a way to explore.”" },
+          ],
+        },
+      },
+    },
+  },
   {
     slug: "gowes",
     title: "GoWes",
@@ -614,7 +748,7 @@ export const featuredProjects = projects.filter((p) => p.featured);
 export function readingTime(p: Project) {
   const text = [
     p.summary,
-    ...Object.values(p.story).flatMap((b) => [b.lead ?? "", b.question ?? "", ...(b.body ?? []), ...(b.points ?? []).flatMap((x) => [x.title, x.text])]),
+    ...Object.values(p.story).flatMap((b) => [b.lead ?? "", b.question ?? "", ...(b.body ?? []), ...(b.between ?? []), ...(b.points ?? []).flatMap((x) => [x.title, x.text])]),
   ].join(" ");
   return Math.max(1, Math.round(text.split(/\s+/).length / 200));
 }
