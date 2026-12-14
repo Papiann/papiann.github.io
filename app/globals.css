@@ -452,6 +452,16 @@ a:hover > .frame img, .frame:hover img { transform: translateY(-6px); }
 
 /* Gallery: a row of images that open full size in a viewer. */
 .gallery { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+/* Landscape images stacked on the left, one portrait image beside them (see Gallery). */
+.gallery-stack { grid-template-columns: minmax(0, var(--stack-left)) minmax(0, var(--stack-right)); }
+/* Artwork sits inside the card with space around it, like a poster frame on the home page. */
+.gallery-stack .gallery-item { grid-column: 1; display: grid; place-items: center; padding: clamp(14px, 2.4vw, 32px); background: #fff; }
+:root[data-theme="dark"] .gallery-stack .gallery-item { background: var(--surface); }
+.gallery-stack .gallery-item img { border-radius: 10px; }
+.gallery-stack .gallery-tall { grid-column: 2; grid-row: 1 / span var(--stack-rows); padding: 0; place-items: stretch; }
+/* The portrait poster fills its card; the column ratio keeps the crop to a sliver. */
+.gallery-stack .gallery-tall button { height: 100%; }
+.gallery-stack .gallery-tall img { height: 100%; object-fit: cover; border-radius: 0; }
 .gallery-item button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .gallery-item img { transition: transform .5s var(--ease); }
 .gallery-item button:hover img { transform: scale(1.02); }
@@ -580,6 +590,7 @@ dialog { color: inherit; }
   .fig-grid { grid-template-columns: 1fr; gap: 10px; }
   .fig-grid .fig-span { grid-row: auto; }
   .gallery { grid-template-columns: 1fr; }
+  .gallery-stack .gallery-item, .gallery-stack .gallery-tall { grid-column: auto; grid-row: auto; }
   .fig-phones img { width: 30%; border-radius: 12px 12px 0 0; }
   .popover { top: 66px; right: 12px; left: 12px; width: auto; }
 }

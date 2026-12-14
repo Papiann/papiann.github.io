@@ -21,11 +21,24 @@ export function Gallery({ images }: { images: Img[] }) {
   const step = (dir: number) => setOpen((i) => (i === null ? i : (i + dir + images.length) % images.length));
   const current = open === null ? null : images[open];
 
+  // One portrait image among landscape ones: stack the landscape ones on the left and set the portrait beside them.
+  // Column widths follow the images' ratios so both columns end up about the same height.
+  const portraits = images.filter((im) => im.h > im.w);
+  const stack = images.length > 2 && portraits.length === 1;
+  const ratio = (im: Img) => im.h / im.w;
+  const style = stack
+    ? ({
+        "--stack-left": `${ratio(portraits[0])}fr`,
+        "--stack-right": `${images.filter((im) => im !== portraits[0]).reduce((s, im) => s + ratio(im), 0)}fr`,
+        "--stack-rows": images.length - 1,
+      } as React.CSSProperties)
+    : ({ "--cols": images.length } as React.CSSProperties);
+
   return (
     <>
-      <div className="figs gallery" style={{ "--cols": images.length } as React.CSSProperties}>
+      <div className={`figs gallery${stack ? " gallery-stack" : ""}`} style={style}>
         {images.map((im, i) => (
-          <Reveal key={im.src} delay={i * 0.06} className="fig gallery-item">
+          <Reveal key={im.src} delay={i * 0.06} className={`fig gallery-item${stack && im === portraits[0] ? " gallery-tall" : ""}`}>
             <button type="button" onClick={() => setOpen(i)} aria-label={`View full size: ${im.alt}`} data-cursor-label="View full size">
               <img src={im.src} alt="" width={im.w} height={im.h} loading="lazy" decoding="async" />
             </button>
